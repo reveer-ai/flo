@@ -6,6 +6,8 @@ flo is for workflow: it will handle the entire workflow for developing agentic s
 
 Review is the idea flo started from: an agent should spin out a review agent before code goes to a human for review, and designs and specs should get reviewed the same way. That's one part of the workflow, not the whole of it.
 
+flo doesn't promote a workflow (owner, 2026-12-04). Each project plans and tracks its work its own way, and flo's skills fit around that: they find what they need in the project and ask the user when they can't. The skills don't name particular products or workflows, and their text is short prose rather than lists.
+
 What flo holds beyond `flo-review` isn't scoped yet. FLO-1 set up the repository and shipped an empty package, and FLO-2 added the first skill.
 
 ## What it ships as
