@@ -10,7 +10,7 @@ Implements Linear issue **FLO-4** (Review planning artifacts with flo-review).
 
 `flo-review` will also run on a change's planning, before implementation starts. It's the same skill with the same shape (a fresh reviewer, apply what holds up, hand off). The only difference is what gets reviewed.
 
-The reviewer judges the planning against the user's request as it was given and against the project as it is. It asks whether the problem is understood and framed right, whether the design and approach hold up and are as simple as they can be, and whether the specs and tasks follow from the design and cover it. It isn't limited to those kinds of document. Whatever the project uses to plan a change is in scope.
+The reviewer judges the planning against the user's request as it was given and against the project as it is. It asks whether the problem is understood and framed right, whether the specs and tasks follow from the design and cover it, and above all whether the approach is the best solution to the problem: the most elegant, simple and robust one among the realistic alternatives, not just one that would work. When the reviewer thinks there's a better approach, it says what that approach is and why it's better. The implementation review asks the same question of the approach the code takes, which extends its current "does what it was meant to, and simply". It isn't limited to those kinds of document. Whatever the project uses to plan a change is in scope.
 
 The skill stays agnostic about how a project plans. flo doesn't promote a workflow, so the skill names no planning tool or format. The agent gathers the planning for the change from wherever the project keeps it. If what it finds doesn't seem like enough to judge the change by, it shows the user what it found and asks whether that's everything before starting the review.
 
@@ -26,7 +26,7 @@ Open for the design: when a project approves its planning in stages, as flo itse
 
 ### Modified Capabilities
 
-- `flo-review`: the skill also runs once a change's planning is ready, before implementation. New requirements cover what the agent gathers and when it asks the user, what the reviewer judges in a plan, and how a finding about a plan is shown. The existing requirements for reviewing an implementation stay as they are.
+- `flo-review`: the skill also runs once a change's planning is ready, before implementation. New requirements cover what the agent gathers and when it asks the user, what the reviewer judges in a plan, and how a finding about a plan is shown. In the implementation review, the reviewer also judges whether the code's approach is the best one. The rest of those requirements stay as they are.
 
 ## Impact
 
