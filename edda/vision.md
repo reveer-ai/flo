@@ -18,7 +18,7 @@ flo ships skills, and `flo init` installs them: it copies them into the project'
 
 Every skill flo ships is named `flo-<name>` (owner, 2026-11-22), so a project can tell which skills in its skills folders flo manages. A test in `test/init.test.js` enforces it.
 
-The first skill is **`flo-review`**: FLO-2 shipped it in `0.2.0` as `peer-review`, and FLO-3 renamed it in `0.2.1`, with no cleanup of old installs since nobody had used flo yet. Once an agent finishes an implementation, a fresh agent on a frontier-class model reviews it, the implementer applies what holds up, and the work goes to the user following the project's own handoff norms. flo's own repo doesn't use it yet; adopting it would change [workflow.md](workflow.md), which is a separate decision.
+The first skill is **`flo-review`**: FLO-2 shipped it in `0.2.0` as `peer-review`, and FLO-3 renamed it in `0.2.1`, with no cleanup of old installs since nobody had used flo yet. A fresh agent on a frontier-class model reviews the work before the user sees it, the author applies what holds up, and the work goes to the user following the project's own handoff norms. FLO-4 (`0.3.0`) extended it from finished implementations to a change's planning too. Planning is reviewed each time it goes to the user for a decision, with what's already approved treated as settled, and anything still unreviewed is reviewed before implementation starts (owner, 2026-12-04). Both reviews ask whether the approach is the best one, not just one that works. flo's own repo doesn't use it yet; adopting it would change [workflow.md](workflow.md), which is a separate decision.
 
 ## Prior art for scoping
 
