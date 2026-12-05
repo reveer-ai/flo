@@ -12,7 +12,7 @@ Every tangible change is an OpenSpec change in `openspec/` (proposal → design 
 
 OpenSpec is set up for both Codex and Claude Code (owner, 2026-11-21), with `openspec init --tools codex,claude --scope project`. Its skills live once in `.agents/skills/`, and `.claude/skills/` holds symlinks to them, which OpenSpec makes itself.
 
-Stay on the latest OpenSpec release (owner, 2026-11-21). Before each change, check `npm view @fission-ai/openspec version` against `openspec --version`, and upgrade with `npm install -g @fission-ai/openspec@latest`. The repo was set up with 2.1.1, the latest at the time (released 2026-11-19). After any upgrade, run `openspec update` to regenerate `.agents/skills/` and commit the result. The generated files don't record the CLI version, so check it with `openspec --version`.
+The repo was set up with OpenSpec 2.1.1. Agents don't upgrade OpenSpec as part of a change (owner, 2026-12-04, replacing an earlier rule to stay on the latest release). The owner upgrades it separately. An upgrade means running `openspec update` to regenerate `.agents/skills/` and committing the result. The generated files don't record the CLI version, so check it with `openspec --version`.
 
 In 2.1.1, `openspec init` puts skills in `~/.agents/skills/` (machine-wide) unless it's given `--scope project`.
 

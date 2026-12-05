@@ -1,0 +1,50 @@
+# Design
+
+## Context
+
+`flo-review` (`0.2.1`) runs once an implementation is finished. A fresh subagent on a frontier-class model reviews the work against what it was meant to do, without seeing the implementer's reasoning. The implementer applies what holds up, fixes are re-reviewed until nothing new turns up (three rounds at most), and the work is handed off the way the project hands off work. See proposal.md for why planning should get the same treatment.
+
+flo doesn't promote a workflow (`edda/vision.md`). Projects keep their planning in many forms: a folder of documents per change, an issue, a pull request description, a single design doc, or only the conversation. The skill can't assume any of them, and it names no product or format. Its text is short prose rather than lists.
+
+## Goals / Non-Goals
+
+**Goals:**
+- Before planning reaches the user, have it reviewed for whether the problem is framed right, whether the approach is the best one, and whether the rest of the plan follows from it.
+- Hold implementations to the same bar on approach.
+- Keep one short skill that works in any project, however it plans.
+
+**Non-Goals:**
+- Reviewing anything that isn't part of a change, such as a roadmap or the project's standing specs.
+- Writing or restructuring the plan for the user. The reviewer reports and the planner applies, as with code.
+- Adopting `flo-review` in flo's own repo, which is still a separate decision.
+
+## Decisions
+
+**One skill covers both moments.** `flo-review` runs when a change's planning is about to go to the user, and when an implementation is finished. Its description names both moments. Starting a fresh reviewer, briefing it, applying findings, re-reviewing and handing off are the same in both cases. Only what the reviewer judges, and how it shows a finding, differ, and that's one paragraph each. *Alternative:* a separate plan-review skill. Rejected, because it would repeat most of `flo-review`'s text, and the two copies would drift apart.
+
+**The plan review runs each time planning goes to the user for a decision.** If a project approves its planning in stages, as flo approves the proposal before the design, each stage is reviewed before it's handed over. Earlier approved stages go to the reviewer as settled context. The reviewer raises a conflict with them as a question and doesn't reopen them. Before implementation starts, any planning that hasn't been reviewed yet is reviewed, such as specs and tasks that get no approval of their own. If a project has a single approval point, all of this comes down to one review of the whole plan, before implementation. *Alternative:* review all the planning at once, before implementation, in every project. That was the owner's first leaning. Rejected (owner, 2026-12-04), because in a project that approves in stages, the user would approve the earlier stages unreviewed. The earliest stage, the framing, is where a mistake costs the most, and by implementation time a finding against it could only be a question about something already approved. The whole-plan view that a single review would give is mostly kept: each review checks the new stage against the settled ones. *Alternative:* review the whole plan at every stage. Rejected, because it reopens what the user already settled and repeats work.
+
+**The agent gathers the planning and asks when it's short.** Usually the agent wrote the plan and knows where it lives. It gathers three things in the form they were written. First, what the change is for: the user's request, and the issue if there is one. Second, the planning to review, wherever the project keeps it, including anything that exists only in the conversation. Third, what's already settled: approved earlier stages, and the project's existing specs or decisions the plan builds on. If it can't find what the change is for, or the plan points to parts it can't find, it tells the user what it found and asks whether that's everything before starting the reviewer. If no one can answer, it reviews what it has and says so in the handoff. *Alternative:* list where to look. Rejected, because any list names particular workflows and goes stale.
+
+**What the reviewer judges in a plan.** It reads the parts of the project the plan touches, so it judges the plan against the project as it is and not as the plan describes it. Three questions, in order of weight. Is this the right problem, understood correctly? Is the approach the best solution: the most elegant, simple and robust of the realistic alternatives, with doing less counted as one of them? And does the rest of the plan (specs, tasks, whatever the project uses) follow from the approach, cover it, and add nothing it doesn't need?
+
+**The implementation review gains the same question of approach.** "Does what it was meant to, and simply" becomes: does what it was meant to, in the best way, meaning the most elegant, simple and robust one. Where the approach came from an approved plan, the reviewer judges how well the code carries it out, and raises doubts about the approach itself as a question.
+
+**How a finding about a plan is shown.** A plan can't be run, so a finding points to the passage and to what it contradicts or leaves out: the request, the code, or another part of the plan. A finding that there's a better approach must say what that approach is, and why it's better, in concrete terms. A vague "consider X" isn't a finding. The reviewer still changes nothing, and a disagreement with something the user decided is still a question. Findings about code are still reproduced, as before.
+
+**Everything after the review carries over.** Whoever wrote the plan checks each finding, fixes what holds up, declines only what it can show is wrong, and sends questions about the user's decisions to the user. If fixes change more than wording, they're re-reviewed, up to three rounds. A missing or weaker review is stated at the top of the handoff. The handoff follows the project's own norms for handing over planning. The review appears only in the handoff and is never written into the repository.
+
+**The skill text.** It's rewritten as prose, organized as before: get a review, apply what holds up, hand off. The step for getting a review gets a short paragraph each for plans and for implementations. The reviewer's current bullet list becomes sentences. The model examples that set the reviewer bar stay as they are, since they're a bar and not a product the workflow depends on. The owner can drop them. As with FLO-2, the wording is drafted in the PR and refined with the owner.
+
+**Release and record.** `flo-ai` goes to `0.3.0`. `edda/vision.md`'s description of `flo-review` and the README cover both moments. The tests in `test/init.test.js` check the skill's shape and name, so they need no change.
+
+## Risks / Trade-offs
+
+- [The reviewer pushes alternatives for their own sake] → A better-approach finding must say concretely what's better and why. Anything that would replace an approach the user chose goes to the user as a question.
+- [A review at each planning stage adds time and tokens] → Each review covers only the new stage, with earlier stages treated as settled.
+- [Asking whether the planning is complete interrupts the user] → The agent asks only when it can't find what the change is for, or the plan points to parts it can't find.
+- [One description for two moments triggers less reliably] → It names both moments outright. If it misfires in use, splitting the skill is a contained follow-up.
+
+## Migration Plan
+
+None. Rerunning `flo init` replaces the installed skill with the new one. `0.3.0` releases through the existing workflow when the PR merges.
