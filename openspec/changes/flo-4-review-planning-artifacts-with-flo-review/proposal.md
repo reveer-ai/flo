@@ -16,6 +16,8 @@ The skill stays agnostic about how a project plans. flo doesn't promote a workfl
 
 A plan can't be run, so a finding about one is shown differently from a finding about code. It points to the passage and to what that passage contradicts or leaves out: the request, the code, or another part of the plan. The rest carries over unchanged. Findings that would change something the user decided go to the user as questions, fixes are re-reviewed until nothing new turns up, and the review stays out of the repository. The review comes before the user's approval of the plan and never replaces it.
 
+In PR review the owner reframed when the skill runs: flo's workflow is agent-led, so it runs whenever an agent is about to hand the user something finished, whether a plan, a design or an implementation. The user can also ask for a review of a plan or other work, their own included.
+
 The skill text stays short and is written as prose. It doesn't name products, and it no longer names models either: the reviewer runs on a model capable enough for the change, and the more complex the change, the more capable the model (owner, 2026-12-06, in PR review).
 
 Bump `flo-ai` to `0.3.0`, since this is new behavior on `0.x`.
@@ -26,7 +28,7 @@ Open for the design: when a project approves its planning in stages, as flo itse
 
 ### Modified Capabilities
 
-- `flo-review`: the skill also runs once a change's planning is ready, before implementation. New requirements cover what the agent gathers and when it asks the user, what the reviewer judges in a plan, and how a finding about a plan is shown. In the implementation review, the reviewer also judges whether the code's approach is the best one. The reviewer's model is chosen for the change, and the skill names no models. The rest of those requirements stay as they are.
+- `flo-review`: the skill runs whenever an agent hands the user finished work, a plan as well as an implementation, and when the user asks for a review of their own work. New requirements cover what the agent gathers and when it asks the user, what the reviewer judges in a plan, and how a finding about a plan is shown. In the implementation review, the reviewer also judges whether the code's approach is the best one. The reviewer's model is chosen for the change, and the skill names no models. The rest of those requirements stay as they are.
 
 ## Impact
 

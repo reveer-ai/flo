@@ -2,7 +2,7 @@
 
 flo will handle the entire workflow for developing agentic software.
 
-It's early: flo ships one skill, `flo-review`, which has your coding assistant get a fresh agent to review its work before handing it to you: a change's planning before you decide on it, and its implementation once it's finished.
+It's early: flo ships one skill, `flo-review`, which has your coding assistant get a fresh agent to review its work before handing it to you, whether that's a plan, a design or an implementation. You can also ask it to review a plan of your own.
 
 ## Install the skills
 
