@@ -3,7 +3,7 @@
 ## 1. The skill
 
 - [x] 1.1 Rewrite `skills/flo-review/SKILL.md` as short prose that follows the design. The description names both moments. The step for getting a review covers when planning is reviewed, what to gather and when to ask the user, what to brief the reviewer with, and what the reviewer judges in a plan and in an implementation. Applying findings and handing off name the author instead of the implementer. Verify against each requirement and scenario in the delta spec, and check that the text names no planning or tracking product
-- [ ] 1.2 Push the draft and refine the wording with the owner in the PR until they're happy with it
+- [x] 1.2 Push the draft and refine the wording with the owner in the PR until they're happy with it
 
 ## 2. Release and record
 
