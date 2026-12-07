@@ -8,16 +8,19 @@
 - FROM: `### Requirement: The implementer applies what holds up`
 - TO: `### Requirement: The author applies what holds up`
 
+- FROM: `### Requirement: A fresh subagent on a frontier-class model reviews the work`
+- TO: `### Requirement: A fresh subagent on a model suited to the change reviews the work`
+
 ## MODIFIED Requirements
 
 ### Requirement: The skill runs on planning and on finished implementations
 
-flo SHALL ship a skill named `flo-review` as a `SKILL.md` with `name` and `description` frontmatter. Its description SHALL name both moments it's used: when a change's planning is about to go to the user for a decision or implementation is about to start, and when an implementation is finished, before the work is handed to the user. The skill SHALL say that flo manages it and that `flo init` replaces local edits.
+flo SHALL ship a skill named `flo-review` as a `SKILL.md` with `name` and `description` frontmatter. Its description SHALL name both moments it's used: when a change's planning is about to be delivered to the user or implementation is about to start, and when an implementation is finished, before the work is handed to the user. The skill SHALL say that flo manages it and that `flo init` replaces local edits.
 
 #### Scenario: Planning is ready for the user
 
 - **GIVEN** a project where `flo-review` is installed
-- **WHEN** an agent has written planning for a change and is about to hand it to the user for a decision
+- **WHEN** an agent has written planning for a change and is about to deliver it to the user
 - **THEN** the skill's description matches that moment, and it runs before the planning is handed over
 
 #### Scenario: An agent finishes implementing
@@ -30,6 +33,46 @@ flo SHALL ship a skill named `flo-review` as a `SKILL.md` with `name` and `descr
 
 - **WHEN** someone reads the installed `SKILL.md`
 - **THEN** it says flo manages the file and that `flo init` overwrites changes to it
+
+### Requirement: A fresh subagent on a model suited to the change reviews the work
+
+The skill SHALL have the author start a review subagent with a fresh context, on a model capable enough for the change: the more complex the change and the project, the more capable the model. The skill SHALL NOT name particular models. The reviewer's model MAY be the author's own.
+
+#### Scenario: Reviewer meets the bar
+
+- **WHEN** the agent starts the review
+- **THEN** the reviewer runs in a new context, on a model the agent judges capable enough for the change and the project
+
+#### Scenario: Same model as the implementer
+
+- **GIVEN** the author runs on a model capable enough for the change
+- **WHEN** it starts a reviewer on that same model with a fresh context
+- **THEN** that satisfies the skill
+
+#### Scenario: A small change
+
+- **GIVEN** a small change in a simple project
+- **WHEN** the agent starts the reviewer on a fast, everyday model
+- **THEN** that satisfies the skill
+
+#### Scenario: No models named
+
+- **WHEN** someone reads the installed `SKILL.md`
+- **THEN** it names no particular model
+
+### Requirement: A missing review is reported
+
+If the agent can't start a reviewer capable enough for the change, it SHALL NOT skip the review silently. The handoff SHALL open by saying the review didn't run, or that it ran on a less capable model than the change called for, and which one.
+
+#### Scenario: No subagents available
+
+- **WHEN** the coding assistant can't start a subagent
+- **THEN** the handoff's first line says the work wasn't reviewed
+
+#### Scenario: Only a weaker model available
+
+- **WHEN** the review runs on a model less capable than the change called for
+- **THEN** the handoff opens by saying so and naming that model
 
 ### Requirement: The reviewer sees the goal and the work, not the reasoning
 
@@ -120,9 +163,9 @@ The skill SHALL work however a project plans and tracks its work. It SHALL NOT n
 - **WHEN** someone reads the installed `SKILL.md`
 - **THEN** it names no planning or tracking product
 
-### Requirement: Planning is reviewed at each approval point and before implementation
+### Requirement: Planning is reviewed each time it's delivered, and before implementation
 
-The skill SHALL have planning reviewed each time it goes to the user for a decision, covering what's new since the last review, with planning already approved given to the reviewer as settled. Before implementation starts, any planning not yet reviewed SHALL be reviewed. The reviewer SHALL NOT reopen settled planning, and SHALL raise a conflict with it as a question.
+The skill SHALL have planning reviewed each time it's delivered to the user, covering what's new since the last review, with planning already approved given to the reviewer as settled. Before implementation starts, any planning not yet reviewed SHALL be reviewed. The reviewer SHALL NOT reopen settled planning, and SHALL raise a conflict with it as a question.
 
 #### Scenario: A project that approves planning in stages
 

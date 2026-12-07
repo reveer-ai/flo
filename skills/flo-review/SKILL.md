@@ -1,6 +1,6 @@
 ---
 name: flo-review
-description: Have a fresh agent review your work, apply what it finds, then hand the work to the user. Use when a change's planning is about to go to the user for a decision or implementation is about to start, and once you've finished implementing something, before you hand it to the user.
+description: Have a fresh agent review your work, apply what it finds, then hand the work to the user. Use when a change's planning is about to be delivered to the user or implementation is about to start, and once you've finished implementing something, before you hand it to the user.
 ---
 
 # Review
@@ -11,9 +11,9 @@ Before the user sees your work, an agent that didn't write it should try to find
 
 ## 1. Get a review
 
-Review planning each time it goes to the user for a decision, covering what's new since the last review. Before implementation starts, review any planning that hasn't been reviewed yet, such as specs or tasks that get no approval of their own. Review an implementation once it's finished.
+Review planning each time it's delivered to the user, covering what's new since the last review. Before implementation starts, review any planning that hasn't been reviewed yet, such as specs or tasks that get no approval of their own. Review an implementation once it's finished.
 
-Start a reviewer: a subagent with a fresh context, on a model at least as capable as Claude Opus 5.5 or GPT Sol 6.1. Those are examples of the bar, not the only choices, and your own model is fine. What matters is the fresh context.
+Start a reviewer: a subagent with a fresh context, on a model capable enough for the change. The more complex the change and the project, the more capable the model should be. A fast, everyday model can review a small change well, while an intricate one needs the most capable model you have. Your own model is fine. What matters most is the fresh context.
 
 Give it what the work was meant to do in its original form: the user's request, and the issue, design and specs themselves if they exist, not your summary of them. For planning, also gather the planning to review and what's already settled, such as earlier stages the user approved and the decisions or specs the plan builds on. Look wherever the project keeps them, and that includes this conversation. If you can't find what the change is for, or the plan refers to parts you can't find, tell the user what you found and ask whether that's everything before you start the reviewer. If no one can answer, review what you have and say so in the handoff. For an implementation, point the reviewer to the changes and to how the project checks its work. Leave out your reasoning and your case for why the work is right, so it judges the work rather than what you meant.
 
@@ -21,7 +21,7 @@ Its job is to find out whether the work is right, and whether it's the best way 
 
 It changes nothing, and every finding must be shown, not suspected. In code, it runs the project's checks and reproduces each problem. It reports where each one is and how to show it, along with any check it couldn't run. In planning, it points to the passage and to what that passage contradicts or leaves out: the request, the code, or another part of the plan. When it believes there's a better approach, it says what that approach is and why it's better, because a bare "consider this instead" isn't a finding. Where it disagrees with something the user decided, it asks instead of proposing a fix.
 
-If you can't start a reviewer that meets the bar, never skip the review silently. Open the handoff by saying the work wasn't reviewed, or which weaker model reviewed it.
+If you can't start a reviewer capable enough for the change, never skip the review silently. Open the handoff by saying the work wasn't reviewed, or that a less capable model than the change called for reviewed it, and which.
 
 ## 2. Apply what holds up
 
