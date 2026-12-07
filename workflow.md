@@ -12,7 +12,7 @@ Every tangible change is an OpenSpec change in `openspec/` (proposal → design 
 
 OpenSpec is set up for both Codex and Claude Code (owner, 2026-11-21), with `openspec init --tools codex,claude --scope project`. Its skills live once in `.agents/skills/`, and `.claude/skills/` holds symlinks to them, which OpenSpec makes itself.
 
-Stay on the latest OpenSpec release (owner, 2026-11-21). Before each change, check `npm view @fission-ai/openspec version` against `openspec --version`, and upgrade with `npm install -g @fission-ai/openspec@latest`. The repo was set up with 2.1.1, the latest at the time (released 2026-11-19). After any upgrade, run `openspec update` to regenerate `.agents/skills/` and commit the result. The generated files don't record the CLI version, so check it with `openspec --version`.
+The repo was set up with OpenSpec 2.1.1. Agents don't upgrade OpenSpec as part of a change (owner, 2026-12-04, replacing an earlier rule to stay on the latest release). The owner upgrades it separately. An upgrade means running `openspec update` to regenerate `.agents/skills/` and committing the result. The generated files don't record the CLI version, so check it with `openspec --version`.
 
 In 2.1.1, `openspec init` puts skills in `~/.agents/skills/` (machine-wide) unless it's given `--scope project`.
 
@@ -36,7 +36,7 @@ A change that removes a capability's last requirement, such as renaming a capabi
 - Open the PR as soon as the proposal is written, so the whole change is reviewed there from the start. From then on, push as work becomes ready: each OpenSpec refinement as soon as it's written, and code as each piece is finished. Don't hold finished work locally.
 - End implementation with the PR (owner, 2026-11-21). Make sure it's open (open it if it somehow isn't), all the work is pushed, and its description is rewritten for review: status, what's in it, what was verified and what wasn't. Then give the owner its link.
 - After the owner approves a PR, run `openspec archive <change>` on the PR branch, commit and push, then merge. Never merge with the change still under `openspec/changes/`.
-- The remote is SSH (`git@github.com:reveer-ai/flo.git`). Over HTTPS, git authenticates as a GitHub account without push access.
+- The remote is SSH through the `joshtgi` host alias in the owner's `~/.ssh/config` (`joshtgi:reveer-ai/flo.git`), which pins the key for the GitHub account with push access (owner, 2026-12-06). With plain `git@github.com:`, pushes worked only while that key happened to be loaded in the SSH agent, and failed after a restart emptied it. Over HTTPS, git authenticates as a GitHub account without push access.
 
 ## History
 

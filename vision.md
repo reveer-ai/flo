@@ -6,7 +6,9 @@ flo is for workflow: it will handle the entire workflow for developing agentic s
 
 Review is the idea flo started from: an agent should spin out a review agent before code goes to a human for review, and designs and specs should get reviewed the same way. That's one part of the workflow, not the whole of it.
 
-What flo holds beyond `flo-review` isn't scoped yet. FLO-1 set up the repository and shipped an empty package, and FLO-2 added the first skill.
+flo doesn't promote a workflow (owner, 2026-12-04). Each project plans and tracks its work its own way, and flo's skills fit around that: they find what they need in the project and ask the user when they can't. The skills don't name particular products, workflows or models (models added 2026-12-06, since projects may use any suite), and their text is short prose rather than lists.
+
+What flo holds beyond `flo-review` isn't scoped yet; [ideas.md](ideas.md) collects ideas for it. FLO-1 set up the repository and shipped an empty package, and FLO-2 added the first skill.
 
 ## What it ships as
 
@@ -16,7 +18,7 @@ flo ships skills, and `flo init` installs them: it copies them into the project'
 
 Every skill flo ships is named `flo-<name>` (owner, 2026-11-22), so a project can tell which skills in its skills folders flo manages. A test in `test/init.test.js` enforces it.
 
-The first skill is **`flo-review`**: FLO-2 shipped it in `0.2.0` as `peer-review`, and FLO-3 renamed it in `0.2.1`, with no cleanup of old installs since nobody had used flo yet. Once an agent finishes an implementation, a fresh agent on a frontier-class model reviews it, the implementer applies what holds up, and the work goes to the user following the project's own handoff norms. flo's own repo doesn't use it yet; adopting it would change [workflow.md](workflow.md), which is a separate decision.
+The first skill is **`flo-review`**: FLO-2 shipped it in `0.2.0` as `peer-review`, and FLO-3 renamed it in `0.2.1`, with no cleanup of old installs since nobody had used flo yet. flo's workflow is agent-led (owner, 2026-12-06), so `flo-review` runs whenever an agent is about to hand the user something finished. Above all, that's a change's design or its implementation, which are what the owner wants reviewed. A design is whatever says what a change is for and how it will be built (a proposal, a design doc, specs, tasks). The owner doesn't mean an agent's working plan for a task, though the skill leaves that unsaid as too specific (owner, 2026-12-06). A fresh agent, on a model capable enough for the work, reviews it before the user sees it. The author applies what holds up, and the work goes to the user following the project's own handoff norms. The user can also ask for a review of their own work, and then the agent brings them the findings instead of changing it. FLO-4 (`0.3.0`) extended it from finished implementations to all of this. A design handed over in parts is reviewed part by part, with what's already approved treated as settled, and anything still unreviewed is reviewed before implementation starts (owner, 2026-12-04). Both reviews ask whether the approach is the best one, not just one that works. flo's own repo doesn't use it yet; adopting it would change [workflow.md](workflow.md), which is a separate decision.
 
 ## Prior art for scoping
 
