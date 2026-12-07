@@ -141,12 +141,13 @@ The agent that wrote the work under review, whether a design or an implementatio
 
 ### Requirement: A design is what a change is for and how it will be built
 
-The skill SHALL treat as a design whatever says what a change is for and how it will be built, such as a proposal, a design doc, specs or tasks. An agent's working plan for how it will tackle a task SHALL NOT count as a design, and SHALL NOT call for a review.
+The skill SHALL treat as a design whatever says what a change is for and how it will be built, such as a proposal, a design doc, specs or tasks.
 
-#### Scenario: A working plan
+#### Scenario: Specs and tasks are part of the design
 
-- **WHEN** an agent lays out how it will tackle a task before doing it
-- **THEN** the skill doesn't call for a review of that plan
+- **GIVEN** a change with an approved proposal, and specs and tasks written since
+- **WHEN** the agent decides what to review before implementing
+- **THEN** it treats the specs and tasks as part of the change's design
 
 
 ### Requirement: The user's own work is reviewed on request

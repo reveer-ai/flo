@@ -1,13 +1,13 @@
 ---
 name: flo-review
-description: Have a fresh agent review work before it reaches the user, apply what holds up, then hand it over. Use whenever you're about to hand the user something finished, above all a change's design or its implementation, before you start implementing a design that hasn't all been reviewed, and when the user asks for a review of a design or other work, their own included.
+description: Have a fresh agent review your work before the user sees it, then apply what holds up and hand it over. Use it before you hand the user finished work such as a change's design or implementation. Also use it before implementing a design that hasn't been fully reviewed, and when the user asks for a review of their own work.
 ---
 
 # Review
 
 flo manages this file. `flo init` replaces it, so edits here are lost. To change how this project reviews or hands off work, say so in the project's own instructions, which this skill follows.
 
-Before you hand the user something finished, an agent that didn't write it should try to find what's wrong with it. Then you fix what holds up and hand it over. What matters most is a change's design and its implementation. A design here is whatever says what a change is for and how it will be built: a proposal, a design doc, specs, tasks, or whatever else the project uses. A mistake in how the problem is framed, or in the approach, costs the most, because everything after it is built on it. A working plan for how you'll tackle a task isn't a design, and doesn't need a review.
+Before you hand the user something finished, an agent that didn't write it should try to find what's wrong with it. Then you fix what holds up and hand it over. What matters most is a change's design and its implementation. A design here is whatever says what a change is for and how it will be built: a proposal, a design doc, specs, tasks, or whatever else the project uses. A mistake in how the problem is framed, or in the approach, costs the most, because everything after it is built on it.
 
 ## 1. Get a review
 

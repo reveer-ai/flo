@@ -1,6 +1,6 @@
 # Proposal
 
-Implements Linear issue **FLO-4** (Review planning artifacts with flo-review). The issue says "planning", but in PR review the owner settled on "design" for what's reviewed before implementation.
+Implements Linear issue **FLO-4** (Review designs with flo-review). The issue was first titled "Review planning artifacts with flo-review", and the branch and change name keep that title.
 
 ## Why
 
@@ -8,7 +8,7 @@ Implements Linear issue **FLO-4** (Review planning artifacts with flo-review). T
 
 ## What Changes
 
-`flo-review` will run whenever an agent is about to hand the user something finished (owner, 2026-12-06, in PR review). That's above all a change's design or its implementation. A design here is whatever says what a change is for and how it will be built: a proposal, a design doc, specs, tasks, or whatever else the project uses. An agent's working plan for how it will tackle a task isn't a design and isn't reviewed. The user can also ask for a review of a design or other work, their own included. It's the same skill with the same shape (a fresh reviewer, apply what holds up, hand off).
+`flo-review` will run whenever an agent is about to hand the user something finished (owner, 2026-12-06, in PR review). That's above all a change's design or its implementation. A design here is whatever says what a change is for and how it will be built: a proposal, a design doc, specs, tasks, or whatever else the project uses. The user can also ask for a review of a design or other work, their own included. It's the same skill with the same shape (a fresh reviewer, apply what holds up, hand off).
 
 The reviewer judges a design against the user's request as it was given and against the project as it is. It asks whether the problem is understood and framed right, whether the specs and tasks follow from the approach and cover it, and above all whether the approach is the best solution to the problem: the most elegant, simple and robust one among the realistic alternatives, not just one that would work. When the reviewer thinks there's a better approach, it says what that approach is and why it's better. The implementation review asks the same question of the approach the code takes, which extends its current "does what it was meant to, and simply".
 
