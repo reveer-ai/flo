@@ -6,6 +6,12 @@ Set by the project owner on 2026-11-21. This is how work on flo itself is done, 
 
 All work is tracked in Linear, team **flo** (key `FLO`, under the reveer workspace). Every piece of work has an issue before it starts.
 
+## The record: edda
+
+The record lives on its own `edda` branch, which holds only `edda/` and shares no history with the code (edda-ai 0.3.0, moved there in FLO-5 on 2026-12-12). Each checkout reads it at `edda/`, a link to its own copy at `.edda/`, and the code's branches ignore both. Record changes don't go through PRs or OpenSpec changes: save each one as you make it with `npx edda-ai save "<what changed>"`, which commits it to `edda` and pushes. The `main` ruleset doesn't cover `edda`, so saves push directly.
+
+In a fresh clone, or a worktree made before the move, run `npx edda-ai init` to get the record. Worktrees made after it get their copy from edda's git hooks. Removing a worktree deletes its copy's unsaved changes without warning, so save first. Branches cut before FLO-5 still track an old `edda/`; rebase them onto `main` once FLO-5 merges.
+
 ## Changes: OpenSpec
 
 Every tangible change is an OpenSpec change in `openspec/` (proposal → design → specs → tasks), and its specs are archived into `openspec/specs/` once it lands. `openspec/config.yaml` carries the rules below for OpenSpec's own workflows. If the gates change, update both.
@@ -54,7 +60,7 @@ A change that removes a capability's last requirement, such as renaming a capabi
 
 FLO-1 set up the pipeline: `.github/workflows/release.yml` runs `scripts/release.js`. Its design and the `release` spec came with FLO-1's change.
 
-- `version` in `package.json` is the only source of flo's version. A PR that should ship bumps it itself, following semver while flo is on `0.x`: a minor bump for new behavior, a patch bump for fixes. A PR that doesn't bump it, such as a record-only change, releases nothing.
+- `version` in `package.json` is the only source of flo's version. A PR that should ship bumps it itself, following semver while flo is on `0.x`: a minor bump for new behavior, a patch bump for fixes. A PR that doesn't bump it releases nothing.
 - On every push to `main`, the release workflow runs the tests, publishes the version to npm if it isn't there yet, tags the commit `v<version>`, and creates a GitHub release. On PRs it only runs the tests and `npm pack --dry-run`, as the `test` check. Nothing commits to `main` on a release.
 - Every release step checks before it acts, so a failed run is fixed by rerunning it: it finishes only what's missing. It refuses a version lower than npm's `latest`, or one that isn't plain `major.minor.patch`.
 - Publishing uses npm trusted publishing, so no npm token exists. The trusted publisher allows direct `npm publish`, not npm's default staged publishing, so a release doesn't wait for the owner's 2FA. Configuring it on npmjs.com is the owner's step.
