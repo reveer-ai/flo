@@ -30,15 +30,32 @@ function fail(what, result) {
 }
 
 // What npm has for the package: its versions and its `latest`. A package that
-// doesn't exist yet has neither.
+// doesn't exist yet has neither. npm 11 answers with an object, npm 12 with an
+// array holding that object. Any other answer fails the run, so a change in
+// npm's output can't be mistaken for "nothing published".
 function registry(exec, name) {
   const result = exec('npm', ['view', name, 'versions', 'dist-tags', '--json']);
   if (result.status !== 0) {
     if (/\bE404\b/.test(`${result.stdout}${result.stderr}`)) return { versions: [], latest: undefined };
     throw fail(`npm view ${name}`, result);
   }
-  const data = JSON.parse(result.stdout);
-  return { versions: [].concat(data.versions ?? []), latest: data['dist-tags']?.latest };
+  const unreadable = () => new Error(`The release couldn't read npm's answer for ${name}:\n${result.stdout.trim()}`);
+  let data;
+  try {
+    data = JSON.parse(result.stdout);
+  } catch {
+    throw unreadable();
+  }
+  if (Array.isArray(data)) {
+    if (data.length !== 1) throw unreadable();
+    [data] = data;
+  }
+  const versions = data?.versions;
+  const latest = data?.['dist-tags']?.latest;
+  // npm prints a lone version as a string rather than a list.
+  const list = [].concat(versions ?? []);
+  if (!list.length || !list.every((v) => typeof v === 'string') || typeof latest !== 'string') throw unreadable();
+  return { versions: list, latest };
 }
 
 export function release({ name, version, exec = run, log = console.log }) {

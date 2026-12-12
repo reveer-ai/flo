@@ -18,7 +18,7 @@ Every pull request to `main` SHALL run the tests and `npm pack --dry-run`, and S
 
 ### Requirement: A push to main publishes a new version
 
-On every push to `main`, after the tests pass, the version in `package.json` SHALL be published to npm as `flo-ai` if npm doesn't have it yet. A push whose version is already on npm SHALL publish nothing.
+On every push to `main`, after the tests pass, the version in `package.json` SHALL be published to npm as `flo-ai` if npm doesn't have it yet. A push whose version is already on npm SHALL publish nothing. If npm's answer about which versions it has can't be read, the run SHALL fail before anything is published, tagged or released.
 
 #### Scenario: Version bumped
 
@@ -36,6 +36,12 @@ On every push to `main`, after the tests pass, the version in `package.json` SHA
 
 - **WHEN** a push to `main` fails its tests
 - **THEN** nothing is published, tagged or released
+
+#### Scenario: npm's answer can't be read
+
+- **GIVEN** npm's answer about `flo-ai` isn't one the release recognizes, such as one with no list of versions
+- **WHEN** a commit is pushed to `main`
+- **THEN** the run fails, showing npm's answer, and nothing is published, tagged or released
 
 ### Requirement: Versions only move forward
 
