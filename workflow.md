@@ -8,9 +8,9 @@ All work is tracked in Linear, team **flo** (key `FLO`, under the reveer workspa
 
 ## The record: edda
 
-The record lives on its own `edda` branch, which holds only `edda/` and shares no history with the code (edda-ai 0.3.0, moved there in FLO-5 on 2026-12-12). Each checkout reads it at `edda/`, a link to its own copy at `.edda/`, and the code's branches ignore both. Record changes don't go through PRs or OpenSpec changes: save each one as you make it with `npx edda-ai save "<what changed>"`, which commits it to `edda` and pushes. The `main` ruleset doesn't cover `edda`, so saves push directly.
+The record lives on its own `edda` branch, which holds only the record and shares no history with the code (moved there in FLO-5 on 2026-12-12, with edda-ai 0.3.0). Since edda-ai 0.4.0 (FLO-7), each checkout reads it at `.edda/`, its own copy, which the code's branches ignore. 0.3.0 also made an `edda` link to that copy; 0.4.0 dropped it, and running `npx edda-ai init` in a worktree removes it. `.ignore` has `!/.edda` so `rg` searches the record; editors that don't read `.ignore`, such as Zed, need to be told to include `.edda`. Record changes don't go through PRs or OpenSpec changes: save each one as you make it with `npx edda-ai save "<what changed>"`, which commits it to `edda` and pushes. The `main` ruleset doesn't cover `edda`, so saves push directly.
 
-In a fresh clone, or a worktree made before the move, run `npx edda-ai init` to get the record. Worktrees made after it get their copy from edda's git hooks. Removing a worktree deletes its copy's unsaved changes without warning, so save first. Branches cut before FLO-5 still track an old `edda/`; rebase them onto `main` once FLO-5 merges.
+In a fresh clone, or a worktree made before the move, run `npx edda-ai init` to get the record. Worktrees made after it get their copy from edda's `post-checkout` hook. Removing a worktree deletes its copy's unsaved changes without warning, so save first. Branches cut before FLO-5 still track an old `edda/`; rebase them onto `main` once FLO-5 merges.
 
 ## Changes: OpenSpec
 
