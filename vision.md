@@ -16,7 +16,7 @@ The owner wants worktree isolation as part of flo itself (2026-12-15). A flo ses
 
 Carry over the conversation and findings. If edits already exist, move only those known to belong to the task and leave unrelated changes alone. If the session cannot establish a safe worktree or distinguish the task's edits, it pauses.
 
-Task worktrees live under `.flo/worktrees/` at the project root, with one directory per task branch (owner, 2026-12-15). Git must ignore `/.flo/worktrees/`. How flo enforces these rules is still open.
+When the harness already creates a worktree for the session's task, flo follows the harness's setup and works there, even if the harness uses a different path (owner, 2026-12-15). Worktrees created by flo live under `.flo/worktrees/` at the project root, with one directory per task branch. Git must ignore `/.flo/worktrees/`. How flo enforces these rules is still open.
 
 ## What it ships as
 
