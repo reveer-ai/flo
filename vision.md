@@ -8,7 +8,13 @@ Review is the idea flo started from: an agent should spin out a review agent bef
 
 flo doesn't promote a workflow (owner, 2026-12-04). Each project plans and tracks its work its own way, and flo's skills fit around that: they find what they need in the project and ask the user when they can't. The skills don't name particular products, workflows or models (models added 2026-12-06, since projects may use any suite), and their text is short prose rather than lists.
 
-What flo holds beyond `flo-review` isn't scoped yet; [ideas.md](ideas.md) collects ideas for it. FLO-1 set up the repository and shipped an empty package. FLO-2 to FLO-4 built the first skill, `flo-review`, which is flo's only skill as of `0.3.0`.
+FLO-1 set up the repository and shipped an empty package. FLO-2 to FLO-4 built the first skill, `flo-review`, which is flo's only skill as of `0.3.0`. [ideas.md](ideas.md) collects other possibilities that aren't decided yet.
+
+## Worktree isolation
+
+The owner wants worktree isolation as part of flo itself (2026-12-15). A flo session can read, investigate, and discuss in the main checkout. Once there is a concrete change to make, or investigation requires a write to the checkout or its Git index, the session moves into a dedicated worktree before writing. This includes proposals and experimental edits. A session can resume in the task's existing worktree if no other session is writing there.
+
+Carry over the conversation and findings. If edits already exist, move only those known to belong to the task and leave unrelated changes alone. If the session cannot establish a safe worktree or distinguish the task's edits, it pauses. Worktree placement and how flo enforces the rule are still open.
 
 ## What it ships as
 
