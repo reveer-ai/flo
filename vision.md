@@ -14,7 +14,9 @@ FLO-1 set up the repository and shipped an empty package. FLO-2 to FLO-4 built t
 
 The owner wants worktree isolation as part of flo itself (2026-12-15). A flo session can read, investigate, and discuss in the main checkout. Once there is a concrete change to make, or investigation requires a write to the checkout or its Git index, the session moves into a dedicated worktree before writing. This includes proposals and experimental edits. A session can resume in the task's existing worktree if no other session is writing there.
 
-Carry over the conversation and findings. If edits already exist, move only those known to belong to the task and leave unrelated changes alone. If the session cannot establish a safe worktree or distinguish the task's edits, it pauses. Worktree placement and how flo enforces the rule are still open.
+Carry over the conversation and findings. If edits already exist, move only those known to belong to the task and leave unrelated changes alone. If the session cannot establish a safe worktree or distinguish the task's edits, it pauses.
+
+Task worktrees must live inside the project's directory, in a path ignored by Git (owner, 2026-12-15). The exact path and how flo enforces these rules are still open.
 
 ## What it ships as
 
