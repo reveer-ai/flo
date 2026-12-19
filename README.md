@@ -21,14 +21,10 @@ Running it again replaces flo's skills with fresh copies, so don't edit them: pu
 In your project's root, run:
 
 ```bash
-flo update
-```
-
-If you don't have the `flo` command, run it through npx:
-
-```bash
 npx flo-ai update
 ```
+
+If you installed flo globally, `flo update` works too.
 
 It updates every copy of flo it finds to the latest version on npm, in this order:
 

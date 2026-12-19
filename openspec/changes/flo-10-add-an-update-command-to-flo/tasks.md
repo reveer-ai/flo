@@ -9,7 +9,7 @@
 ## 2. Release and record
 
 - [x] 2.1 Bump `version` to `0.4.0`, unless another change has taken it, then the next minor. Verify `npm test` passes and `npm pack --dry-run` lists what it did before
-- [x] 2.2 Update `README.md`: `flo update` is how to update, with `npx flo-ai update` for when the `flo` command isn't installed (owner, PR review, 2026-12-19), `npx flo-ai@latest update` for a copy installed before `0.4.0`, npm only, and the lockfile caveat for other package managers. Verify the commands it gives match the usage
+- [x] 2.2 Update `README.md`: `npx flo-ai update` is how to update, and `flo update` works for a global install (owner, PR review, 2026-12-19), `npx flo-ai@latest update` for a copy installed before `0.4.0`, npm only, and the lockfile caveat for other package managers. Verify the commands it gives match the usage
 - [x] 2.3 Update `vision.md` in the record, where it says rerunning `init` updates the skills and that `init` is flo's only command, and save it with `npx edda-ai save`. Verify the record's description of what flo ships matches the README
 
 ## Workflow follow-up
