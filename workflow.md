@@ -22,6 +22,8 @@ The repo was set up with OpenSpec 2.1.1. Agents don't upgrade OpenSpec as part o
 
 In 2.1.1, `openspec init` puts skills in `~/.agents/skills/` (machine-wide) unless it's given `--scope project`.
 
+FLO-11 is an exception to proposal-first (owner, 2026-12-19): it starts with a draft of the skill, worked out with the owner, and the OpenSpec change is written from that draft.
+
 A change that removes a capability's last requirement, such as renaming a capability (a remove plus an add), won't archive unless its `.openspec.yaml` sets `retire_capabilities: true`. With that set, archiving deletes the emptied spec (FLO-3, OpenSpec 2.1.1).
 
 ## Approval gates

@@ -6,7 +6,7 @@ flo is for workflow: it will handle the entire workflow for developing agentic s
 
 Review is the idea flo started from: an agent should spin out a review agent before code goes to a human for review, and designs and specs should get reviewed the same way. That's one part of the workflow, not the whole of it.
 
-flo doesn't promote a workflow (owner, 2026-12-04). Each project plans and tracks its work its own way, and flo's skills fit around that: they find what they need in the project and ask the user when they can't. The skills don't name particular products, workflows or models (models added 2026-12-06, since projects may use any suite), and their text is short prose rather than lists.
+flo doesn't promote a workflow (owner, 2026-12-04). Each project plans and tracks its work its own way, and flo's skills fit around that: they find what they need in the project and ask the user when they can't. The skills don't name particular products, workflows or models (models added 2026-12-06, since projects may use any suite), and their text is short prose rather than lists. The delegation skill (FLO-11) is an exception: it names specific models, because choosing among them is its whole job (owner, 2026-12-19). How it works them in is still open.
 
 FLO-1 set up the repository and shipped an empty package. FLO-2 to FLO-4 built the first skill, `flo-review`, which is flo's only skill as of `0.3.0`. [ideas.md](ideas.md) collects other possibilities that aren't decided yet.
 
