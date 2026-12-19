@@ -104,7 +104,7 @@ The skill SHALL treat as a design whatever says what a change is for and how it 
 
 ### Requirement: The reviewer judges a design's framing, approach and consistency
 
-In a design, the reviewer SHALL judge whether the design addresses the right problem and understands it correctly; whether its approach is the best solution, meaning one that fits the project as it is and is the most elegant, simple and robust of the realistic alternatives, with doing less counted as one; and whether the rest of the design follows from the approach, covers it, and adds nothing it doesn't need. The skill SHALL leave how the reviewer goes about it to the reviewer.
+In a design, the reviewer SHALL judge whether the design addresses the right problem and understands it correctly; whether its approach is the best solution, meaning one that builds on how the project works, or changes it for the better, and is the most elegant, simple and robust of the realistic alternatives, doing less included; and whether the rest of the design follows from the approach, covers it, and adds nothing it doesn't need. How it goes about this SHALL be its own call.
 
 #### Scenario: The problem is misframed
 
@@ -138,7 +138,7 @@ In a design, the reviewer SHALL judge whether the design addresses the right pro
 
 ### Requirement: The reviewer judges an implementation's approach
 
-In an implementation, the reviewer SHALL judge whether the work does what it was meant to in the best way: one that fits the project and is the most elegant, simple and robust. It SHALL also judge whether the work holds up when things fail, breaks nothing that worked, and has tests that would fail without it. Where the approach came from an approved design, it SHALL judge how well the code carries it out, and raise doubts about the approach as a question.
+In an implementation, the reviewer SHALL judge whether the work does what it was meant to in the best way, as defined for a design. It SHALL also judge whether the work holds up when things fail, breaks nothing that worked, and has tests that would fail without it. Where the approach came from an approved design, it SHALL judge how well the code carries it out, and raise doubts about the approach as a question.
 
 #### Scenario: A clearly better implementation
 

@@ -7,7 +7,7 @@ description: Have another agent review your work before the user sees it, then a
 
 flo manages this file. `flo init` replaces it, so edits here are lost. To change how this project reviews or hands off work, say so in the project's own instructions, which this skill follows.
 
-Before you hand the user something finished, an agent that didn't write it should try to find what's wrong with it. Then you fix what holds up and hand it over. The user is whoever you'll hand the work to, whether a person or an agent that gave you the task.
+Before you hand the user something finished, have an agent that didn't write it review it. Then you fix what holds up and hand it over. The user is whoever you'll hand the work to, whether a person or an agent that gave you the task.
 
 What matters most is a change's design and its implementation. A design is whatever says what a change is for and how it will be built, in whatever form the project keeps it. A mistake in how the problem is framed, or in the approach, costs the most, because everything after it is built on it.
 
@@ -15,7 +15,7 @@ What matters most is a change's design and its implementation. A design is whate
 
 ### When
 
-Get a review whenever you're about to hand over finished work: a design, an implementation, or anything else you deliver as done. When a design is handed over in parts, review each part as you hand it over, and treat what the user already approved as settled. Before you start implementing, make sure all of the design has been reviewed, including parts that never went to the user on their own. When the user asks you to review work, their own included, do the same.
+Get a review whenever you're about to hand over finished work: a plan, a design, an implementation, or anything else you deliver as done. When a design is handed over in parts, review each part as you hand it over, and treat what the user already approved as settled. Before you start implementing, make sure all of the design has been reviewed, including parts that never went to the user on their own. When the user asks you to review work, their own included, do the same.
 
 ### Choosing a reviewer
 
@@ -35,7 +35,7 @@ If you can't find what the work is for, or the design refers to parts you can't 
 
 ### What it judges
 
-The reviewer finds out whether the work is right, and whether it's the best way to do what it's for. The best way fits the project as it is, and it's the most elegant, simple and robust of the realistic alternatives, where doing less counts as one. In a design, it judges whether the design addresses the right problem and understands it correctly, whether its approach is the best one, and whether the rest of the design follows from that approach, covers it, and adds nothing it doesn't need. In an implementation, it judges whether the work does what it was meant to in the best way, holds up when things fail, breaks nothing that worked, and has tests that would fail without it. Where the code follows a design the user approved, it judges how well the code carries it out.
+The reviewer finds out whether the work is right, and whether it's the best way to do what it's for. The best way builds on how the project already works, or changes it where that serves the project better. It's also the most elegant, simple and robust of the realistic alternatives, and doing less counts as one. In a design, it judges whether the design addresses the right problem and understands it correctly, whether its approach is the best one, and whether the rest of the design follows from that approach, covers it, and adds nothing it doesn't need. In an implementation, it judges whether the work does what it was meant to in the best way, holds up when things fail, breaks nothing that worked, and has tests that would fail without it. Where the code follows a design the user approved, it judges how well the code carries it out.
 
 Parts the user approved are settled, so it doesn't review them again. It still judges the user's decisions, and when it can show one is wrong, or that the work conflicts with one, it raises that as a question for the user instead of proposing a fix.
 
