@@ -1,6 +1,38 @@
 # Spec Delta
 
+## RENAMED Requirements
+
+- FROM: `### Requirement: A fresh subagent on a model suited to the work reviews it`
+- TO: `### Requirement: A subagent that didn't write the work, on a model suited to it, reviews it`
+
 ## MODIFIED Requirements
+
+### Requirement: A subagent that didn't write the work, on a model suited to it, reviews it
+
+The skill SHALL have the agent use a review subagent that didn't write the work, with its own context, on a model capable enough for the work: the more complex the work and the project, the more capable the model. The skill SHALL NOT name particular models. The reviewer's model MAY be the agent's own.
+
+#### Scenario: Reviewer meets the bar
+
+- **WHEN** the agent starts the review
+- **THEN** the reviewer runs in a context of its own, on a model the agent judges capable enough for the work and the project
+
+#### Scenario: Same model as the implementer
+
+- **GIVEN** the agent runs on a model capable enough for the work
+- **WHEN** it starts a reviewer on that same model with a fresh context
+- **THEN** that satisfies the skill
+
+#### Scenario: A small change
+
+- **GIVEN** a small change in a simple project
+- **WHEN** the agent starts the reviewer on a fast, everyday model
+- **THEN** that satisfies the skill
+
+#### Scenario: No models named
+
+- **WHEN** someone reads the installed `SKILL.md`
+- **THEN** it names no particular model
+
 
 ### Requirement: Fixes are re-reviewed until nothing new is found
 
@@ -72,7 +104,7 @@ The skill SHALL treat as a design whatever says what a change is for and how it 
 
 ### Requirement: The reviewer judges a design's framing, approach and consistency
 
-In a design, the reviewer SHALL judge, in order of weight: whether the design addresses the right problem and understands it correctly; whether its approach is the best solution, meaning the most elegant, simple and robust of the realistic alternatives, with doing less counted as one; and whether the rest of the design follows from the approach, covers it, and adds nothing it doesn't need. The skill SHALL leave how the reviewer goes about it to the reviewer.
+In a design, the reviewer SHALL judge whether the design addresses the right problem and understands it correctly; whether its approach is the best solution, meaning one that fits the project as it is and is the most elegant, simple and robust of the realistic alternatives, with doing less counted as one; and whether the rest of the design follows from the approach, covers it, and adds nothing it doesn't need. The skill SHALL leave how the reviewer goes about it to the reviewer.
 
 #### Scenario: The problem is misframed
 
@@ -98,7 +130,82 @@ In a design, the reviewer SHALL judge, in order of weight: whether the design ad
 - **WHEN** the reviewer reviews them
 - **THEN** it reports the part of the approach no task covers
 
+#### Scenario: An approach at odds with the project
+
+- **GIVEN** a design that does something the project already does, in a different way, for no reason the design gives
+- **WHEN** the reviewer reviews it
+- **THEN** it reports the mismatch, pointing to how the project already does it
+
+### Requirement: The reviewer judges an implementation's approach
+
+In an implementation, the reviewer SHALL judge whether the work does what it was meant to in the best way: one that fits the project and is the most elegant, simple and robust. It SHALL also judge whether the work holds up when things fail, breaks nothing that worked, and has tests that would fail without it. Where the approach came from an approved design, it SHALL judge how well the code carries it out, and raise doubts about the approach as a question.
+
+#### Scenario: A clearly better implementation
+
+- **WHEN** the reviewer sees a simpler or more robust way to do what the code does
+- **THEN** it reports that way and why it's better
+
+#### Scenario: An approved approach
+
+- **GIVEN** the code follows an approach the user approved in its design
+- **WHEN** the reviewer doubts the approach itself
+- **THEN** it raises the doubt as a question for the user, not as a fix
+
+### Requirement: The agent gathers the design and asks when it falls short
+
+Before starting a design review, the agent SHALL gather what the work is for in its original words, the design, and what's already settled. It SHALL also look for anything else that bears on the work and include what's relevant. If it can't find what the work is for, or the design refers to parts it can't find, it SHALL tell the user what it found and ask whether that's everything before starting the reviewer. If no one can answer, it SHALL review what it has and say so in the handoff.
+
+#### Scenario: Everything is found
+
+- **WHEN** the agent finds the request, the design and what's settled
+- **THEN** it starts the reviewer without asking the user
+
+#### Scenario: The design refers to a missing part
+
+- **GIVEN** a design doc that refers to requirements the agent can't find
+- **WHEN** the agent gathers the design
+- **THEN** it tells the user what it found and asks whether that's everything, before the review starts
+
+#### Scenario: No one can answer
+
+- **GIVEN** the agent is running without a user to ask
+- **WHEN** what it gathered falls short
+- **THEN** it reviews what it has, and the handoff says what was missing
+
+#### Scenario: Supporting material
+
+- **GIVEN** a decision recorded elsewhere in the project bears on the design
+- **WHEN** the agent gathers material for the reviewer
+- **THEN** it points the reviewer to that decision too
+
 ## ADDED Requirements
+
+### Requirement: Reviewers are reused when that makes sense
+
+The agent SHALL continue a reviewer it already has when what that reviewer knows helps, giving it only what it doesn't already have. It SHALL start a fresh reviewer when there's none, when the work is separate enough that what a reviewer knows wouldn't help, or when part of the work is better judged without it, and that part MAY go to a reviewer of its own. When a reviewer it would continue can't be reached, it SHALL start a fresh one and give it what the old one had.
+
+#### Scenario: A revision with its reviewer at hand
+
+- **GIVEN** the reviewer of a proposal can still be reached
+- **WHEN** the agent reworks the proposal after the user's feedback
+- **THEN** it continues that reviewer, giving it the feedback and what changed
+
+#### Scenario: Unrelated work
+
+- **WHEN** the agent delivers work unrelated to anything a reviewer has seen
+- **THEN** it starts a fresh reviewer
+
+#### Scenario: A part better judged apart
+
+- **GIVEN** part of the work would be judged better by a reviewer that hasn't seen the rest
+- **WHEN** the agent gets the review
+- **THEN** that part goes to a reviewer of its own
+
+#### Scenario: A reviewer that can't be reached
+
+- **GIVEN** the coding assistant can't send a subagent another message, or the reviewer is gone
+- **WHEN** the agent would continue it
+- **THEN** it starts a fresh reviewer and gives it what the old one had
 
 ### Requirement: The user is whoever the work is handed to
 
@@ -231,13 +338,13 @@ In each later round, the author SHALL give the reviewer what changed, every find
 
 ### Requirement: A revision after the user's feedback is reviewed on what changed
 
-When the agent delivers reworked work after the user's feedback, and the change needs review, a fresh reviewer SHALL review it. It SHALL get the original material, the user's feedback in their own words and what changed since the last review. It SHALL judge the changes and how they fit the rest of the work, and SHALL NOT review unchanged parts again. What the feedback asked for SHALL count as the user's decision.
+When the agent delivers reworked work after the user's feedback, and the change needs review, a reviewer chosen as for any review SHALL review it. It SHALL get the original material if it doesn't have it, the user's feedback in their own words and what changed since the last review. It SHALL judge the changes and how they fit the rest of the work, and SHALL NOT review unchanged parts again. What the feedback asked for SHALL count as the user's decision.
 
 #### Scenario: The user asks for changes to a proposal
 
 - **GIVEN** the user read a proposal and asked for changes
 - **WHEN** the agent is about to deliver the reworked proposal
-- **THEN** a fresh reviewer gets the original material, the user's feedback as they gave it and what changed, and reviews the changes
+- **THEN** the reviewer gets the user's feedback as they gave it and what changed, and the original material if it doesn't have it, and reviews the changes
 
 #### Scenario: A change that clashes with an unchanged part
 
@@ -257,7 +364,7 @@ When the agent delivers reworked work after the user's feedback, and the change 
 
 #### Scenario: The earlier review's findings
 
-- **WHEN** the agent briefs the reviewer of a revision
+- **WHEN** the agent briefs a fresh reviewer of a revision
 - **THEN** it doesn't give it the findings of the review before the user saw the work
 
 #### Scenario: A revision that changes only how the work is put
