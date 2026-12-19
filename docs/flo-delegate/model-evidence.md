@@ -64,26 +64,14 @@ What models.md takes from these:
 - **Haiku vs Luna:** Haiku ahead on the index at every level and far ahead on Terminal-Bench, tied on FrontierCode 1.1 and AutomationBench; about 3× Luna's output tokens per task. Luna has the lowest non-hallucination rate measured.
 - **Speed:** Opus is slower than Sonnet and Haiku but faster per token than every GPT model, so models.md doesn't call it slow.
 
-## How plans pay for models
+## Fable on subscription plans
 
-**Claude plans** (Anthropic support articles 11145838, 11647753, 12429409, 17506494; Claude Code docs on costs and the status line):
-- Claude Code on Pro, Max and Ultra shares one limit with claude.ai and Claude Desktop. Usage depends on "which Claude model you're chatting with, and the effort level you've selected"; no per-model rate is published.
-- Pro and Max have a session limit that resets five hours after the first message, and a weekly limit at a fixed time per account. Verified Ultra accounts have no five-hour limit.
-- Max and Ultra have "a separate weekly limit for Fable", and Fable models "use your usage limits faster than other Claude models". Pro had Fable only during the Nov 9–16, 2026 launch offer; since then "Fable models go back to running on usage credits on Pro plans".
-- Usage credits are opt-in (Settings > Usage), billed "at standard API rates", up to a monthly spend limit or unlimited. Max and Ultra monthly API credits can't be used in Claude Code.
-- `/usage` shows plan usage bars and a breakdown by subagents; the support article says `/status` shows remaining allocation. claude.ai Settings > Usage shows the session and weekly resets.
-- The status line JSON carries `rate_limits.five_hour` and `rate_limits.seven_day`, each with `used_percentage` (0–100) and `resets_at` (Unix seconds), only for Pro, Max and Ultra subscribers and only after the first response; each window can be absent. No CLI command, file or environment variable exposes it to an agent.
-- With `ANTHROPIC_API_KEY` set, Claude Code bills per token instead of drawing on the plan. A subagent's requests draw on the same usage.
-- Not on Anthropic's pages (third-party, limitdex): Max is five times Pro's usage and Ultra ten times.
+models.md tells the agent not to choose Fable when the session runs on a subscription plan (owner, 2026-12-19). The facts behind it, from Anthropic's support articles 11145838 and 17506494:
+- On Pro, Fable has run only on usage credits since the launch offer ended on Nov 16, 2026: "Fable models go back to running on usage credits on Pro plans". Usage credits are billed "at standard API rates" (12429409).
+- On Max and Ultra, Fable has "a separate weekly limit", and Fable models "use your usage limits faster than other Claude models".
+- Where every model is billed per token, as on an API key or GitHub Copilot, nothing sets Fable apart beyond its cost per task.
 
-**ChatGPT plans** (OpenAI help articles 20001625, 12642688, 11369540):
-- Credit rates per 1M input / cached / output tokens at standard speed, the same on Plus, Pro and Business: Astra 6.3 200 / 10 / 1,000; Sol 6.2 50 / 2.5 / 250; Terra 6.1 25 / 1.25 / 125; Luna 2.5 / 0.25 / 12.5. That is 25 credits per dollar of API list price for each model. Fast costs 2× on personal plans.
-- None of the four is paid-only; only specialised configurations (Astra for Law, GPT-6 Cyber and others) need separate access.
-- Plus and Business Standard need room in both the five-hour and weekly windows; Pro and Business Premium have weekly only.
-- Past the limit, Plus and Pro can use credits already bought; "You only pay for new credits when you confirm a purchase or use automatic reload." Sessions on an API key are billed separately; plan credits aren't API credits.
-- Usage: `/status` in the Codex CLI, chatgpt.com/codex/settings/usage, ChatGPT Settings > Usage. No API for it is documented.
-- "Starting in December, Plus, Pro, and Business plans' usage allowance will be shared across ChatGPT and Codex", measured in tokens; rolling out to Plus.
-- Owner's observation (2026-12-19): ChatGPT on Plus, and OpenCode signed in with a ChatGPT Plus account, both knew the plan but failed to read usage percentages; Claude Code reported usage when asked.
+The owner observed (2026-12-19) that Claude Code, ChatGPT and OpenCode each knew when a session ran on a plan.
 
 ## Per model, from vendors
 
@@ -106,8 +94,7 @@ Checked and found wrong or unsupported: Luna's strength at parsing, factual reca
 - OpenAI: GPT-6 Sol and Luna https://openai.com/index/introducing-gpt-6-sol-and-luna/ ; GPT-6.1 Terra https://openai.com/index/introducing-gpt-6-1-terra/ ; GPT-6.2 Astra and Sol https://openai.com/index/introducing-gpt-6-2-astra-sol/ ; GPT-6.3 Astra https://openai.com/index/introducing-gpt-6-3-astra/ ; model pages https://developers.openai.com/api/docs/models/gpt-6-luna , https://developers.openai.com/api/docs/models/gpt-6.1-terra , https://developers.openai.com/api/docs/models/gpt-6.2-sol .
 - Artificial Analysis: https://artificialanalysis.ai/models/releases/ followed by claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5, claude-fable-5-2, gpt-6-luna, gpt-6-1-terra, gpt-6-2-sol, gpt-6-3-astra.
 - GitHub: models and pricing https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing ; supported models https://docs.github.com/en/copilot/reference/ai-models/supported-models ; model comparison https://docs.github.com/en/copilot/reference/ai-models/model-comparison .
-- Anthropic support: https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan , https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work , https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans , https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers ; Claude Code docs https://code.claude.com/docs/en/costs , https://code.claude.com/docs/en/statusline .
-- OpenAI help: https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits , https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business , https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan .
+- Anthropic support: https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan , https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans , https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers .
 - Artificial Analysis leaderboards: https://artificialanalysis.ai/evaluations/terminalbench-4-1 , https://artificialanalysis.ai/evaluations/aa-briefcase .
 - CNBC, GPT-6.3 Astra (2026-12-11): https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html
 
