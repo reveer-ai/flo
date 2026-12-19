@@ -24,7 +24,7 @@ After fixes that need review, the round's reviewer SHALL carry on: it verifies e
 
 #### Scenario: Review won't settle
 
-- **WHEN** the author and reviewer still disagree about a finding after each has answered the other
+- **WHEN** the author and reviewer have each laid out their case on a finding and still can't agree
 - **THEN** that finding isn't argued further, the handoff gives it to the user, and review of everything else goes on
 
 #### Scenario: New findings in every round
@@ -33,7 +33,64 @@ After fixes that need review, the round's reviewer SHALL carry on: it verifies e
 - **WHEN** a third round still finds something new
 - **THEN** review continues, and none of those findings is reported as unsettled
 
+### Requirement: A design is reviewed as each part is handed over, and before implementation
+
+When a design is handed to the user in parts, each part SHALL be reviewed as it's handed over, with what the user already approved given to the reviewer as settled. Before implementing a design, the agent SHALL make sure all of it has been reviewed, including parts never handed over on their own. The reviewer SHALL NOT review settled parts again, and SHALL raise as a question a conflict with them, or a settled decision it can show is wrong.
+
+#### Scenario: A design handed over in stages
+
+- **GIVEN** a project where the user approves a proposal before a design doc is written
+- **WHEN** the agent hands the proposal to the user, and later the design doc
+- **THEN** each is reviewed before it's handed over, and the design doc's reviewer gets the approved proposal as settled
+
+#### Scenario: A design handed over whole
+
+- **GIVEN** a project where the whole design goes to the user at once
+- **WHEN** the agent is about to hand it over
+- **THEN** the whole design is reviewed once
+
+#### Scenario: Parts never handed over on their own
+
+- **GIVEN** specs and tasks written after the last approval, with no approval of their own
+- **WHEN** implementation is about to start
+- **THEN** they are reviewed first
+
+#### Scenario: A conflict with settled parts
+
+- **WHEN** the reviewer finds that the new part conflicts with parts the user already approved
+- **THEN** it reports the conflict as a question, and doesn't propose changing what was approved
+
 ## ADDED Requirements
+
+### Requirement: The user is whoever the work is handed to
+
+Throughout the skill, the user SHALL mean whoever the agent will hand the work to, whether a person or another agent. Decisions, questions and unsettled findings the skill sends to the user SHALL go to them.
+
+#### Scenario: Work done for another agent
+
+- **GIVEN** an agent was given its task by another agent, and will hand the work back to it
+- **WHEN** a finding is unsettled, or would change something already decided
+- **THEN** it goes to the agent that gave the task
+
+#### Scenario: Work done for a person
+
+- **WHEN** the agent is doing work for a person
+- **THEN** that person is the user, as before
+
+### Requirement: The reviewer judges the user's decisions too
+
+The reviewer SHALL judge the user's decisions as it judges the rest of the work. When it can show a decision is wrong, it SHALL raise that as a question for the user, never as a fix.
+
+#### Scenario: A decision that doesn't hold up
+
+- **GIVEN** the user decided on an approach
+- **WHEN** the reviewer can show the decision doesn't hold up
+- **THEN** it reports why, as a question for the user, and proposes no change to it
+
+#### Scenario: A decision it merely doubts
+
+- **WHEN** the reviewer doubts a decision but can't show it's wrong
+- **THEN** it doesn't report it
 
 ### Requirement: Each review round covers its whole scope
 
@@ -53,13 +110,13 @@ Each round SHALL report every finding it can show within its scope in one report
 
 ### Requirement: Only a finding the author and reviewer can't agree on is unsettled
 
-A finding SHALL be unsettled only when the author and reviewer still disagree about it after each has answered the other's case. It SHALL NOT be argued in later rounds, and the handoff SHALL give it to the user with the reviewer's finding and the author's showing. A finding about a different issue SHALL NOT make the review unsettled.
+A finding SHALL be unsettled only when the author and reviewer have each laid out their case on it and still can't agree. It SHALL NOT be argued further, and the handoff SHALL take it to the user with both cases. A finding about a different issue SHALL NOT make the review unsettled.
 
-#### Scenario: A disagreement after one exchange
+#### Scenario: Each side has laid out its case
 
 - **GIVEN** the author declined a finding with a showing, and the reviewer answered that the showing doesn't hold
 - **WHEN** the author still holds that the finding is wrong
-- **THEN** the finding is unsettled, and the handoff gives the user the reviewer's finding and the author's showing
+- **THEN** the finding is unsettled, and the handoff takes it to the user with both cases
 
 #### Scenario: The author accepts the reviewer's answer
 
@@ -136,7 +193,7 @@ In each later round, the author SHALL give the reviewer what changed, every find
 
 ### Requirement: A revision after the user's feedback is reviewed on what changed
 
-When the agent delivers reworked work after the user's feedback, and the change needs review, a fresh reviewer SHALL review it. It SHALL get the original material, the user's feedback in their own words and what changed since the last review. It SHALL judge the changes and how they fit the rest of the work, and SHALL NOT reopen unchanged parts or what the user approved.
+When the agent delivers reworked work after the user's feedback, and the change needs review, a fresh reviewer SHALL review it. It SHALL get the original material, the user's feedback in their own words and what changed since the last review. It SHALL judge the changes and how they fit the rest of the work, and SHALL NOT review unchanged parts again. What the feedback asked for SHALL count as the user's decision.
 
 #### Scenario: The user asks for changes to a proposal
 
