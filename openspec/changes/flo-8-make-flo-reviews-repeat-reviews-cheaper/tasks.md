@@ -7,8 +7,8 @@
 
 ## 2. Release
 
-- [ ] 2.1 Bump `version` in `package.json` to `0.4.0`. Verify `npm test` passes and `npm pack --dry-run` lists `skills/flo-review/SKILL.md`
-- [ ] 2.2 Rewrite the PR description for review (status, what's in it, what was and wasn't verified), and verify `openspec validate flo-8-make-flo-reviews-repeat-reviews-cheaper --strict` passes
+- [x] 2.1 Bump `version` in `package.json` to `0.4.0`. Verify `npm test` passes and `npm pack --dry-run` lists `skills/flo-review/SKILL.md`
+- [x] 2.2 Rewrite the PR description for review (status, what's in it, what was and wasn't verified), and verify `openspec validate flo-8-make-flo-reviews-repeat-reviews-cheaper --strict` passes
 
 ## Workflow follow-up
 
