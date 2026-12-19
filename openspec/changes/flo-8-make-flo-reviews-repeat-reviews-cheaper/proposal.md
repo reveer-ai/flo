@@ -21,7 +21,9 @@ Implements Linear issue **FLO-8** (Make flo-review's repeat reviews cheaper).
 - **The reviewer judges the user's decisions too** (owner, 2026-12-19). A decision can be wrong. When the reviewer can show one is, it raises that as a question for the user. Approved parts still aren't reviewed again in full.
 - **The reviewer is pointed to the documents, not handed copies.** The author tells the reviewer where the request, issue, design and specs are kept, and pastes in only what exists nowhere the reviewer can read, such as the user's request in the conversation. They still go in their original form, never summarized, and the author's reasoning still stays out.
 
-The skill keeps its shape and its short prose, names no assistant's tools, and stays agnostic about workflow. Continuing a reviewer is described in general terms, since each assistant has its own way of doing it, if any.
+The owner's review of the draft (2026-12-19) splits steps 1 and 2 into sub-sections and tightens the text. It also makes three smaller changes to wording that predates this change: the definition of a design stops listing one planning tool's documents, the reviewer's model for intricate work is "more capable" and no longer "the most capable model you have", and the skill stops telling a design's reviewer what to read first.
+
+The skill keeps its three steps and its short prose, names no assistant's tools, and stays agnostic about workflow. Continuing a reviewer is described in general terms, since each assistant has its own way of doing it, if any.
 
 Bump `flo-ai` to `0.4.0`. This is a minor bump, because ending a review on agreement instead of a round cap changes how the skill behaves.
 
@@ -29,7 +31,7 @@ Bump `flo-ai` to `0.4.0`. This is a minor bump, because ending a review on agree
 
 ### Modified Capabilities
 
-- `flo-review`: the re-review requirement drops its fresh reviewer per round in favor of continuing the round's reviewer where the assistant allows, and drops the three-round cap. New requirements cover what makes a finding unsettled and sends it to the user, each round covering its whole scope, the test for whether a change gets reviewed (could it alter what the work says or does), declined findings going back to the reviewer with their showing, pointing the reviewer to its material rather than pasting it, revisions delivered after the user's feedback, who the user is, and the reviewer judging the user's decisions. The requirement on designs handed over in parts lets the reviewer question a settled decision it can show is wrong. The rest stays as it is.
+- `flo-review`: the re-review requirement drops its fresh reviewer per round in favor of continuing the round's reviewer where the assistant allows, and drops the three-round cap. New requirements cover what makes a finding unsettled and sends it to the user, each round covering its whole scope, the test for whether a change gets reviewed (could it alter what the work says or does), declined findings going back to the reviewer with their showing, pointing the reviewer to its material rather than pasting it, revisions delivered after the user's feedback, who the user is, and the reviewer judging the user's decisions. The requirement on designs handed over in parts lets the reviewer question a settled decision it can show is wrong. The definition of a design lists no kinds of planning document, and the requirement on judging a design leaves how the reviewer goes about it to the reviewer. The rest stays as it is.
 
 ## Impact
 

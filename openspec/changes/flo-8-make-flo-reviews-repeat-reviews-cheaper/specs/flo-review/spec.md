@@ -60,6 +60,44 @@ When a design is handed to the user in parts, each part SHALL be reviewed as it'
 - **WHEN** the reviewer finds that the new part conflicts with parts the user already approved
 - **THEN** it reports the conflict as a question, and doesn't propose changing what was approved
 
+### Requirement: A design is what a change is for and how it will be built
+
+The skill SHALL treat as a design whatever says what a change is for and how it will be built, in whatever form and however many parts the project keeps it. It SHALL NOT list particular kinds of planning document.
+
+#### Scenario: Specs and tasks are part of the design
+
+- **GIVEN** a change with an approved proposal, and specs and tasks written since
+- **WHEN** the agent decides what to review before implementing
+- **THEN** it treats the specs and tasks as part of the change's design
+
+### Requirement: The reviewer judges a design's framing, approach and consistency
+
+In a design, the reviewer SHALL judge, in order of weight: whether the design addresses the right problem and understands it correctly; whether its approach is the best solution, meaning the most elegant, simple and robust of the realistic alternatives, with doing less counted as one; and whether the rest of the design follows from the approach, covers it, and adds nothing it doesn't need. The skill SHALL leave how the reviewer goes about it to the reviewer.
+
+#### Scenario: The problem is misframed
+
+- **GIVEN** a design whose stated problem differs from what the user's request asks for
+- **WHEN** the reviewer reviews it
+- **THEN** it reports the mismatch, pointing to the request and the passage
+
+#### Scenario: A design that misdescribes the code
+
+- **GIVEN** a design that relies on the code behaving in a way it doesn't
+- **WHEN** the reviewer reviews it
+- **THEN** it reports the passage and what the code actually does
+
+#### Scenario: A workable but weaker approach
+
+- **GIVEN** a design whose approach would work, but a simpler one would solve the same problem as well
+- **WHEN** the reviewer reviews it
+- **THEN** it reports the simpler approach and why it's better
+
+#### Scenario: Tasks that don't cover the approach
+
+- **GIVEN** tasks that leave out part of the approach the design sets out
+- **WHEN** the reviewer reviews them
+- **THEN** it reports the part of the approach no task covers
+
 ## ADDED Requirements
 
 ### Requirement: The user is whoever the work is handed to
