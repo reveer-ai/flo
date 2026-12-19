@@ -36,7 +36,7 @@ By effort: Intelligence Index score / output tokens per index task. Cost per tas
 | Astra 6.3 | 39 / 3.9K | 54 / 9.8K | 58 / 17K | 59 / 24K | 61 / 53K | $8.06 |
 | Fable 5.2 | 51 / 46K | 54 / 55K | 58 / 122K | 59 / 199K | 62 / 333K | $32.63 |
 
-Benchmarks at max effort:
+Benchmarks at max effort (non-hallucination is AA-Omniscience):
 
 | Model | Terminal-Bench 4.1 | FrontierCode-AA 2.0 | AutomationBench-AA | GDPval-AA (Elo) | AA-Briefcase (Elo) | Non-hallucination |
 |---|---|---|---|---|---|---|
@@ -46,21 +46,44 @@ Benchmarks at max effort:
 | Sonnet 5.5 | 65.2% | 41.9% | 69.3% | 1838 | 1804 | 56.7% |
 | Sol 6.2 | 60.1% | 44.4% | 68.9% | 1549 | 1607 | 44.6% |
 | Opus 5.5 | 59.1% | 46.9% | 64.7% | 1866 | 1789 | 49.7% |
-| Astra 6.3 | 63.6%* | 48.1%* | 84.5%* | — | 1736* | 33.7%† |
+| Astra 6.3 | 66.2% | — | — | — | 1750 | — |
 | Fable 5.2 | 61.6% | 48.8% | 81.3% | 1833 | 1776 | 40.7% |
 
-\* AA's Astra page leaves these untagged and refers to a persistent configuration, so they may not be max effort. † Persistent variant.
+AA's Astra release page lists only its persistent configuration's sub-benchmark results (Terminal-Bench 4.1 63.6%, FrontierCode-AA 2.0 48.1%, AutomationBench-AA 84.5%, AA-Briefcase 1736, non-hallucination 33.7%), untagged. The max figures above come from AA's evaluation leaderboards (Terminal-Bench 4.1 Max 66.2%, Xhigh 66.7%; AA-Briefcase Max 1750). AA publishes no max result for Astra on the other columns, so models.md leaves them blank rather than mix in persistent results, which ran up to a day per problem.
+
+AA-Briefcase by effort (Elo): Astra max 1750, xhigh 1689, high 1644, medium 1486; Opus max 1789, xhigh 1753, high 1675, medium 1612, low 1276; Fable max 1776, xhigh 1731, high 1672, medium 1617, low 1559.
 
 Output speed (tokens/s, roughly constant across effort): Haiku about 230–260, Sonnet 135–150, Luna 115–140, Opus about 110, Fable about 109, Sol about 63, Astra about 55, Terra about 50. Time to first answer token at high effort: Sonnet 9 s, Astra 13 s, Sol 13 s, Terra 15 s, Haiku 19 s, Fable 22 s, Opus 24 s.
 
 What models.md takes from these:
 - **Sonnet vs Sol:** 2.3× (medium) to 7.6× (max) Sol's output tokens at the same effort; $12.25 vs $1.14 per task at max. Sol scores higher on the index at every level; Sonnet leads Terminal-Bench 4.1 and both Elo deliverable tests.
 - **Sol vs Opus:** index 54 vs 55 at max for $1.14 vs $12.22.
-- **Astra vs Opus:** ahead on the index (61 vs 55), Terminal-Bench 4.1, FrontierCode-AA and AutomationBench, behind on AA-Briefcase; $8.06 vs $12.22 per task at max (66%).
-- **Astra vs Fable:** same index score from medium up; 5.6× (medium) to 8× (xhigh) fewer output tokens; $8.06 vs $32.63 at max (25%). Fable leads AA-Briefcase (1776 vs 1736).
+- **Astra vs Opus:** ahead on the index (61 vs 55 at max, 54 vs 45 at medium) and Terminal-Bench 4.1 (66.2% vs 59.1%), behind on AA-Briefcase (1750 vs 1789 at max, 1486 vs 1612 at medium); $8.06 vs $12.22 per task at max (66%).
+- **Astra vs Fable:** same index score from medium up; 5.6× (medium) to 8× (xhigh) fewer output tokens; $8.06 vs $32.63 at max (25%). Fable leads AA-Briefcase (1776 vs 1750).
 - **Terra vs Sol:** at medium, 13.7K tokens at $5 against 16.8K at $10, so about 41% of Sol's cost per task, for 34 vs 48 on the index. At max their costs per task are about equal.
 - **Haiku vs Luna:** Haiku ahead on the index at every level and far ahead on Terminal-Bench, tied on FrontierCode 1.1 and AutomationBench; about 3× Luna's output tokens per task. Luna has the lowest non-hallucination rate measured.
 - **Speed:** Opus is slower than Sonnet and Haiku but faster per token than every GPT model, so models.md doesn't call it slow.
+
+## How plans pay for models
+
+**Claude plans** (Anthropic support articles 11145838, 11647753, 12429409, 17506494; Claude Code docs on costs and the status line):
+- Claude Code on Pro, Max and Ultra shares one limit with claude.ai and Claude Desktop. Usage depends on "which Claude model you're chatting with, and the effort level you've selected"; no per-model rate is published.
+- Pro and Max have a session limit that resets five hours after the first message, and a weekly limit at a fixed time per account. Verified Ultra accounts have no five-hour limit.
+- Max and Ultra have "a separate weekly limit for Fable", and Fable models "use your usage limits faster than other Claude models". Pro had Fable only during the Nov 9–16, 2026 launch offer; since then "Fable models go back to running on usage credits on Pro plans".
+- Usage credits are opt-in (Settings > Usage), billed "at standard API rates", up to a monthly spend limit or unlimited. Max and Ultra monthly API credits can't be used in Claude Code.
+- `/usage` shows plan usage bars and a breakdown by subagents; the support article says `/status` shows remaining allocation. claude.ai Settings > Usage shows the session and weekly resets.
+- The status line JSON carries `rate_limits.five_hour` and `rate_limits.seven_day`, each with `used_percentage` (0–100) and `resets_at` (Unix seconds), only for Pro, Max and Ultra subscribers and only after the first response; each window can be absent. No CLI command, file or environment variable exposes it to an agent.
+- With `ANTHROPIC_API_KEY` set, Claude Code bills per token instead of drawing on the plan. A subagent's requests draw on the same usage.
+- Not on Anthropic's pages (third-party, limitdex): Max is five times Pro's usage and Ultra ten times.
+
+**ChatGPT plans** (OpenAI help articles 20001625, 12642688, 11369540):
+- Credit rates per 1M input / cached / output tokens at standard speed, the same on Plus, Pro and Business: Astra 6.3 200 / 10 / 1,000; Sol 6.2 50 / 2.5 / 250; Terra 6.1 25 / 1.25 / 125; Luna 2.5 / 0.25 / 12.5. That is 25 credits per dollar of API list price for each model. Fast costs 2× on personal plans.
+- None of the four is paid-only; only specialised configurations (Astra for Law, GPT-6 Cyber and others) need separate access.
+- Plus and Business Standard need room in both the five-hour and weekly windows; Pro and Business Premium have weekly only.
+- Past the limit, Plus and Pro can use credits already bought; "You only pay for new credits when you confirm a purchase or use automatic reload." Sessions on an API key are billed separately; plan credits aren't API credits.
+- Usage: `/status` in the Codex CLI, chatgpt.com/codex/settings/usage, ChatGPT Settings > Usage. No API for it is documented.
+- "Starting in December, Plus, Pro, and Business plans' usage allowance will be shared across ChatGPT and Codex", measured in tokens; rolling out to Plus.
+- Owner's observation (2026-12-19): ChatGPT on Plus, and OpenCode signed in with a ChatGPT Plus account, both knew the plan but failed to read usage percentages; Claude Code reported usage when asked.
 
 ## Per model, from vendors
 
@@ -83,6 +106,9 @@ Checked and found wrong or unsupported: Luna's strength at parsing, factual reca
 - OpenAI: GPT-6 Sol and Luna https://openai.com/index/introducing-gpt-6-sol-and-luna/ ; GPT-6.1 Terra https://openai.com/index/introducing-gpt-6-1-terra/ ; GPT-6.2 Astra and Sol https://openai.com/index/introducing-gpt-6-2-astra-sol/ ; GPT-6.3 Astra https://openai.com/index/introducing-gpt-6-3-astra/ ; model pages https://developers.openai.com/api/docs/models/gpt-6-luna , https://developers.openai.com/api/docs/models/gpt-6.1-terra , https://developers.openai.com/api/docs/models/gpt-6.2-sol .
 - Artificial Analysis: https://artificialanalysis.ai/models/releases/ followed by claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5, claude-fable-5-2, gpt-6-luna, gpt-6-1-terra, gpt-6-2-sol, gpt-6-3-astra.
 - GitHub: models and pricing https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing ; supported models https://docs.github.com/en/copilot/reference/ai-models/supported-models ; model comparison https://docs.github.com/en/copilot/reference/ai-models/model-comparison .
+- Anthropic support: https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan , https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work , https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans , https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers ; Claude Code docs https://code.claude.com/docs/en/costs , https://code.claude.com/docs/en/statusline .
+- OpenAI help: https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits , https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business , https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan .
+- Artificial Analysis leaderboards: https://artificialanalysis.ai/evaluations/terminalbench-4-1 , https://artificialanalysis.ai/evaluations/aa-briefcase .
 - CNBC, GPT-6.3 Astra (2026-12-11): https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html
 
 ## Updating models.md
