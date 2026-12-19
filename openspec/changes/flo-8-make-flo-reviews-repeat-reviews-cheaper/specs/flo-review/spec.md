@@ -4,7 +4,7 @@
 
 ### Requirement: Fixes are re-reviewed until nothing new is found
 
-After fixes that need review, the reviewer of the round before SHALL carry on. It SHALL verify each earlier finding and then review what changed, without reopening what was settled. If the assistant can't continue that reviewer, a fresh reviewer SHALL do the same, given the original material, the earlier findings and what changed. Review SHALL stop when a review finds nothing new, and after three rounds at most, whichever reviewer ran them.
+After fixes that need review, the round's reviewer SHALL carry on: it verifies each earlier finding, then reviews what changed, without reopening what was settled. If it can't be continued, a fresh reviewer SHALL do the same, given the original material, the earlier findings and what changed. Rounds SHALL have no fixed limit, and review SHALL end when a round finds nothing new and every finding is resolved or unsettled.
 
 #### Scenario: Fixes changed code
 
@@ -24,10 +24,53 @@ After fixes that need review, the reviewer of the round before SHALL carry on. I
 
 #### Scenario: Review won't settle
 
-- **WHEN** the third round still finds something new
-- **THEN** the agent stops reviewing and the handoff lists what's still open
+- **WHEN** the author and reviewer still disagree about a finding after each has answered the other
+- **THEN** that finding isn't argued further, the handoff gives it to the user, and review of everything else goes on
+
+#### Scenario: New findings in every round
+
+- **GIVEN** each round finds something new, each time about a different part of the work
+- **WHEN** a third round still finds something new
+- **THEN** review continues, and none of those findings is reported as unsettled
 
 ## ADDED Requirements
+
+### Requirement: Each review round covers its whole scope
+
+Each round SHALL report every finding it can show within its scope in one report, rather than stopping at its first findings. The first review of a delivery SHALL cover the whole work. Each later round, and a revision's review, SHALL cover everything that changed since the last review.
+
+#### Scenario: Findings early in the first review
+
+- **GIVEN** the reviewer has found two problems early in its first review
+- **WHEN** it continues
+- **THEN** it reviews the rest of the work and reports every finding it can show in one report
+
+#### Scenario: A later round
+
+- **GIVEN** the author's fixes changed some passages in answer to findings, and others along the way
+- **WHEN** the next round reviews what changed
+- **THEN** it covers all of the changes, not only those made in answer to its findings
+
+### Requirement: Only a finding the author and reviewer can't agree on is unsettled
+
+A finding SHALL be unsettled only when the author and reviewer still disagree about it after each has answered the other's case. It SHALL NOT be argued in later rounds, and the handoff SHALL give it to the user with the reviewer's finding and the author's showing. A finding about a different issue SHALL NOT make the review unsettled.
+
+#### Scenario: A disagreement after one exchange
+
+- **GIVEN** the author declined a finding with a showing, and the reviewer answered that the showing doesn't hold
+- **WHEN** the author still holds that the finding is wrong
+- **THEN** the finding is unsettled, and the handoff gives the user the reviewer's finding and the author's showing
+
+#### Scenario: The author accepts the reviewer's answer
+
+- **WHEN** the reviewer answers a declined finding's showing and the author accepts the answer
+- **THEN** the author fixes the finding, and it isn't unsettled
+
+#### Scenario: A fix that hasn't worked yet
+
+- **GIVEN** the reviewer reports that a fix doesn't resolve its finding
+- **WHEN** the author agrees and fixes it again
+- **THEN** the finding isn't unsettled, and the next round checks the new fix
 
 ### Requirement: The reviewer is pointed to its material, not handed copies
 
