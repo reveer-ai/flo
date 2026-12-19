@@ -2,9 +2,9 @@
 
 ## 1. The command
 
-- [ ] 1.1 Add a stand-in `npm` for tests: a script put first on `PATH` that logs its arguments, answers `view` with a chosen version (or fails on request), answers `root -g` with a temporary folder, edits `package.json` for `install` (or fails on request), and runs this checkout's `bin/flo.js init` for `exec`. Verify a test can call it and read its log
-- [ ] 1.2 Add `update` to `bin/flo.js` as the design describes: the check for something to update, one `npm view`, then the global command, the dependency (keeping its range's style, and leaving other specs alone) and the skills, in that order, with a line before each step, npm's output passed through, and `flo is on <version>.` at the end. Add it to the usage. Verify each scenario in `specs/update/spec.md` with a test in `test/update.test.js` against the stand-in
-- [ ] 1.3 Update `test/cli.test.js` for the `cli` delta: the usage lists `update`, and `update` with anything after it is an unknown argument that writes nothing. Verify `npm test` passes
+- [x] 1.1 Add a stand-in `npm` for tests: a script put first on `PATH` that logs its arguments, answers `view` with a chosen version (or fails on request), answers `root -g` with a temporary folder, edits `package.json` for `install` (or fails on request), and runs this checkout's `bin/flo.js init` for `exec`. Verify a test can call it and read its log
+- [x] 1.2 Add `update` to `bin/flo.js` as the design describes: the check for something to update, one `npm view`, then the global command, the dependency (keeping its range's style, and leaving other specs alone) and the skills, in that order, with a line before each step, npm's output passed through, and `flo is on <version>.` at the end. Add it to the usage. Verify each scenario in `specs/update/spec.md` with a test in `test/update.test.js` against the stand-in
+- [x] 1.3 Update `test/cli.test.js` for the `cli` delta: the usage lists `update`, and `update` with anything after it is an unknown argument that writes nothing. Verify `npm test` passes
 
 ## 2. Release and record
 
