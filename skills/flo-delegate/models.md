@@ -4,39 +4,137 @@ flo manages this file. `flo init` replaces it, so edits here are lost. flo updat
 
 These are the models to delegate among as of 2026-12-19: the newest release of each Claude and GPT line. Choose only from the ones you can actually run, as SKILL.md describes.
 
+Every measurement here comes from Artificial Analysis (AA), which runs each model at each reasoning effort the same way. A model at one effort is in effect its own model, with its own capability and cost, so this file measures each one.
+
 ## The models
 
-Cost per task is Artificial Analysis's measured cost to run one task of its Intelligence Index at max effort, input and output included, the one figure measured the same way for all eight.
+| Model | In / cached / out per 1M | Positioning | Watch for |
+|---|---|---|---|
+| Claude Haiku 5.5 | $0.10 / $0.01 / $0.50 | Anthropic positions it for narrowly scoped work: summaries, classification, routing, focused edits across many files, computer use, subagent tasks | Anthropic points to Sonnet and Opus for complex agentic coding. Prompts over 100K tokens cost 5× as much |
+| GPT-6 Luna | $0.10 / $0.01 / $0.50 | OpenAI positions it for focused, high-volume tasks | In Chat Completions it calls functions only at effort none |
+| GPT-6.1 Terra | $1 / $0.05 / $5 | OpenAI positions it for high-volume automation: coding and terminal work, visual reasoning, computer use, clear writing | OpenAI says Sol and Astra are the better choice for the most complex coding |
+| Claude Sonnet 5.5 | $2 / $0.10 / $10 | Anthropic positions it for well-scoped everyday tasks, bug fixes, and polished documents, slides and spreadsheets | Anthropic says Opus is clearly stronger at complex, open-ended work needing sustained judgment. Higher-risk cybersecurity tasks visibly fall back to Sonnet 5; finding and fixing bugs in routine development is unaffected. On Anthropic's FrontierCode 1.1 it scored lower at max than at xhigh: at max it more often split work across subagents, which in two cases Cognition examined led to a timeout or edits beyond the task |
+| GPT-6.2 Sol | $2 / $0.10 / $10 | OpenAI positions it as its everyday model, from coding to running agents at scale | In two of OpenAI's tests it was more likely than GPT-6 Astra to leave out obstacles that blocked its work, such as a missing file. OpenAI says instructions it added in Codex substantially reduce this. Rejects effort none |
+| Claude Opus 5.5 | $4 / $0.20 / $20 | Anthropic positions it for complex, open-ended work needing sustained judgment, and long, sprawling jobs such as codebase-wide migrations and audits | Most cybersecurity tasks are re-routed to Opus 4.8; identifying and fixing bugs in routine development is not |
+| GPT-6.3 Astra | $8 / $0.40 / $40 | OpenAI positions it for its hardest work: engineering, professional analysis such as finance and legal, and visual, audio and video input | In some of OpenAI's alignment evaluations it was more likely than GPT-6.2 Astra to continue past warnings or take actions beyond what was asked, mostly lower-severity behaviors; it performed similarly on most. Its cybersecurity safeguards may block legitimate security work |
+| Claude Fable 5.2 | $8 / $0.20 / $40 | Anthropic positions it for ambitious, open-ended work in coding, science and finance, including long autonomous runs, and recommends starting with Opus for everyday coding and knowledge work | Flagged cybersecurity and biology work is re-routed to Opus 4.8 and Opus 5. Don't choose it when the session runs on a subscription plan rather than paying per token: on a plan it draws on usage credits or a separate, faster-draining limit. If you can't tell, ask before choosing it |
 
-| Level | Model | In / cached / out per 1M | Cost per task | Strengths | Watch for |
+## Levels
+
+A model at an effort reaches the level its Intelligence Index score falls in: Light below 30, Everyday 30 to 42, Strong 43 to 52, Advanced 53 to 55, Frontier 56 and up. Each level lists what reaches it, cheapest per task first. Higher levels are candidates for lower-level work too.
+
+| Level | Model and effort, with cost per task |
+|---|---|
+| Light | Luna low $0.005, Luna medium $0.05, Terra low $0.08, Luna high $0.11, Luna xhigh $0.16, Haiku low $0.18, Luna max $0.27, Haiku medium $0.46, Sonnet low $0.63, Haiku high $0.84, Sonnet medium $0.94 |
+| Everyday | Terra medium $0.20, Sol low $0.22, Terra high $0.31, Astra low $0.41, Terra xhigh $0.46, Opus low $1.16, Haiku xhigh $1.33, Sonnet high $1.98, Haiku max $2.28 |
+| Strong | Sol medium $0.47, Sol high $0.65, Sol xhigh $0.73, Terra max $1.08, Opus medium $2.91, Fable low $3.74, Opus high $4.17, Sonnet xhigh $4.96, Sonnet max $12.25 |
+| Advanced | Sol max $1.14, Astra medium $1.20, Fable medium $4.61, Opus xhigh $7.40, Opus max $12.22 |
+| Frontier | Astra high $2.39, Astra xhigh $3.37, Astra max $8.06, Fable high $11.00, Fable xhigh $18.26, Fable max $32.63 |
+
+The index is a broad composite. For a kind of work one of the measurements below covers, compare candidates on that too: a model at an effort that scores there like a level above can stand in for it, and one that trails the rest of its level by a wide margin counts as a level lower for that work.
+
+## Measurements by effort
+
+Which measurement fits which work:
+- **Terminal-Bench 4.1:** agentic work in a terminal, changing code and running tools over many steps.
+- **FrontierCode-AA 2.0:** hard coding problems.
+- **GDPval-AA and AA-Briefcase:** the quality of professional deliverables such as documents, analyses and spreadsheets, as Elo ratings. A 100-point gap means the higher one is preferred about 64% of the time.
+- **Non-hallucination:** on AA-Omniscience's knowledge questions, how often a model that doesn't know the answer declines rather than makes one up. It matters most when nobody will check the output against a source.
+
+A dash means AA hasn't measured it.
+
+### Intelligence Index
+
+| Model | Low | Medium | High | Xhigh | Max |
 |---|---|---|---|---|---|
-| Light | Claude Haiku 5.5 | $0.10 / $0.01 / $0.50 | $2.28 | Anthropic positions it for narrowly scoped work: summaries, classification, focused edits across many files, computer use, subagent tasks. Far ahead of Luna on agentic coding | Anthropic points to Sonnet and Opus for complex agentic coding. Spends about three times Luna's output tokens, and prompts over 100K tokens cost 5×; its measured cost per task exceeds Sol's |
-| Light | GPT-6 Luna | $0.10 / $0.01 / $0.50 | $0.27 | OpenAI positions it for focused, high-volume tasks. The lowest cost per task measured | The weakest here with tools and code. The lowest non-hallucination rate measured (21%), so it does best working from source text it's given |
-| Everyday | GPT-6.1 Terra | $1 / $0.05 / $5 | $1.08 | OpenAI positions it for well-scoped coding and terminal work, visual reasoning, computer use and clear writing, at high volume. Few output tokens per task | OpenAI says Sol and Astra are the better choice for the most complex coding |
-| Strong | Claude Sonnet 5.5 | $2 / $0.10 / $10 | $12.25 | Anthropic positions it for well-scoped everyday tasks, bug fixes and polished documents. Highest Terminal-Bench score here after Astra; on a par with Opus on deliverable quality | Spends two to eight times Sol's output tokens at the same effort. Scores far lower at medium effort than at max. At max it can fan work out to subagents, with timeouts and edits beyond the task, and it scored lower there than at xhigh |
-| Strong | GPT-6.2 Sol | $2 / $0.10 / $10 | $1.14 | OpenAI positions it as its everyday model, from coding to running agents. Reasons well on few tokens: 48 on the index at medium effort against 54 at max, and within a point of Opus's index score at about a tenth of the cost per task | Lower than Sonnet and Opus on deliverable quality (documents, reports). Leaves out obstacles, such as a missing file, unless told to report them |
-| Advanced | Claude Opus 5.5 | $4 / $0.20 / $20 | $12.22 | Anthropic positions it for complex, open-ended work needing sustained judgment, and long, sprawling work such as codebase-wide migrations and audits. Highest GDPval-AA score here | Flagged cybersecurity work is re-routed to Opus 4.8 |
-| Frontier | GPT-6.3 Astra | $8 / $0.40 / $40 | $8.06 | OpenAI positions it for its hardest work: engineering, professional analysis (finance, legal, data), and visual, audio and video input. Highest Terminal-Bench score here. The fewest output tokens per task of the Strong and higher models | Deliverable quality drops at lower effort: well below Opus and Fable at medium. More likely than earlier GPT models to push past warnings or act beyond what was asked. Safeguards can block legitimate security work |
-| Frontier | Claude Fable 5.2 | $8 / $0.20 / $40 | $32.63 | Anthropic positions it for ambitious, open-ended work in coding, science and finance, including long autonomous runs, and recommends starting with Opus for everyday coding and knowledge work. Highest index score here | The highest cost per task measured: about four times Astra's. Minutes to first token at high effort. Flagged cybersecurity and biology work is re-routed to Opus 4.8 and Opus 5. Don't choose it when the session runs on a subscription plan rather than paying per token: on a plan it draws on usage credits or a separate, faster-draining limit |
+| Haiku | 17 | 22 | 26 | 31 | 34 |
+| Luna | 9 | 16 | 19 | 21 | 24 |
+| Terra | 25 | 34 | 38 | 41 | 47 |
+| Sonnet | 23 | 28 | 38 | 46 | 52 |
+| Sol | 36 | 48 | 51 | 52 | 54 |
+| Opus | 32 | 45 | 48 | 54 | 55 |
+| Astra | 39 | 54 | 58 | 59 | 61 |
+| Fable | 51 | 54 | 58 | 59 | 62 |
 
-## Measured results
+### Cost per task
 
-From Artificial Analysis, which runs every model the same way. The Intelligence Index is a broad reasoning composite. Terminal-Bench 4.1 and FrontierCode-AA 2.0 measure agentic coding. GDPval-AA and AA-Briefcase measure the quality of professional deliverables such as documents and analyses, as Elo ratings. Benchmarks are at max effort; a dash means not measured at max.
+AA's cost to run one Intelligence Index task, input and output, at list prices with caching. Its tasks are long agentic runs, so use it to compare models and efforts, not to predict a bill. Where prompts stay short, models with long-prompt surcharges cost relatively less than shown.
 
-| Model | Index, medium | Index, max | Output tokens per task, medium | Terminal-Bench 4.1 | FrontierCode-AA 2.0 | GDPval-AA | AA-Briefcase |
-|---|---|---|---|---|---|---|---|
-| Haiku 5.5 | 22 | 34 | 70K | 33.3% | 34.9% | 1629 | 1567 |
-| Luna | 16 | 24 | 24K | 12.6% | 25.2% | 1446 | 1335 |
-| Terra | 34 | 47 | 14K | 56.6% | 42.1% | 1476 | 1396 |
-| Sonnet 5.5 | 28 | 52 | 39K | 65.2% | 41.9% | 1838 | 1804 |
-| Sol 6.2 | 48 | 54 | 17K | 60.1% | 44.4% | 1549 | 1607 |
-| Opus 5.5 | 45 | 55 | 53K | 59.1% | 46.9% | 1866 | 1789 |
-| Astra 6.3 | 54 | 61 | 10K | 66.2% | — | — | 1750 |
-| Fable 5.2 | 54 | 62 | 55K | 61.6% | 48.8% | 1833 | 1776 |
+| Model | Low | Medium | High | Xhigh | Max |
+|---|---|---|---|---|---|
+| Haiku | $0.18 | $0.46 | $0.84 | $1.33 | $2.28 |
+| Luna | $0.005 | $0.05 | $0.11 | $0.16 | $0.27 |
+| Terra | $0.08 | $0.20 | $0.31 | $0.46 | $1.08 |
+| Sonnet | $0.63 | $0.94 | $1.98 | $4.96 | $12.25 |
+| Sol | $0.22 | $0.47 | $0.65 | $0.73 | $1.14 |
+| Opus | $1.16 | $2.91 | $4.17 | $7.40 | $12.22 |
+| Astra | $0.41 | $1.20 | $2.39 | $3.37 | $8.06 |
+| Fable | $3.74 | $4.61 | $11.00 | $18.26 | $32.63 |
 
-At medium effort, AA-Briefcase puts Astra at 1486, Opus at 1612 and Fable at 1617.
+### Terminal-Bench 4.1
 
-Per-token price isn't cost per task. Sonnet and Sol charge the same per token, yet Sonnet's cost per task at max is about eleven times Sol's. Astra charges twice Opus's per-token price, yet costs about two-thirds as much per task. Effort multiplies tokens too, and every retry is paid for.
+| Model | Low | Medium | High | Xhigh | Max |
+|---|---|---|---|---|---|
+| Haiku | 13% | 15% | 23% | 29% | 33% |
+| Luna | 0% | 3% | 5% | 8% | 13% |
+| Terra | 15% | 32% | 43% | 46% | 57% |
+| Sonnet | 20% | 30% | 44% | 57% | 65% |
+| Sol | 38% | 54% | 58% | 55% | 60% |
+| Opus | 31% | 53% | 56% | 60% | 59% |
+| Astra | 48% | 61% | 64% | 67% | 66% |
+| Fable | 55% | 55% | 60% | 62% | 62% |
+
+### FrontierCode-AA 2.0
+
+| Model | Low | Medium | High | Xhigh | Max |
+|---|---|---|---|---|---|
+| Haiku | 8% | 16% | 23% | 30% | 35% |
+| Luna | 2% | 13% | 19% | 18% | 25% |
+| Terra | 24% | 35% | 37% | 37% | 42% |
+| Sonnet | 7% | 11% | 26% | 36% | 42% |
+| Sol | 31% | 41% | 40% | 43% | 44% |
+| Opus | 16% | 33% | 36% | 44% | 47% |
+| Astra | 23% | 45% | 45% | 45% | 48% |
+| Fable | 38% | 41% | 49% | 48% | 49% |
+
+### GDPval-AA
+
+| Model | Low | Medium | High | Xhigh | Max |
+|---|---|---|---|---|---|
+| Haiku | 1133 | 1285 | 1427 | 1524 | 1629 |
+| Luna | 1043 | 1274 | 1352 | 1378 | 1446 |
+| Terra | 1207 | 1327 | 1354 | 1417 | 1476 |
+| Sonnet | 1185 | 1329 | 1551 | 1745 | 1838 |
+| Sol | — | — | — | — | 1549 |
+| Opus | 1241 | 1593 | 1710 | 1837 | 1866 |
+| Astra | — | — | — | — | — |
+| Fable | 1548 | 1596 | 1719 | 1754 | 1833 |
+
+### AA-Briefcase
+
+| Model | Low | Medium | High | Xhigh | Max |
+|---|---|---|---|---|---|
+| Haiku | 1109 | 1361 | 1434 | 1516 | 1567 |
+| Luna | 744 | 1096 | 1183 | 1233 | 1335 |
+| Terra | 1032 | 1193 | 1264 | 1332 | 1396 |
+| Sonnet | 1268 | 1433 | 1628 | 1730 | 1804 |
+| Sol | 1230 | 1492 | 1536 | 1571 | 1607 |
+| Opus | 1276 | 1612 | 1675 | 1753 | 1789 |
+| Astra | 1168 | 1486 | 1644 | 1689 | 1750 |
+| Fable | 1559 | 1617 | 1672 | 1731 | 1776 |
+
+### Non-hallucination
+
+| Model | Low | Medium | High | Xhigh | Max |
+|---|---|---|---|---|---|
+| Haiku | 60% | 60% | 61% | 61% | 66% |
+| Luna | 15% | 15% | 15% | 16% | 21% |
+| Terra | 58% | 60% | 63% | 63% | 65% |
+| Sonnet | 52% | 50% | 36% | 38% | 57% |
+| Sol | 34% | 39% | 40% | 44% | 45% |
+| Opus | 34% | 33% | 36% | 35% | 50% |
+| Astra | 49% | 50% | 47% | 42% | 36% |
+| Fable | 44% | 42% | 42% | 40% | 41% |
 
 ## Prices that change with use
 
@@ -46,4 +144,6 @@ Price rises with prompt size. Above 100K tokens, Haiku costs 5× as much. Above 
 
 ## Reasoning effort
 
-Claude models take low, medium, high, xhigh and max. Haiku and Opus default to medium; Sonnet defaults to high on the API and medium in Claude Code. Anthropic recommends starting Fable at high and using xhigh only where it measurably helps. GPT models take low through max and default to medium; Luna and Terra also take none, and Sol rejects it. Astra also has a persistent mode that works a single problem for hours, up to a day; none of the results above use it.
+Claude models take low, medium, high, xhigh and max. Haiku and Opus default to medium; Sonnet defaults to high on the API and medium in Claude Code. Anthropic recommends starting Fable at high and using xhigh only where it measurably helps. GPT models take low through max and default to medium; Luna and Terra also take none, and Sol rejects it. Astra also has a persistent mode that works a single problem for hours, up to a day; none of the measurements here use it.
+
+Higher effort takes longer as well as costing more. On AA's speed test, the first answer token takes 3 to 13 seconds at medium and 1 to 6 minutes at max.

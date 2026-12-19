@@ -49,6 +49,24 @@ test('flo ships the flo-review skill', () => {
   assert.ok(existsSync(join(shipped, 'flo-review', 'SKILL.md')));
 });
 
+test('flo ships the flo-delegate skill with its model reference', () => {
+  assert.ok(existsSync(join(shipped, 'flo-delegate', 'SKILL.md')));
+  assert.ok(existsSync(join(shipped, 'flo-delegate', 'models.md')));
+});
+
+test('every relative link in a shipped skill stays inside it and resolves', () => {
+  for (const name of readdirSync(shipped)) {
+    const dir = join(shipped, name);
+    for (const [file, text] of Object.entries(tree(dir)).filter(([file]) => file.endsWith('.md'))) {
+      for (const [, target] of text.matchAll(/\]\(([^)#\s]+)\)/g)) {
+        if (/^[a-z]+:/.test(target)) continue;
+        assert.ok(!target.startsWith('/') && !target.startsWith('..'), `skills/${name}${file} links outside the skill: ${target}`);
+        assert.ok(existsSync(join(dir, file, '..', target)), `skills/${name}${file} links to missing ${target}`);
+      }
+    }
+  }
+});
+
 test('every shipped skill is named flo-<name>', () => {
   for (const name of readdirSync(shipped)) {
     assert.ok(name.startsWith('flo-'), `skills/${name} lacks the flo- prefix`);
