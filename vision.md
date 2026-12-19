@@ -22,7 +22,9 @@ When the harness already creates a worktree for the session's task, flo follows 
 
 An npm package, **`flo-ai`**, whose command is **`flo`**. The npm name `flo` belongs to an unrelated package, so `npx flo` won't run flo; it has to be `npx flo-ai`.
 
-flo ships skills, and `flo init` installs them: it copies them into the project's `.agents/skills/`, and if `.claude/skills/` exists, it symlinks them there to the `.agents/skills/` copies (owner, 2026-11-21). Rerunning it updates them. Besides `init`, the command answers only `--help` and `--version`.
+flo ships skills, and `flo init` installs them: it copies them into the project's `.agents/skills/`, and if `.claude/skills/` exists, it symlinks them there to the `.agents/skills/` copies (owner, 2026-11-21). Rerunning it replaces them with the running version's copies.
+
+`flo update` updates flo itself to the latest version on npm, using npm only (owner, FLO-10, 2026-12-19). It updates the global `flo` command if that's what's running, the project's `flo-ai` dependency in `package.json` and npm's lockfile (keeping a `^`, `~` or exact version's style, and leaving any other spec alone), and the project's flo skills, by running the new version's `flo init`, in that order. It first appeared in `0.4.0`. Besides `init` and `update`, the command answers only `--help` and `--version`.
 
 Every skill flo ships is named `flo-<name>` (owner, 2026-11-22), so a project can tell which skills in its skills folders flo manages. A test in `test/init.test.js` enforces it.
 
