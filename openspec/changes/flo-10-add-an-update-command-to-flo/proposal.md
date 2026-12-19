@@ -14,7 +14,7 @@ flo has no command for updating it. The README says to run `npx flo-ai init` aga
 - **It installs the latest version by number rather than running `npm update`**, which stays within the range `package.json` gives. While flo is on `0.x`, a range like `^0.3.0` never reaches `0.4.0`.
 - **It says which version flo is now on.** With no flo in the project or installed globally, it changes nothing, points to `flo init` and exits 1.
 - **If npm fails, it stops** with npm's reason and exits 1. The skills come last, so they stay as they were.
-- **`flo init` doesn't change.** The README gives `npx flo-ai update` as the way to update. A copy installed before this release doesn't have the command, so its first update is `npx flo-ai@latest update`.
+- **`flo init` doesn't change.** The README gives `flo update` as the way to update, and `npx flo-ai update` when the `flo` command isn't installed (owner, PR review, 2026-12-19). A copy installed before this release doesn't have the command, so its first update is `npx flo-ai@latest update`.
 - **Release as a minor version**, `0.4.0` unless another change takes it first.
 
 Out of scope: other package managers, telling users a release exists, choosing a version, and removing skills a later flo renames or drops. flo doesn't check which package manager a project uses. If a project that uses another one lists `flo-ai` as a dependency, `flo update` still runs npm there, which can add a `package-lock.json` and leaves the project's own lockfile out of date.
