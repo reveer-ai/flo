@@ -24,7 +24,7 @@ Bump `flo-ai` to `0.3.1`. This is a patch: it fills a gap and tightens the cost 
 
 ### Modified Capabilities
 
-- `flo-review`: the re-review requirement drops its fresh reviewer per round in favor of continuing the round's reviewer where the assistant allows, sends declined findings back with their showing, and decides on another round by whether a change could alter what the work says or does. The briefing requirement says to point the reviewer to documents rather than paste them. A new requirement covers revisions delivered after the user's feedback. The rest stays as it is.
+- `flo-review`: the re-review requirement drops its fresh reviewer per round in favor of continuing the round's reviewer where the assistant allows. New requirements cover the test for whether a change gets reviewed (could it alter what the work says or does), declined findings going back to the reviewer with their showing, pointing the reviewer to its material rather than pasting it, and revisions delivered after the user's feedback. The rest stays as it is.
 
 ## Impact
 
