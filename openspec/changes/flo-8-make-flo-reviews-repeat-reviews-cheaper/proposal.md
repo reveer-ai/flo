@@ -12,21 +12,19 @@ Implements Linear issue **FLO-8** (Make flo-review's repeat reviews cheaper).
 
 ## What Changes
 
-- **A revision is a delivery, reviewed only on what changed.** When the agent delivers reworked work after the user's feedback, it gets a review of what changed since the last review. The user's feedback and the parts the user approved go to the reviewer as settled. A revision that changes only wording needs no review, as with the re-review rounds now.
-- **The rounds of one delivery continue the same reviewer.** When the author's fixes call for another round, the reviewer from the round before carries on, given the fixes and asked to verify each finding and review what changed. If the assistant can't continue a subagent, a fresh reviewer gets the same material and the earlier findings, as now. Every new delivery, a revision included, still starts a fresh reviewer, so a reviewer never judges a new stage after already accepting the earlier ones. Rounds stop when nothing new turns up, or after three, as now.
+- **A revision is a delivery, reviewed only on what changed.** When the agent delivers reworked work after the user's feedback, it gets a review of what changed since the last review. The user's feedback and the parts the user approved go to the reviewer as settled. A revision needs review only if it could change what the work says or does, not only how it's put. This test replaces "more than wording" for re-review rounds too, since in a design a reworded sentence can change what it commits to.
+- **The rounds of one delivery continue the same reviewer.** When the author's fixes call for another round, the reviewer from the round before carries on, given what changed and the findings the author declined, each with how it's shown to be wrong. It verifies each finding and reviews what changed. If the assistant can't continue a subagent, a fresh reviewer gets the same material, the earlier findings and the same account of what changed and what was declined. Every new delivery, a revision included, still starts a fresh reviewer, so a reviewer never judges a new stage after already accepting the earlier ones. Rounds stop when nothing new turns up, or after three, as now.
 - **The reviewer is pointed to the documents, not handed copies.** The author tells the reviewer where the request, issue, design and specs are kept, and pastes in only what exists nowhere the reviewer can read, such as the user's request in the conversation. They still go in their original form, never summarized, and the author's reasoning still stays out.
 
 The skill keeps its shape and its short prose, names no assistant's tools, and stays agnostic about workflow. Continuing a reviewer is described in general terms, since each assistant has its own way of doing it, if any.
 
 Bump `flo-ai` to `0.3.1`. This is a patch: it fills a gap and tightens the cost of existing behavior, without adding a new kind of review.
 
-Open for the design doc: whether "only wording changed", which now decides both re-review rounds and revisions, needs a sharper line than it has.
-
 ## Capabilities
 
 ### Modified Capabilities
 
-- `flo-review`: the re-review requirement drops its fresh reviewer per round in favor of continuing the round's reviewer where the assistant allows. The briefing requirement says to point the reviewer to documents rather than paste them. A new requirement covers revisions delivered after the user's feedback. The rest stays as it is.
+- `flo-review`: the re-review requirement drops its fresh reviewer per round in favor of continuing the round's reviewer where the assistant allows, sends declined findings back with their showing, and decides on another round by whether a change could alter what the work says or does. The briefing requirement says to point the reviewer to documents rather than paste them. A new requirement covers revisions delivered after the user's feedback. The rest stays as it is.
 
 ## Impact
 
