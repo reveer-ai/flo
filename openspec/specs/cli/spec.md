@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The `flo` command that the `flo-ai` npm package installs: what it answers, where its output goes, and how it exits. Its one command, `init`, has its own spec (`init`).
+The `flo` command that the `flo-ai` npm package installs: what it answers, where its output goes, and how it exits. Its commands, `init` and `update`, each have their own spec (`init` and `update`).
 
 ## Requirements
 
@@ -22,7 +22,7 @@ The npm package `flo-ai` SHALL provide one executable, `flo`, runnable without a
 
 ### Requirement: Help describes flo and its options
 
-`flo` with no arguments, or with exactly `--help`, SHALL print a usage text to stdout and exit 0. The usage SHALL say in one line what flo is, list the `init` command with what it does, and list `--help` and `--version`.
+`flo` with no arguments, or with exactly `--help`, SHALL print a usage text to stdout and exit 0. The usage SHALL say in one line what flo is, list the `init` and `update` commands with what each does, and list `--help` and `--version`.
 
 #### Scenario: No arguments
 
@@ -39,6 +39,11 @@ The npm package `flo-ai` SHALL provide one executable, `flo`, runnable without a
 - **WHEN** someone reads the usage
 - **THEN** it lists `init` as installing flo's skills into the current project, and doesn't say flo has no commands
 
+#### Scenario: Usage lists update
+
+- **WHEN** someone reads the usage
+- **THEN** it lists `update` as updating flo to the latest version
+
 ### Requirement: --version prints the installed version
 
 `flo --version` SHALL print the installed package's version, as `package.json` states it, followed by a newline and nothing else, and exit 0.
@@ -51,7 +56,7 @@ The npm package `flo-ai` SHALL provide one executable, `flo`, runnable without a
 
 ### Requirement: Anything else is an error
 
-Any other arguments SHALL make `flo` print `Unknown argument:` followed by the arguments, then the usage, to stderr, and exit 1. This covers unknown flags, unknown words, `init` with anything after it, and `--help` or `--version` combined with anything else. It SHALL write no files.
+Any other arguments SHALL make `flo` print `Unknown argument:` followed by the arguments, then the usage, to stderr, and exit 1. This covers unknown flags, unknown words, `init` or `update` with anything after it, and `--help` or `--version` combined with anything else. It SHALL write no files.
 
 #### Scenario: Unknown word
 
@@ -65,5 +70,5 @@ Any other arguments SHALL make `flo` print `Unknown argument:` followed by the a
 
 #### Scenario: Nothing is written
 
-- **WHEN** `flo` runs with arguments other than exactly `init` in a directory
+- **WHEN** `flo` runs with arguments other than exactly `init` or exactly `update` in a directory
 - **THEN** the directory's contents are unchanged afterwards

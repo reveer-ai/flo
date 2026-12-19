@@ -1,0 +1,60 @@
+#!/usr/bin/env node
+// A stand-in for npm, put first on PATH by test/update.test.js. It logs each
+// call's arguments to $FAKE_NPM_LOG, one JSON array per line, and acts it out:
+//   view       prints $FAKE_NPM_LATEST
+//   root -g    prints $FAKE_NPM_ROOT
+//   install    sets flo-ai in ./package.json, as npm would (not with -g)
+//   exec       runs this checkout's bin/flo.js init
+// $FAKE_NPM_FAIL lists calls that fail instead, comma-separated:
+// view, install, install-g, exec.
+import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const args = process.argv.slice(2);
+if (process.env.FAKE_NPM_LOG) appendFileSync(process.env.FAKE_NPM_LOG, `${JSON.stringify(args)}\n`);
+const failing = (process.env.FAKE_NPM_FAIL ?? '').split(',');
+const fail = (name) => {
+  if (!failing.includes(name)) return;
+  process.stderr.write(`npm error stand-in failure: ${name}\n`);
+  process.exit(1);
+};
+
+switch (args[0]) {
+  case 'view':
+    fail('view');
+    process.stdout.write(`${process.env.FAKE_NPM_LATEST}\n`);
+    break;
+  case 'root':
+    process.stdout.write(`${process.env.FAKE_NPM_ROOT}\n`);
+    break;
+  case 'install': {
+    if (args.includes('-g')) {
+      fail('install-g');
+      break;
+    }
+    fail('install');
+    const version = args.find((arg) => arg.startsWith('flo-ai@')).slice('flo-ai@'.length);
+    const prefix = args.includes('--save-exact')
+      ? ''
+      : (args.find((arg) => arg.startsWith('--save-prefix='))?.slice('--save-prefix='.length) ?? '^');
+    const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+    const section = ['dependencies', 'devDependencies', 'optionalDependencies'].find((name) => pkg[name]?.['flo-ai']);
+    pkg[section]['flo-ai'] = `${prefix}${version}`;
+    writeFileSync('package.json', `${JSON.stringify(pkg, null, 2)}\n`);
+    writeFileSync(
+      'package-lock.json',
+      `${JSON.stringify({ lockfileVersion: 3, packages: { 'node_modules/flo-ai': { version } } }, null, 2)}\n`,
+    );
+    break;
+  }
+  case 'exec': {
+    fail('exec');
+    const bin = fileURLToPath(new URL('../../../bin/flo.js', import.meta.url));
+    const result = spawnSync(process.execPath, [bin, 'init'], { stdio: 'inherit' });
+    process.exit(result.status ?? 1);
+  }
+  default:
+    process.stderr.write(`npm error stand-in doesn't know: ${args.join(' ')}\n`);
+    process.exit(1);
+}
