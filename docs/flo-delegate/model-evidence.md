@@ -1,51 +1,92 @@
 # flo-delegate model evidence
 
-For maintainers of `skills/flo-delegate/models.md`. It doesn't ship: `flo init` copies only `skills/`. Checked 2026-12-19.
+For maintainers of `skills/flo-delegate/models.md`. It doesn't ship: `flo init` copies only `skills/`. Everything here was checked on 2026-12-19 against the sources at the end, and every claim in models.md traces to it.
 
-Most benchmark numbers are vendor-reported, and vendors run their own harnesses and effort levels, so cross-vendor comparisons are directional. Independent results are marked.
+Vendor benchmarks run on the vendor's own harness and effort levels, so cross-vendor comparisons from them are directional. Artificial Analysis (AA) measures all eight models the same way, so models.md leans on it for comparisons, and on vendors for positioning and caveats.
 
-## Status of this file
+## Lineup and prices
 
-- **Prices:** all eight models checked against GitHub's models-and-pricing page on 2026-12-19, which bills at vendor list price.
-- **Lineup:** no Claude or GPT release since 2026-12-07 other than GPT-6.3 Astra (2026-12-11). Claude Fable 5.2 (2026-11-09) predates that but wasn't in the earlier draft. GitHub Copilot lists GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna as the newest of each GPT line.
-- **Fable 5.2 and GPT-6.3 Astra:** profiled from primary sources below.
-- **Haiku 5.5, Luna, Terra, Sonnet 5.5, Sol, Opus 5.5:** strengths and weaknesses carried over from the earlier draft (checked 2026-12-07) and not re-checked here. Re-verify before the change lands.
+The newest of each line on 2026-12-19: Claude Haiku 5.5 (2026-10-07), Sonnet 5.5 (2026-09-28), Opus 5.5 (2026-09-22) and Fable 5.2 (2026-11-09); GPT-6 Luna (2026-09-22), GPT-6.1 Terra (2026-10-26), GPT-6.2 Sol (2026-11-17) and GPT-6.3 Astra (2026-12-11). No other Claude or GPT model shipped in December. GitHub Copilot lists the same four GPT models as the newest of their lines.
 
-## Claude Fable 5.2
+Prices per 1M tokens, from GitHub's models-and-pricing page (vendor list price), confirmed on each vendor's page:
 
-Released 2026-11-09; successor to Fable 5.1 (2026-09-01). API ID `claude-fable-5-2`. $8 / $40 per 1M, cache reads $0.20 (down from $10 / $50). Fast mode $16 / $80. 1M context, 128K output.
+| Model | Input | Cached | Cache write | Output | Long prompts |
+|---|---|---|---|---|---|
+| Haiku 5.5 | $0.10 | $0.01 | $0.125 | $0.50 | Over 100K: $0.50 / $0.05 / $2.50 |
+| Luna | $0.10 | $0.01 | $0.125 (30 min) | $0.50 | Over 272K: 2× input and cache, 1.5× output, whole request |
+| Terra | $1 | $0.05 | $1.25 (30 min), $2.50 (12 h) | $5 | Same rule |
+| Sonnet 5.5 | $2 | $0.10 | $2.50 | $10 | Flat |
+| Sol 6.2 | $2 | $0.10 | $2.50 (30 min), $5 (12 h) | $10 | Same rule as Luna |
+| Opus 5.5 | $4 | $0.20 | $5 | $20 | Flat |
+| Astra 6.3 | $8 | $0.40 | $10 | $40 | Over 272K: $16 / $0.80 / $60 |
+| Fable 5.2 | $8 | $0.20 | $10 | $40 | Flat |
 
-- **Positioning.** Anthropic: its most capable generally available model, for ambitious, open-ended work in coding, scientific research and finance; for everyday coding and knowledge work it recommends starting with Opus 5.5. GitHub: "Long-horizon, autonomous coding and knowledge-work"; best for "substantial, long-running coding tasks, including deep codebase research."
-- **Vendor benchmarks** (against Opus 5.5): FrontierCode 2.0 49.1% (xhigh) vs 45.5%; FrontierSWE v2 69.9% vs 62.3%; Terminal-Bench-Science 0.1 74.6% vs 58.7%; OSWorld 2.1 89.3% vs 87.2%; Humanity's Last Exam with tools 74.2% vs 67.7%; Remote Labor Index 41.3% vs 21.3%. Trails Opus 5.5 on AA-Briefcase Elo (1785 vs 1800).
-- **Independent (Artificial Analysis):** Intelligence Index 62 at max, 59 xhigh, 58 high, 54 medium, 51 low (same page: Opus 5.5 55, Sonnet 5.5 52, Haiku 5.5 34). Output tokens per task 333K at max, 122K at high, 55K at medium. $32.63 per index task at max. 51 minutes per task at max; time to first answer token 254 s at max, 22 s at high. About 109 tokens/s. Omniscience non-hallucination rate 40.7%.
-- **Effort.** Anthropic's API guidance: start at high; gains above it are uneven, so use xhigh only where measured, and max rarely.
-- **Caveats.** Flagged cybersecurity work falls back to Opus 4.8 and biology to Opus 5; API callers configure the fallback. 30-day retention required by default. Customers report long unattended runs (a 10–12 hour audit with about 170 reviewer agents) and coordinating faster models.
+## Independent measurements (Artificial Analysis)
 
-## GPT-6.3 Astra
+By effort: Intelligence Index score / output tokens per index task. Cost per task is published at max only.
 
-Released 2026-12-11, a month after GPT-6.2 Astra (2026-11-17/18). API ID `gpt-6.3-astra`. $8 / $0.40 cached / $40 per 1M up to 272K input; $16 / $0.80 / $60 above. Prices unchanged from GPT-6.2 Astra.
+| Model | Low | Medium | High | Xhigh | Max | Cost per task at max |
+|---|---|---|---|---|---|---|
+| Haiku 5.5 | 17 / 40K | 22 / 70K | 26 / 109K | 31 / 164K | 34 / 281K | $2.28 |
+| Luna | 9 / 3.5K | 16 / 24K | 19 / 41K | 21 / 53K | 24 / 90K | $0.27 |
+| Terra | 25 / 5.6K | 34 / 14K | 38 / 21K | 41 / 30K | 47 / 66K | $1.08 |
+| Sonnet 5.5 | 23 / 27K | 28 / 39K | 38 / 73K | 46 / 152K | 52 / 347K | $12.25 |
+| Sol 6.2 | 36 / 8.1K | 48 / 17K | 51 / 24K | 52 / 28K | 54 / 45K | $1.14 |
+| Opus 5.5 | 32 / 24K | 45 / 53K | 48 / 73K | 54 / 125K | 55 / 202K | $12.22 |
+| Astra 6.3 | 39 / 3.9K | 54 / 9.8K | 58 / 17K | 59 / 24K | 61 / 53K | $8.06 |
+| Fable 5.2 | 51 / 46K | 54 / 55K | 58 / 122K | 59 / 199K | 62 / 333K | $32.63 |
 
-- **Positioning.** OpenAI: its flagship "for your hardest work": software and hardware engineering, visual, audio and video understanding, professional work (finance, legal), and long-running tasks through persistent mode (hours, up to a day per problem). GitHub: "Agentic coding, long-running tasks, and terminal work." OpenAI positions GPT-6.2 Sol as the everyday model beneath it.
-- **Vendor benchmarks** (OpenAI's table, cost per task in brackets): Terminal-Bench 4.1 67.3% ($4.40) vs Opus 5.5 65.8% ($14.30) and Fable 5.2 65.8% ($49.98); FrontierCode-AA 2.0 48.4% ($7.78) vs Opus 46.9% ($13.46) and Fable 48.8% ($43.37); Vals Index 71.7% ($15.94) vs Opus 68.6% ($24.93) and Fable 70.4% ($17.93); Vals Code Migration 89.6% vs Opus 80.5% and Fable 85.8%. Cheaper per task than Opus 5.5 on every row OpenAI reports.
-- **Independent (Artificial Analysis):** Intelligence Index 61 at max, 59 xhigh, 58 high, 54 medium, 39 low. Output tokens per task 52.6K at max, 17.1K at high, 9.8K at medium. $8.06 per index task at max. 16 minutes per task at max; time to first answer token 152 s at max, 13 s at high, 3 s at medium. About 55 tokens/s. Omniscience non-hallucination rate 33.7% (persistent variant). Terminal-Bench 4.1 63.6%.
-- **Fable comparison.** Same index scores from medium effort up, with six to eight times fewer output tokens at the same per-token price: about a quarter of Fable's cost per task at max. Fable hallucinates less on Omniscience (40.7% vs 33.7%).
-- **Caveats.** In some alignment evaluations it was more likely to continue past warnings or take actions beyond what the user asked (mainly lower severity, per OpenAI). Cybersecurity safeguards may block legitimate security work. GPT-6.2 Astra and Sol were more likely to leave out obstacles such as a missing file; OpenAI says instructions reduce this.
+Benchmarks at max effort:
+
+| Model | Terminal-Bench 4.1 | FrontierCode-AA 2.0 | AutomationBench-AA | GDPval-AA (Elo) | AA-Briefcase (Elo) | Non-hallucination |
+|---|---|---|---|---|---|---|
+| Haiku 5.5 | 33.3% | 34.9% | 45.9% | 1629 | 1567 | 65.8% |
+| Luna | 12.6% | 25.2% | 45.9% | 1446 | 1335 | 20.7% |
+| Terra | 56.6% | 42.1% | 64.0% | 1476 | 1396 | 65.5% |
+| Sonnet 5.5 | 65.2% | 41.9% | 69.3% | 1838 | 1804 | 56.7% |
+| Sol 6.2 | 60.1% | 44.4% | 68.9% | 1549 | 1607 | 44.6% |
+| Opus 5.5 | 59.1% | 46.9% | 64.7% | 1866 | 1789 | 49.7% |
+| Astra 6.3 | 63.6%* | 48.1%* | 84.5%* | — | 1736* | 33.7%† |
+| Fable 5.2 | 61.6% | 48.8% | 81.3% | 1833 | 1776 | 40.7% |
+
+\* AA's Astra page leaves these untagged and refers to a persistent configuration, so they may not be max effort. † Persistent variant.
+
+Output speed (tokens/s, roughly constant across effort): Haiku about 230–260, Sonnet 135–150, Luna 115–140, Opus about 110, Fable about 109, Sol about 63, Astra about 55, Terra about 50. Time to first answer token at high effort: Sonnet 9 s, Astra 13 s, Sol 13 s, Terra 15 s, Haiku 19 s, Fable 22 s, Opus 24 s.
+
+What models.md takes from these:
+- **Sonnet vs Sol:** 2.3× (medium) to 7.6× (max) Sol's output tokens at the same effort; $12.25 vs $1.14 per task at max. Sol scores higher on the index at every level; Sonnet leads Terminal-Bench 4.1 and both Elo deliverable tests.
+- **Sol vs Opus:** index 54 vs 55 at max for $1.14 vs $12.22.
+- **Astra vs Opus:** ahead on the index (61 vs 55), Terminal-Bench 4.1, FrontierCode-AA and AutomationBench, behind on AA-Briefcase; $8.06 vs $12.22 per task at max (66%).
+- **Astra vs Fable:** same index score from medium up; 5.6× (medium) to 8× (xhigh) fewer output tokens; $8.06 vs $32.63 at max (25%). Fable leads AA-Briefcase (1776 vs 1736).
+- **Terra vs Sol:** at medium, 13.7K tokens at $5 against 16.8K at $10, so about 41% of Sol's cost per task, for 34 vs 48 on the index. At max their costs per task are about equal.
+- **Haiku vs Luna:** Haiku ahead on the index at every level and far ahead on Terminal-Bench, tied on FrontierCode 1.1 and AutomationBench; about 3× Luna's output tokens per task. Luna has the lowest non-hallucination rate measured.
+- **Speed:** Opus is slower than Sonnet and Haiku but faster per token than every GPT model, so models.md doesn't call it slow.
+
+## Per model, from vendors
+
+- **Haiku 5.5.** Anthropic: for summarization, classification, routing and compaction; "a fast, cost-efficient subagent for coding and well-defined tasks"; computer use for repetitive tasks; "direct edits and small, specific changes that need to apply across many files." "Best suited to more narrowly scoped tasks"; "Sonnet 5.5 and Opus 5.5 remain better choices for complex agentic coding tasks like those measured by Terminal-Bench 4.0" (39.2% vs Sonnet's 70.6%; Luna 16.4%). OSWorld 2.1 72.4% vs Luna 48.9%. First Haiku with effort control. Its updated tokenizer uses slightly more tokens per task.
+- **Luna.** OpenAI: "our most efficient model for focused, high-volume tasks." Effort none, low, medium (default), high, xhigh, max; function calling in Chat Completions only at none. 1.05M context, 128K output. OpenAI's pages don't claim strengths in extraction or recall; models.md's "simple, high-volume text work" rests on the positioning and AA's cost per task.
+- **Terra.** OpenAI: "a fast, efficient model that combines detailed visual reasoning and precise computer use alongside clearer, more natural writing," for high-volume automation. "For the most complex coding tasks, GPT-6.1 Sol and GPT-6 Astra remain the better choice." Terminal-Bench 4.0 50.3% at max. OpenAI's "over three times faster" than Sol and Astra is task completion on its own Agents' Last Exam; AA measures Terra's tokens/s below Sol's, so models.md doesn't claim speed. Effort none through max, default medium. 1.05M context.
+- **Sonnet 5.5.** Anthropic: "strongest at well-scoped everyday tasks, fixing bugs, and creating polished documents, slides, and spreadsheets"; "Opus 5.5 remains clearly stronger at complex, open-ended work requiring sustained judgment"; "complements Opus 5.5 best when running at lower effort settings." Terminal-Bench 4.0 70.6% vs Opus 66.4% (xhigh). At max effort it more often ran a code-review skill that splits work across subagents, which in two cases Cognition examined led to a timeout or edits beyond the task; FrontierCode 46.2% at max vs 52.1% at xhigh. Default effort high on the Claude Platform, medium in Claude Code. Higher-risk cybersecurity falls back to Sonnet 5.
+- **Sol 6.2.** OpenAI: "our go-to model for everyday work, from coding to powering agents at scale." Rejects effort none. 1.05M context, 128K output. In two tests GPT-6.2 Astra and Sol were more likely to omit obstacles such as a missing file or an unavailable tool; added instructions reduce this.
+- **Opus 5.5.** Anthropic: "particularly good at long and sprawling jobs like codebase-wide migrations and audits"; performs "at the level of Claude Fable 5.1 on most work"; default effort medium; output more than 30% faster than Opus 5. "Most cybersecurity tasks will be re-routed to Opus 4.8." Customers: delegates to subagents effectively, ran unattended for over 18 hours, directed a dozen sessions.
+- **Astra 6.3.** OpenAI: flagship "for your hardest work": engineering, visual, audio and video understanding, finance and legal work, persistent mode for hours-long problems. Its table shows it ahead of Opus 5.5 at lower cost on every row (for example Terminal-Bench 4.1 67.3% at $4.40 vs 65.8% at $14.30). Caveats: in some alignment evaluations more likely to continue past warnings or act beyond what was asked; cybersecurity safeguards may block legitimate security work.
+- **Fable 5.2.** Anthropic: most capable generally available model, for ambitious, open-ended coding, science and finance; for everyday coding and knowledge work start with Opus 5.5. API guidance: start at high effort, xhigh only where measured. Flagged cybersecurity falls back to Opus 4.8 and biology to Opus 5. 30-day retention required by default.
+
+## Claims dropped from the earlier draft
+
+Checked and found wrong or unsupported: Luna's strength at parsing, factual recall and arithmetic (not on OpenAI's pages, and AA measures it hallucinating the most); Sol having fewer hallucinated facts than Sonnet (AA measures the reverse); Opus being the slowest model; Terra being 3× faster than Sol in general; GPT caches lasting up to 24 hours (12 hours is the longest priced option); Haiku's weakness on long multi-step runs (Anthropic names complex agentic coding instead).
 
 ## Sources
 
-- Anthropic, Claude Fable 5.2: https://anthropic.com/claude/fable
-- OpenAI, GPT-6.3 Astra: https://openai.com/index/introducing-gpt-6-3-astra/
-- OpenAI, GPT-6.2 Astra and Sol: https://openai.com/index/introducing-gpt-6-2-astra-sol/
-- CNBC, GPT-6.3 Astra announcement (2026-12-11): https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html
-- Artificial Analysis, Claude Fable 5.2: https://artificialanalysis.ai/models/releases/claude-fable-5-2
-- Artificial Analysis, GPT-6.3 Astra: https://artificialanalysis.ai/models/releases/gpt-6-3-astra
-- GitHub, models and pricing: https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing
-- GitHub, supported models: https://docs.github.com/en/copilot/reference/ai-models/supported-models
-- GitHub, model comparison: https://docs.github.com/en/copilot/reference/ai-models/model-comparison
-- Anthropic's API reference (Claude model IDs, prices, effort guidance), via the claude-api skill, cached 2026-11-03
+- Anthropic: Opus 5.5 https://www.anthropic.com/news/claude-opus-5-5 ; Sonnet 5.5 https://www.anthropic.com/claude-sonnet-5-5 ; Haiku https://www.anthropic.com/claude/haiku and https://www.anthropic.com/claude-haiku-5-5 ; Fable https://anthropic.com/claude/fable ; API reference (model IDs, prices, effort defaults) via the claude-api skill.
+- OpenAI: GPT-6 Sol and Luna https://openai.com/index/introducing-gpt-6-sol-and-luna/ ; GPT-6.1 Terra https://openai.com/index/introducing-gpt-6-1-terra/ ; GPT-6.2 Astra and Sol https://openai.com/index/introducing-gpt-6-2-astra-sol/ ; GPT-6.3 Astra https://openai.com/index/introducing-gpt-6-3-astra/ ; model pages https://developers.openai.com/api/docs/models/gpt-6-luna , https://developers.openai.com/api/docs/models/gpt-6.1-terra , https://developers.openai.com/api/docs/models/gpt-6.2-sol .
+- Artificial Analysis: https://artificialanalysis.ai/models/releases/ followed by claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5, claude-fable-5-2, gpt-6-luna, gpt-6-1-terra, gpt-6-2-sol, gpt-6-3-astra.
+- GitHub: models and pricing https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing ; supported models https://docs.github.com/en/copilot/reference/ai-models/supported-models ; model comparison https://docs.github.com/en/copilot/reference/ai-models/model-comparison .
+- CNBC, GPT-6.3 Astra (2026-12-11): https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html
 
 ## Updating models.md
 
-- **A new model ships.** Update its row, its line in "Choosing within a tier" if the split changes, and the date at the top of models.md. Add its evidence here with sources.
-- **Prices change.** Re-check the vendors' pages and GitHub's. The per-token column (1×, 10×, 20×, 40×, 80×) and the long-context thresholds are the numbers most likely to need updating.
-- **The project's results disagree with models.md.** They win for that project, through its own instructions. If they'd hold for most projects, change models.md and note why here.
+- **A new model ships.** Replace its row and its line in "Choosing within a tier" if the split changes, update the date at the top of models.md, and add its evidence here: AA's page for comparable numbers, the vendor's page for positioning and caveats.
+- **Prices change.** Re-check the vendors' pages and GitHub's. The per-token column (1×, 10×, 20×, 40×, 80×) and the long-prompt thresholds are the numbers most likely to need updating.
+- **A project's results disagree with models.md.** They win for that project, through its own instructions. If they'd hold for most projects, change models.md and note why here.
