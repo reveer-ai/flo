@@ -24,6 +24,7 @@ test('no arguments prints the usage to stdout and exits 0', () => {
   assert.equal(stderr, '');
   assert.match(stdout, /^flo: .+\n/, 'starts with one line saying what flo is');
   assert.match(stdout, /^\s+init\s+Install flo's skills into the current project$/m, 'lists init');
+  assert.match(stdout, /^\s+update\s+Update flo to the latest version$/m, 'lists update');
   assert.doesNotMatch(stdout, /no commands/);
   assert.match(stdout, /--help/);
   assert.match(stdout, /--version/);
@@ -58,7 +59,7 @@ test('an unknown flag is an error', () => {
   assert.ok(stderr.startsWith('Unknown argument: --nope\n'));
 });
 
-for (const args of [['--version', 'extra'], ['--help', '--version'], ['--help', 'init'], ['init', 'extra'], ['init', 'init']]) {
+for (const args of [['--version', 'extra'], ['--help', '--version'], ['--help', 'init'], ['init', 'extra'], ['init', 'init'], ['update', 'extra'], ['update', 'init'], ['init', 'update']]) {
   test(`a known flag with extra arguments is an error: ${args.join(' ')}`, () => {
     const { code, stdout, stderr } = flo(args);
     assert.equal(code, 1);
@@ -67,13 +68,13 @@ for (const args of [['--version', 'extra'], ['--help', '--version'], ['--help', 
   });
 }
 
-test('nothing is written for anything but exactly init', (t) => {
+test('nothing is written for anything but exactly init or exactly update', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'flo-cli-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   writeFileSync(join(dir, 'existing.txt'), 'unchanged');
   const before = readdirSync(dir, { recursive: true }).sort();
 
-  for (const args of [[], ['--help'], ['--version'], ['frobnicate'], ['--version', 'extra'], ['init', 'extra'], ['--help', 'init']]) {
+  for (const args of [[], ['--help'], ['--version'], ['frobnicate'], ['--version', 'extra'], ['init', 'extra'], ['--help', 'init'], ['update', 'extra'], ['--help', 'update']]) {
     flo(args, dir);
   }
 
