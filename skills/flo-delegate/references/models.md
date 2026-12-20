@@ -1,6 +1,6 @@
 # Models
 
-flo manages this file. `flo init` replaces it, so edits here are lost. flo updates it in a release when models change. To limit which models this project uses, or to choose differently, say so in the project's own instructions, which [SKILL.md](SKILL.md) follows.
+flo manages this file. `flo init` replaces it, so edits here are lost. flo updates it in a release when models change. To limit which models this project uses, or to choose differently, say so in the project's own instructions, which [SKILL.md](../SKILL.md) follows.
 
 These are the models to delegate among as of 2026-12-19: the newest release of each Claude and GPT line. Choose only from the ones you can actually run, as SKILL.md describes.
 

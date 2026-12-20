@@ -14,7 +14,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const bin = fileURLToPath(new URL('../bin/flo.js', import.meta.url));
@@ -51,7 +51,7 @@ test('flo ships the flo-review skill', () => {
 
 test('flo ships the flo-delegate skill with its model reference', () => {
   assert.ok(existsSync(join(shipped, 'flo-delegate', 'SKILL.md')));
-  assert.ok(existsSync(join(shipped, 'flo-delegate', 'models.md')));
+  assert.ok(existsSync(join(shipped, 'flo-delegate', 'references', 'models.md')));
 });
 
 test('every relative link in a shipped skill stays inside it and resolves', () => {
@@ -60,8 +60,9 @@ test('every relative link in a shipped skill stays inside it and resolves', () =
     for (const [file, text] of Object.entries(tree(dir)).filter(([file]) => file.endsWith('.md'))) {
       for (const [, target] of text.matchAll(/\]\(([^)#\s]+)\)/g)) {
         if (/^[a-z]+:/.test(target)) continue;
-        assert.ok(!target.startsWith('/') && !target.startsWith('..'), `skills/${name}${file} links outside the skill: ${target}`);
-        assert.ok(existsSync(join(dir, file, '..', target)), `skills/${name}${file} links to missing ${target}`);
+        const path = resolve(dir + file, '..', target);
+        assert.ok(path.startsWith(dir + sep), `skills/${name}${file} links outside the skill: ${target}`);
+        assert.ok(existsSync(path), `skills/${name}${file} links to missing ${target}`);
       }
     }
   }
