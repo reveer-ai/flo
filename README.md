@@ -2,7 +2,10 @@
 
 flo will handle the entire workflow for developing agentic software.
 
-It's early: flo ships one skill, `flo-review`, which has your coding assistant get a fresh agent to review its work before handing it to you, above all a change's design (what it's for and how it will be built) and its implementation. You can also ask it to review a design of your own.
+It's early: flo ships two skills.
+
+- `flo-review` has your coding assistant get a fresh agent to review its work before handing it to you, above all a change's design (what it's for and how it will be built) and its implementation. You can also ask it to review a design of your own.
+- `flo-delegate` has your coding assistant choose the model and reasoning effort for work it hands to another agent, from independent measurements of the newest Claude and GPT models, and choose again when that agent fails. flo updates those measurements in its releases.
 
 ## Install the skills
 
