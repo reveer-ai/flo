@@ -40,7 +40,7 @@ Output tokens per Intelligence Index task:
 | Astra | 3.9K | 9.8K | 17K | 24K | 53K |
 | Fable | 46K | 55K | 122K | 199K | 333K |
 
-Seconds to the first answer token, from AA's speed test (a single prompt, not a task):
+Seconds to the first answer token, from AA's speed test on 2026-12-19 (a single prompt, not a task):
 
 | Model | Low | Medium | High | Xhigh | Max |
 |---|---|---|---|---|---|
@@ -120,7 +120,7 @@ Checked and found wrong or unsupported: Luna's strength at parsing, factual reca
 
 ## Updating models.md
 
-- **Getting AA's numbers.** AA's pages draw their tables with JavaScript, so a plain fetch shows only headlines. Render each model page with a headless browser (for example `chrome-headless-shell --headless --dump-dom --virtual-time-budget=20000 <url>`), then read the JSON embedded in the page: each effort is an object whose `name` is like "GPT-6.2 Sol (Medium)". The fields models.md uses are `intelligenceIndex`, `intelligenceIndexCostPerTask.cost.total`, `terminalBench41`, `frontiercode20`, `gdpval`, `briefcaseBreakdown.overall.elo` and `omniscienceHallucinationRate`. Generate the grids and the level lists from that data with a script rather than by hand.
+- **Getting AA's numbers.** Run `python3 docs/flo-delegate/extract.py --browser <path to a headless Chromium>` (Python 3 standard library only). AA's pages draw their tables with JavaScript, so a plain fetch shows only headlines: the script renders each model page, reads the JSON embedded in it (each effort is an object whose `name` is like "GPT-6.2 Sol (Medium)"), and prints the level lists, the index scores nearest each boundary, and a grid per measure, each marked with the file it belongs in. Edit its `MODELS` and `BANDS` when the lineup or the boundaries change. `--save DIR` keeps the rendered pages, and `--pages DIR` reruns from them. The first-answer-token seconds come from AA's speed test, which it re-runs continually, so they move a little from day to day; every other measure stays put until AA re-runs a model.
 - **A new model ships.** Replace its row in the model table, regenerate the grids and level lists, re-derive the level boundaries (above), update the date at the top of models.md, and add its evidence here: AA's data for comparable numbers, the vendor's page for positioning and caveats.
 - **Prices change.** Re-check the vendors' pages and GitHub's, then the price column and the long-prompt thresholds. AA's cost per task follows list prices, so regenerate the cost grid after AA updates.
 - **A project's results disagree with models.md.** They win for that project, through its own instructions. If they'd hold for most projects, change models.md and note why here.

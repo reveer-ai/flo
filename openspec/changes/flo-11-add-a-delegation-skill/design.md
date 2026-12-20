@@ -61,7 +61,7 @@ Constraints:
 
 **Tests** (in `test/init.test.js`): flo ships `flo-delegate` with `references/models.md`, and every relative link in every shipped skill resolves inside the skill. The existing fresh-project test already checks the installed copy matches the package's whole folder.
 
-**The evidence file is for maintainers and doesn't ship.** `docs/flo-delegate/model-evidence.md` traces each claim to its source and explains how to regenerate the measurements: AA draws its tables with JavaScript, so a headless browser renders each model page and a script reads the data embedded in it. The numbers are generated, not copied by hand.
+**The evidence file is for maintainers and doesn't ship.** `docs/flo-delegate/model-evidence.md` traces each claim to its source and explains how to regenerate the measurements: AA draws its tables with JavaScript, so `docs/flo-delegate/extract.py` renders each model page in a headless browser and reads the data embedded in it. The numbers are generated, not copied by hand, and the script is committed so the next update can rerun it.
 
 **Release `0.6.0`:** a new skill is new behavior on `0.x`. The README and `package.json` description stop saying flo ships one skill.
 

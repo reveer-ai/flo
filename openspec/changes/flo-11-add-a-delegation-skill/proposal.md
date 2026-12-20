@@ -20,7 +20,7 @@ Agents hand work to other agents all the time: subagents, new sessions, schedule
 - **An exception to flo's rule that skills name no models,** approved by the owner (2026-12-19): the reference names specific models, because choosing among them is the skill's whole job.
 - **Plans are mentioned once.** Choosing the right model for the task covers per-token and plan billing alike, so the skill doesn't reason about plans. The one exception is in the reference: don't choose Fable when the session runs on a subscription plan, where it draws on usage credits or a separate, faster-draining limit (owner, 2026-12-19).
 - **Out of scope: orchestration** (what to delegate, how to brief, how to check results). The skill covers model selection only (owner, 2026-12-19).
-- **Maintainer evidence, not shipped:** `docs/flo-delegate/model-evidence.md` holds the sources and numbers behind every claim in the reference, and how to regenerate it.
+- **Maintainer evidence, not shipped:** `docs/flo-delegate/model-evidence.md` holds the sources and numbers behind every claim in the reference, and `docs/flo-delegate/extract.py` regenerates the measurements.
 - **Release:** bump `flo-ai` to `0.6.0` (a new skill on `0.x`).
 
 ## Capabilities
@@ -35,7 +35,7 @@ Agents hand work to other agents all the time: subagents, new sessions, schedule
 
 ## Impact
 
-- New: `skills/flo-delegate/SKILL.md`, `skills/flo-delegate/references/models.md`, `docs/flo-delegate/model-evidence.md`, and tests in `test/init.test.js` that the skill ships with its reference and that skill links resolve.
+- New: `skills/flo-delegate/SKILL.md`, `skills/flo-delegate/references/models.md`, `docs/flo-delegate/model-evidence.md` with `docs/flo-delegate/extract.py`, which regenerates its measurements, and tests in `test/init.test.js` that the skill ships with its reference and that skill links resolve.
 - Changed: `package.json` (version `0.6.0`, and the description, which says flo installs one skill), `README.md` (which says flo ships one skill), and the record's `vision.md`.
 - `bin/flo.js` doesn't change: `flo init` and `flo update` already copy whole skill folders.
 - flo's own repo doesn't install `flo-delegate`; adopting it is a separate decision, as for `flo-review`.
