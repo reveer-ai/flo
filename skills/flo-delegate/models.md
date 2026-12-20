@@ -4,7 +4,7 @@ flo manages this file. `flo init` replaces it, so edits here are lost. flo updat
 
 These are the models to delegate among as of 2026-12-19: the newest release of each Claude and GPT line. Choose only from the ones you can actually run, as SKILL.md describes.
 
-Every measurement here comes from Artificial Analysis (AA), which runs each model at each reasoning effort the same way. A model at one effort is in effect its own model, with its own capability and cost, so this file measures each one.
+Every measurement here comes from Artificial Analysis (AA), which runs each model at each reasoning effort the same way.
 
 ## The models
 
@@ -36,8 +36,8 @@ The index is a broad composite. For a kind of work one of the measurements below
 ## Measurements by effort
 
 Which measurement fits which work:
-- **Terminal-Bench 4.1:** agentic work in a terminal, changing code and running tools over many steps.
-- **FrontierCode-AA 2.0:** hard coding problems.
+- **Terminal-Bench 4.1:** agentic work in a terminal, changing code and running tools over many steps. Graded only on whether the task's tests pass.
+- **FrontierCode-AA 2.0:** changes to real open-source repositories, graded on whether a maintainer would merge them: the task's tests, then a rubric of checks that a model judges. It is the measure here that reflects the quality of code beyond passing tests.
 - **GDPval-AA and AA-Briefcase:** the quality of professional deliverables such as documents, analyses and spreadsheets, as Elo ratings. A 100-point gap means the higher one is preferred about 64% of the time.
 - **Non-hallucination:** on AA-Omniscience's knowledge questions, how often a model that doesn't know the answer declines rather than makes one up. It matters most when nobody will check the output against a source.
 

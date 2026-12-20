@@ -74,6 +74,15 @@ Astra's persistent mode is a separate AA entry (Terminal-Bench 4.1 63.6%, Fronti
 
 models.md places a model at an effort by its Intelligence Index score, rounded as AA shows it: Light below 30, Everyday 30–42, Strong 43–52, Advanced 53–55, Frontier 56 and up (owner, 2026-12-19: articulate every model at every effort as one continuum). The boundaries sit in gaps between measured scores, so no entry is within a point of one: 27.9 to 31.2, 41.1 to 44.7, 52.0 to 53.5, and 55.1 to 57.6. The level lists in models.md are generated from the same data, sorted by cost per task. Re-derive the boundaries whenever the lineup or the index changes.
 
+## Code quality beyond passing tests
+
+The owner asked (2026-12-20) whether a cheaper model that passes the tests but writes worse code is a concern. It is, and the evidence says so:
+- METR (2026-03-10): maintainers of scikit-learn, Sphinx and pytest reviewed 296 agent PRs that passed SWE-bench Verified's tests; "roughly half" would not be merged, and maintainer merge rates ran about 24 points below the automated grader. "Code quality" ("verbose, does not conform to standards, etc.") is one of its four failure categories, and models differed on it: "GPT-5 is substantially weaker at code quality than Anthropic models", and Claude 4 Opus to Claude 4.5 Sonnet was "mostly about improving code quality." The models are older than this lineup, and the trend across models is "weak evidence".
+- METR (2025-08-12): none of 15 test-passing PRs from Claude 3.7 Sonnet was mergeable as-is, for test coverage, documentation, linting and code-quality issues; problems outside core functionality were about as common in passing runs as in failing ones.
+- Static profiling of 65,663 programs from 73 models (arXiv 2610.19167): models with similar functional scores can have different quality profiles, maintainability varying most.
+
+How the lineup's measurements treat it: Terminal-Bench 4.1 is "Test suite pass/fail" only. FrontierCode-AA 2.0 is AA's run of Cognition's FrontierCode 2.0, "graded on whether a maintainer would merge" the change: the task's tests and "a rubric of blocking and non-blocking checks" (some check scope, such as leaving files unchanged), judged by GPT-6 Luna at medium; a failed blocking check scores zero, otherwise 70–100%. The rubric items are private, so how much of the score is style and structure isn't published. So SKILL.md treats quality as something tests don't catch, only review does, and models.md names FrontierCode-AA 2.0 as the measure that reflects quality beyond passing tests.
+
 ## Fable on subscription plans
 
 models.md tells the agent not to choose Fable when the session runs on a subscription plan (owner, 2026-12-19). The facts behind it, from Anthropic's support articles 11145838 and 17506494:
@@ -106,6 +115,7 @@ Checked and found wrong or unsupported: Luna's strength at parsing, factual reca
 - GitHub: models and pricing https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing ; supported models https://docs.github.com/en/copilot/reference/ai-models/supported-models ; model comparison https://docs.github.com/en/copilot/reference/ai-models/model-comparison .
 - Anthropic support: https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan , https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans , https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers .
 - Artificial Analysis leaderboards: https://artificialanalysis.ai/evaluations/terminalbench-4-1 , https://artificialanalysis.ai/evaluations/aa-briefcase , https://artificialanalysis.ai/evaluations/gdpval-aa , https://artificialanalysis.ai/evaluations/omniscience , https://artificialanalysis.ai/evaluations/frontiercode-2-0 .
+- Code quality: https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/ , https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons , https://arxiv.org/abs/2610.19167 , https://artificialanalysis.ai/methodology/coding-agents-benchmarking .
 - CNBC, GPT-6.3 Astra (2026-12-11): https://www.cnbc.com/2026/12/11/openai-announces-gpt-6point3-astra-its-latest-ai-model.html
 
 ## Updating models.md
