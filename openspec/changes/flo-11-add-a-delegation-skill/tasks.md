@@ -24,4 +24,4 @@ This change started from the draft (owner, 2026-12-19), so the skill, its refere
 ## Workflow follow-up
 
 - Once the owner approves the PR, archive the change (`openspec archive flo-11-add-a-delegation-skill`), commit and push, then squash-merge on the owner's word. The merge releases `0.6.0`.
-- After the merge, update the record's `vision.md`: flo ships two skills, and `flo-delegate`'s lists and table are an owner-approved exception to the short-prose rule. Save it with `npx edda-ai save`.
+- After the merge, update the record's `vision.md` to say flo ships two skills, and save it with `npx edda-ai save`.

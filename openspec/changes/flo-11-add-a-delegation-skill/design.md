@@ -7,7 +7,7 @@ flo is at `0.5.0` and ships one skill, `flo-review`. `flo init` copies each fold
 Constraints:
 
 - Nothing flo ships may depend on one coding assistant (`openspec/config.yaml`). Assistants differ in how they start subagents and set their model, and some can't set effort.
-- flo's skills don't name products, workflows or models, and are short prose (record, `vision.md`). The owner made two exceptions for this skill (proposal.md).
+- flo's skills don't name products, workflows or models (record, `vision.md`). The owner made an exception for this skill's model reference (proposal.md).
 - Models change every few weeks. Vendor benchmarks run on each vendor's own harness and effort levels, so they don't compare across vendors.
 - The draft on this branch went through a fresh-agent review and several rounds with the owner (2026-12-19 and 2026-12-20). The decisions below record where it landed and why.
 
@@ -71,7 +71,7 @@ Constraints:
 - [AA's tasks are long agentic runs, so its cost per task doesn't match a short task's bill] → The reference says to use it to compare, not to predict a bill, and that models with long-prompt surcharges cost relatively less on short prompts.
 - [The Intelligence Index is a composite, and the level boundaries depend on its version] → The work's own measurement refines the level, and the evidence file says to re-derive the boundaries whenever the lineup or the index changes.
 - [Some assistants can't set a subagent's model or effort] → The agent chooses among what it can set; the reference shows every effort, so an agent held to a default can still read the right column.
-- [The skill is long for a flo skill, about 1,500 words, a third of them the defaults table] → The owner accepted its lists and table (2026-12-20). The reference loads only when the agent follows the link.
+- [The skill is long for a flo skill, about 1,500 words, a third of them the defaults table] → An agent looks up a row of the table rather than reading it through, and the reference loads only when the agent follows the link.
 - [Naming models ties the shipped files to two vendors' lineups] → Only the reference names them, and it starts with the newest of each line, as the owner chose.
 
 ## Migration Plan
