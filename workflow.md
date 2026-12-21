@@ -24,6 +24,8 @@ In 2.1.1, `openspec init` puts skills in `~/.agents/skills/` (machine-wide) unle
 
 FLO-11 is an exception to proposal-first (owner, 2026-12-19): it starts with a draft of the skill, worked out with the owner, and the OpenSpec change is written from that draft.
 
+FLO-12 is an exception to the approval gates (owner, 2026-12-21): its Linear issue, whole OpenSpec change and implementation were done in one pass, and the owner reviews the final PR. It covers FLO-12 only.
+
 A change that removes a capability's last requirement, such as renaming a capability (a remove plus an add), won't archive unless its `.openspec.yaml` sets `retire_capabilities: true`. With that set, archiving deletes the emptied spec (FLO-3, OpenSpec 2.1.1).
 
 ## Approval gates
