@@ -9,7 +9,7 @@ flo manages this file. `flo init` replaces it, so edits here are lost. To change
 
 Two rules, in order. First, the work must come out right: never give a task to a model that can't reliably do it, because redoing a wrong result, or shipping one nobody noticed, costs far more than the difference between models. Second, among the models that will get it right, choose the one that costs least to a correct, finished result. That depends on the tokens a model spends as well as its price, every retry is paid for, and a wrong result nobody catches costs most of all.
 
-What you choose is a model at a reasoning effort. More effort makes a model more capable and more expensive, by amounts that differ widely between models, so judge each pairing on its own. [references/models.md](references/models.md) measures every model at every effort: the level it reaches, its cost per task and how it does on each kind of work, with prices and vendor caveats. Judge from that evidence, not from a model's name or reputation.
+What you choose is a model at a reasoning effort. More effort always costs more. How much more capable it makes a model differs widely between models and kinds of work, and is sometimes nothing, so judge each pairing on its own. [references/models.md](references/models.md) measures every model at every effort: the level it reaches, its cost per task and how it does on each kind of work, with prices and vendor caveats. Judge from that evidence, not from a model's name or reputation.
 
 Choose only from models the project's instructions allow and your harness can start. If someone names a model or an effort, use it, mapping everyday words to the nearest effort ("extra" is xhigh), and say so in a sentence if it looks like a poor fit. Place a runnable model that models.md doesn't list against the listed ones by whatever comparable measurements you can find; without any, choose a listed model you can judge, or ask.
 
@@ -41,7 +41,7 @@ Review at the level the work needed, from the other family when you can run one,
 Choose again only when the model's reasoning fell short: the check fails twice, the agent is unsure or finds the task bigger than briefed, its output contradicts the code or the logs, it loops, or hidden difficulty turns up. A bigger model won't fix a tool problem or a missing requirement.
 
 Never give the same model and effort a third attempt at the same failure:
-- **It ran out of reasoning,** giving up or missing steps: raise the effort on the same model.
+- **It ran out of reasoning,** giving up or missing steps: raise the effort on the same model, to one that measures clearly higher on this kind of work. If none does, treat the work as harder than sized.
 - **It hit a blind spot,** confidently wrong or repeating a mistake: switch to the other family's closest choice for this kind of work, even a level lower.
 - **The work is harder than sized:** raise the level a step, or further if hidden difficulty appeared.
 

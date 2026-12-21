@@ -1,0 +1,21 @@
+# Tasks
+
+## 1. Evidence
+
+- [x] 1.1 Point `extract.py` at the 5.6 models and regenerate every grid and level list. Verify a live run matches the saved pages and that no other model's numbers moved
+- [x] 1.2 Check the rest of the lineup, prices, effort defaults, fallbacks and Fable's plan terms against the vendors' pages
+- [x] 1.3 Update `docs/flo-delegate/model-evidence.md`: lineup, re-derived boundaries, effort findings, how to read the 5.6 numbers, both models' vendor sections, sources
+
+## 2. The skill
+
+- [x] 2.1 Update `references/models.md`: date, both model rows, generated tables, effort defaults, first-token range, what happens without a fallback. Verify every claim traces to the evidence file
+- [x] 2.2 Update `SKILL.md` where it assumed effort buys capability. Verify it still names no model
+
+## 3. Release
+
+- [x] 3.1 Bump `version` in `package.json` to `0.7.0`. Verify `npm test` passes, `npm pack --dry-run` lists both flo-delegate files, and `openspec validate --strict` passes
+- [x] 3.2 Open the PR with a description written for review
+
+## Workflow follow-up
+
+- Once the owner approves the PR, archive the change, commit and push, then squash-merge on the owner's word. The merge releases `0.7.0`.

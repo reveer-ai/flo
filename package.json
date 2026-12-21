@@ -1,6 +1,6 @@
 {
   "name": "flo-ai",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "The entire workflow for developing agentic software. Early: it installs two skills, flo-review and flo-delegate.",
   "license": "MIT",
   "type": "module",
