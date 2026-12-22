@@ -11,7 +11,7 @@ The new measurements also contradict the skill itself. `SKILL.md` says more effo
 ## What Changes
 
 - **The model reference covers the 5.6 models.** Their prices, positioning, caveats, fallbacks and effort defaults replace the 5.5 models'. Every measurement and level list is regenerated from AA's data. The rest of the lineup was checked and hasn't changed.
-- **Frontier starts at 58 instead of 56, and moves with the models.** It's what the strongest current models reach, so its start is reconsidered whenever the lineup or the score changes. The lower boundaries stay. Every Opus effort is Frontier, and Sonnet runs from Strong to Frontier.
+- **The spec gains a rule for where Frontier starts, so it moves with the models.** The line goes in the widest gap a little below the best score, and is set again at every update. It gives 56 for the 5.6 models, so the boundaries don't change. What reaches each level does: every Opus effort is now Frontier, and Sonnet runs from Strong to Frontier.
 - **The skill stops assuming that effort buys capability.** It says effort always costs more and sometimes adds nothing. After a failure from running out of reasoning, the agent raises the effort only to one that measures clearly higher on that kind of work, and otherwise treats the work as harder than sized. The reference tells the agent to read across a model's row to see what a step up buys.
 - **The reference says what happens without a fallback.** Work that a safeguard re-routes to an older model is refused when the harness has no fallback set up.
 - **The maintainers' evidence and `extract.py` follow the new lineup.**

@@ -45,21 +45,6 @@ After a failure, the skill SHALL have the agent raise the effort on the same mod
 - **WHEN** the agent chooses again
 - **THEN** it treats the work as harder than sized and chooses another model, rather than paying for more effort
 
-### Requirement: The reference places each model at each effort in a level
-
-The reference SHALL define each level as a range of the composite score, list every model at an effort that reaches each level with its cost per task, cheapest first, and say how the measurement for a kind of work can move one up or down a level for that work. The Frontier level SHALL be the range the strongest current models reach: whenever the lineup or the composite score changes, its start SHALL be reconsidered, and raised as those models improve.
-
-#### Scenario: Looking up a level
-
-- **WHEN** the agent needs an Advanced choice
-- **THEN** the reference lists every model at an effort in the Advanced range, with cost per task, cheapest first
-
-#### Scenario: Stronger models come out
-
-- **GIVEN** new models score well above the previous best
-- **WHEN** flo updates the reference for them
-- **THEN** the start of the Frontier level is reconsidered, so that models no longer near the top move down a level
-
 ## ADDED Requirements
 
 ### Requirement: The reference says how effort and safety fallbacks behave
@@ -76,3 +61,19 @@ The reference SHALL give each model's default effort, SHALL say that a higher ef
 - **GIVEN** work in an area a model's safeguards cover
 - **WHEN** the agent reads that model's entry
 - **THEN** it learns which older model would answer, and that the work is refused if the harness has no fallback
+
+### Requirement: The Frontier level moves with the strongest models
+
+The Frontier level SHALL be the range the strongest current models reach. Its start SHALL be the middle, to the nearest whole number, of the widest gap between neighboring scores, counting only gaps whose middle is 5 to 10 points below the best score. It SHALL be set again whenever the lineup or the composite score changes. The skill's files SHALL show the resulting ranges without stating this rule.
+
+#### Scenario: Stronger models come out
+
+- **GIVEN** new models raise the best score
+- **WHEN** flo updates the reference for them
+- **THEN** the start of the Frontier level is set again from the new scores, and choices that fall below it move down a level
+
+#### Scenario: Two choices score almost the same
+
+- **GIVEN** two choices a fraction of a point apart, 5 to 10 points below the best score, and a wider gap elsewhere in that range
+- **WHEN** the start of the Frontier level is set
+- **THEN** it doesn't fall between them

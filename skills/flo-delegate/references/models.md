@@ -23,15 +23,15 @@ Where a harness has no fallback set up, work described above as falling back or 
 
 ## Levels
 
-A model at an effort reaches the level its Intelligence Index score falls in: Light below 30, Everyday 30 to 42, Strong 43 to 52, Advanced 53 to 57, Frontier 58 and up. Each level lists what reaches it, cheapest per task first. Higher levels are candidates for lower-level work too.
+A model at an effort reaches the level its Intelligence Index score falls in: Light below 30, Everyday 30 to 42, Strong 43 to 52, Advanced 53 to 55, Frontier 56 and up. Each level lists what reaches it, cheapest per task first. Higher levels are candidates for lower-level work too.
 
 | Level | Model and effort, with cost per task |
 |---|---|
 | Light | Luna low $0.005, Luna medium $0.05, Terra low $0.08, Luna high $0.11, Luna xhigh $0.16, Haiku low $0.18, Luna max $0.27, Haiku medium $0.46, Haiku high $0.84 |
 | Everyday | Terra medium $0.20, Sol low $0.22, Terra high $0.31, Astra low $0.41, Terra xhigh $0.46, Haiku xhigh $1.33, Haiku max $2.28 |
 | Strong | Sol medium $0.47, Sonnet low $0.56, Sol high $0.65, Sol xhigh $0.73, Sonnet medium $0.74, Terra max $1.08, Fable low $3.74 |
-| Advanced | Sol max $1.14, Astra medium $1.20, Sonnet high $1.42, Sonnet xhigh $2.83, Fable medium $4.61 |
-| Frontier | Opus low $1.44, Opus medium $1.62, Opus high $2.20, Astra high $2.39, Astra xhigh $3.37, Opus xhigh $3.48, Sonnet max $7.89, Astra max $8.06, Fable high $11.00, Opus max $11.56, Fable xhigh $18.26, Fable max $32.63 |
+| Advanced | Sol max $1.14, Astra medium $1.20, Sonnet high $1.42, Fable medium $4.61 |
+| Frontier | Opus low $1.44, Opus medium $1.62, Opus high $2.20, Astra high $2.39, Sonnet xhigh $2.83, Astra xhigh $3.37, Opus xhigh $3.48, Sonnet max $7.89, Astra max $8.06, Fable high $11.00, Opus max $11.56, Fable xhigh $18.26, Fable max $32.63 |
 
 The index is a broad composite. For a kind of work one of the measurements below covers, compare candidates on that too: a model at an effort that scores there like a level above can stand in for it, and one that trails the rest of its level by a wide margin counts as a level lower for that work.
 
@@ -103,27 +103,27 @@ AA's cost to run one Intelligence Index task, input and output, at list prices w
 
 | Model | Low | Medium | High | Xhigh | Max |
 |---|---|---|---|---|---|
-| Haiku | 1133 | 1285 | 1427 | 1524 | 1629 |
-| Luna | 1043 | 1274 | 1352 | 1378 | 1446 |
-| Terra | 1207 | 1327 | 1354 | 1417 | 1476 |
-| Sonnet | 1565 | 1609 | 1709 | 1751 | 1804 |
+| Haiku | 1136 | 1288 | 1430 | 1529 | 1632 |
+| Luna | 1046 | 1277 | 1358 | 1384 | 1451 |
+| Terra | 1210 | 1329 | 1354 | 1418 | 1481 |
+| Sonnet | 1568 | 1612 | 1712 | 1754 | 1804 |
 | Sol | — | — | — | — | 1552 |
-| Opus | 1655 | 1655 | 1682 | 1717 | 1769 |
+| Opus | 1658 | 1659 | 1685 | 1720 | 1769 |
 | Astra | — | — | — | — | — |
-| Fable | 1548 | 1596 | 1719 | 1754 | 1833 |
+| Fable | 1550 | 1595 | 1719 | 1762 | 1833 |
 
 ### AA-Briefcase
 
 | Model | Low | Medium | High | Xhigh | Max |
 |---|---|---|---|---|---|
-| Haiku | 1109 | 1361 | 1434 | 1516 | 1567 |
-| Luna | 744 | 1096 | 1183 | 1233 | 1335 |
-| Terra | 1032 | 1193 | 1264 | 1332 | 1396 |
-| Sonnet | 1428 | 1496 | 1605 | 1666 | 1732 |
-| Sol | 1230 | 1492 | 1536 | 1571 | 1607 |
-| Opus | 1616 | 1647 | 1678 | 1702 | 1757 |
-| Astra | 1168 | 1486 | 1644 | 1689 | 1748 |
-| Fable | 1559 | 1617 | 1672 | 1731 | 1778 |
+| Haiku | 1108 | 1361 | 1434 | 1516 | 1567 |
+| Luna | 744 | 1096 | 1182 | 1233 | 1334 |
+| Terra | 1031 | 1193 | 1265 | 1329 | 1396 |
+| Sonnet | 1427 | 1496 | 1604 | 1665 | 1731 |
+| Sol | 1229 | 1491 | 1539 | 1571 | 1607 |
+| Opus | 1615 | 1646 | 1677 | 1700 | 1757 |
+| Astra | 1167 | 1486 | 1645 | 1687 | 1748 |
+| Fable | 1556 | 1615 | 1672 | 1731 | 1778 |
 
 ### Non-hallucination
 

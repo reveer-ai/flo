@@ -44,14 +44,14 @@ Seconds to the first answer token, from AA's speed test on 2026-12-22 (a single 
 
 | Model | Low | Medium | High | Xhigh | Max |
 |---|---|---|---|---|---|
-| Haiku | 5 | 9 | 18 | 43 | 171 |
-| Luna | 2 | 5 | 9 | 15 | 60 |
-| Terra | 3 | 6 | 11 | 36 | 183 |
-| Sonnet | 7 | 10 | 15 | 41 | 152 |
-| Sol | 2 | 3 | 12 | 39 | 91 |
-| Opus | 7 | 7 | 14 | 24 | 125 |
-| Astra | 2 | 3 | 13 | 43 | 150 |
-| Fable | 10 | 12 | 23 | 67 | 243 |
+| Haiku | 4 | 9 | 18 | 43 | 172 |
+| Luna | 2 | 5 | 9 | 14 | 60 |
+| Terra | 3 | 5 | 11 | 35 | 181 |
+| Sonnet | 6 | 9 | 16 | 42 | 148 |
+| Sol | 2 | 3 | 11 | 39 | 92 |
+| Opus | 8 | 9 | 16 | 26 | 126 |
+| Astra | 2 | 3 | 13 | 43 | 149 |
+| Fable | 10 | 12 | 23 | 67 | 244 |
 
 AutomationBench-AA:
 
@@ -72,11 +72,13 @@ Astra's persistent mode is a separate AA entry (Terminal-Bench 4.1 63.6%, Fronti
 
 ### Levels
 
-models.md places a model at an effort by its Intelligence Index score, rounded as AA shows it: Light below 30, Everyday 30–42, Strong 43–52, Advanced 53–57, Frontier 58 and up (owner, 2026-12-19: articulate every model at every effort as one continuum). The boundaries sit in gaps between measured scores: 26.3 to 31.2, 41.1 to 45.9, 51.8 to 53.5, and 57.4 to 57.6. The level lists in models.md are generated from the same data, sorted by cost per task. Re-derive the boundaries whenever the lineup or the index changes.
+models.md places a model at an effort by its Intelligence Index score, rounded as AA shows it: Light below 30, Everyday 30–42, Strong 43–52, Advanced 53–55, Frontier 56 and up (owner, 2026-12-19: articulate every model at every effort as one continuum). The boundaries sit in gaps between measured scores: 26.3 to 31.2, 41.1 to 45.9, 51.8 to 53.5, and 54.2 to 57.4. The level lists in models.md are generated from the same data, sorted by cost per task. Re-derive the boundaries whenever the lineup or the index changes.
 
-**Frontier moves with the models** (owner, 2026-12-22). It means what the strongest current models reach, so its start rises as they improve. Left alone, it would fill with models that are no longer near the top. Whenever the lineup or the index changes, look at where the top scores now sit and propose a new start to the owner. It has been 56 when the best score was 62, and 58 now that it's 65. The lower boundaries move only when a score no longer leaves a gap there.
+The rule that sets where Frontier starts is in the `flo-delegate` spec (`openspec/specs/flo-delegate/spec.md`), under "The Frontier level moves with the strongest models" (owner, 2026-12-22). The lower boundaries move only when a score no longer leaves a gap there.
 
-For the 5.6 models the owner raised Frontier from 56 to 58, keeping Astra and Fable at high and xhigh in it. That moves one choice, Sonnet at xhigh (57.4), down to Advanced. The gap is narrow: Astra at high is 57.6, so a small revision by AA could move either one across. Check both whenever the numbers are regenerated. Frontier now spans 58 to 65 and holds 12 of the 40 entries, including all five Opus efforts, from $1.44 a task, where the cheapest was Astra high at $2.39. Sonnet runs from Strong at low to Frontier at max. The next gap up is 59.1 to 61.2.
+For the 5.6 models the rule gives 56, unchanged. 57.5 and 58 were considered, to keep Sonnet at xhigh (57.4) out and Astra at high (57.6) in, but nothing measured separates those two: Vals puts them at 67.4 and 68.0, each ±1.2 (standard error). Frontier now spans 57 to 65 and holds 13 of the 40 entries, including all five Opus efforts, from $1.44 a task, where the cheapest was Astra high at $2.39. Sonnet runs from Strong at low to Frontier at xhigh.
+
+Other ways to draw the levels were checked on 2026-12-22. The index already combines nine evaluations: knowledge work, coding, science and general, 25% each. No second provider can be blended in: Vals has per-effort scores for Opus, Sonnet and Astra but only one for Fable, and none were found for Sol, Terra, Haiku or Luna; Epoch's index has one score per model. As a cross-check, Vals and AA correlate at 0.92 over the 13 choices both score, but at 0.52 without Sonnet and Astra at low. So a level shows that a choice is near the top, not which of those is best. Levels for each kind of work would be more accurate, but would need several level tables, and SKILL.md already has the agent check the measurement for the work.
 
 ### Effort doesn't always buy capability
 
@@ -90,10 +92,10 @@ With the 5.6 models, more effort can cost more and score no higher, so SKILL.md 
 ### Reading the 5.6 numbers
 
 - AA ran both with fallback on, so a flagged request was answered by an older model. In Anthropic's own Terminal-Bench 4.1 run, that was 15.2% of Opus 5.6's requests and 4.8% of Sonnet 5.6's (system card 8.5).
-- The 5.6 models aren't ahead of the 5.5 models everywhere. At max, on GDPval-AA, Opus went from 1866 to 1769 and Sonnet from 1838 to 1804; on AA-Briefcase, Opus from 1788 to 1757 and Sonnet from 1804 to 1732; and Sonnet's Terminal-Bench 4.1 from 65% to 63%. At low and medium, both score higher on every measure models.md uses, though Opus at low costs more per task ($1.44 against $1.16).
-- Vals AI's independent results (read 2026-12-22) broadly agree, and are also mixed against the 5.5 models. They aren't in models.md because Vals reports each model at one effort. On the Vals Index and its components it ran the 5.6 models at high and lists the 5.5 models at max, so those rows compare different efforts: Opus 5.6 scores 70.0% at $10.98 a test against 68.6% at $24.93 for Opus 5.5, and Sonnet 5.6 68.3% at $6.10 against 69.7% at $16.17. At max for both, Opus and Sonnet rise on ProgramBench (18.5% to 22.0%, 6.5% to 17.0%) and MysteryMechanism (49.6% to 59.5%, 49.1% to 63.1%), and fall on SWE-bench Multimodal (70.2% to 61.7%, 58.3% to 50.0%) and Access to Justice (73.8% to 63.6%, 74.9% to 62.5%).
+- The 5.6 models aren't ahead of the 5.5 models everywhere. At max, on GDPval-AA, Opus went from 1866 to 1769 and Sonnet from 1838 to 1804; on AA-Briefcase, Opus from 1787 to 1757 and Sonnet from 1804 to 1732; and Sonnet's Terminal-Bench 4.1 from 65% to 63%. At low and medium, both score higher on every measure models.md uses, though Opus at low costs more per task ($1.44 against $1.16).
+- Vals AI's independent results (read 2026-12-22) broadly agree, and are also mixed against the 5.5 models. They aren't in models.md because Vals doesn't cover every model at every effort. On the Vals Index and its components it ran the 5.6 models at high and lists the 5.5 models at max, so those rows compare different efforts: Opus 5.6 scores 70.0% at $10.98 a test against 68.6% at $24.93 for Opus 5.5, and Sonnet 5.6 68.3% at $6.10 against 69.7% at $16.17. At max for both, Opus and Sonnet rise on ProgramBench (18.5% to 22.0%, 6.5% to 17.0%) and MysteryMechanism (49.6% to 59.5%, 49.1% to 63.1%), and fall on SWE-bench Multimodal (70.2% to 61.7%, 58.3% to 50.0%) and Access to Justice (73.8% to 63.6%, 74.9% to 62.5%).
 - Anthropic's launch post gives its own estimates of cost per Intelligence Index task, from AA's token counts. models.md uses AA's figures.
-- AA revised its release-day figures within a day: Opus's cost per task rose 1–4% and Sonnet's 1–2%, and a few GDPval-AA and AA-Briefcase ratings, other models' included, moved by up to 3 Elo. AA's launch article still gives the earlier numbers. No level changed.
+- AA revised its release-day figures within a day: Opus's cost per task rose 1–4% and Sonnet's 1–2%, and a few GDPval-AA and AA-Briefcase ratings, other models' included, moved by up to 8 Elo. AA's launch article still gives the earlier numbers. No level changed.
 
 ## Code quality beyond passing tests
 
@@ -145,6 +147,6 @@ Checked and found wrong or unsupported: Luna's strength at parsing, factual reca
 ## Updating models.md
 
 - **Getting AA's numbers.** Run `python3 docs/flo-delegate/extract.py --browser <path to a headless Chromium>` (Python 3 standard library only). AA's pages draw their tables with JavaScript, so a plain fetch shows only headlines: the script renders each model page, reads the JSON embedded in it (each effort is an object whose `name` is like "GPT-6.2 Sol (Medium)"), and prints the level lists, the index scores nearest each boundary, and a grid per measure, each marked with the file it belongs in. Edit its `MODELS` and `BANDS` when the lineup or the boundaries change. `--save DIR` keeps the rendered pages, and `--pages DIR` reruns from them. The first-answer-token seconds come from AA's speed test, which it re-runs continually, so they move a little from day to day. GDPval-AA and AA-Briefcase are Elo ratings, so they can shift by a few points as AA adds models. AA can also revise a new model's figures in its first days, so rerun the script a day or two after a release.
-- **A new model ships.** Replace its row in the model table, regenerate the grids and level lists, re-derive the level boundaries (above), asking each time whether Frontier should start higher, update the date at the top of models.md, and add its evidence here: AA's data for comparable numbers, the vendor's page for positioning and caveats.
+- **A new model ships.** Replace its row in the model table, regenerate the grids and level lists, re-derive the level boundaries (above), setting Frontier's by the rule in the `flo-delegate` spec, update the date at the top of models.md, and add its evidence here: AA's data for comparable numbers, the vendor's page for positioning and caveats.
 - **Prices change.** Re-check the vendors' pages and GitHub's, then the price column and the long-prompt thresholds. AA's cost per task follows list prices, so regenerate the cost grid after AA updates.
 - **A project's results disagree with models.md.** They win for that project, through its own instructions. If they'd hold for most projects, change models.md and note why here.

@@ -18,7 +18,7 @@
 
 **The 5.6 models replace the 5.5 models.** The lineup is the newest of each line (owner, 2026-12-19). The 5.5 models still run, and score higher at max on professional deliverables, but at more cost per task. *Alternative:* list both generations. Rejected: it adds ten entries to compare for a narrow case, and a project that wants a 5.5 model can say so in its instructions.
 
-**Frontier starts at 58, and moves with the models.** The owner decided both on 2026-12-22: Frontier should evolve as models improve, and 58 keeps Astra and Fable at high and xhigh in it. Only Sonnet at xhigh (57.4) moves down, to Advanced. The lower boundaries stay at 30, 43 and 53, which still fall in gaps between scores. The spec and the maintainers' steps now call for Frontier's start to be reconsidered whenever the lineup or the score changes. *Alternatives:* keep 56, which lets Frontier fill with models that are no longer near the top; or 60, the next wide gap, which would drop Astra and Fable at high and xhigh, and Opus at low and medium.
+**A rule sets where Frontier starts, and it gives 56.** The owner wants Frontier to evolve as models improve, and chose the rule on 2026-12-22: the line goes in the widest gap between scores 5 to 10 points below the best, and is set again at every update. It rises as the best models do, and a small revision to a score doesn't move anything across it. For the 5.6 models it gives 56, as it does for the 5.5 lineup. The rule is stated in the spec and not in the skill's files, which show only the ranges it produces (owner, 2026-12-22). The lower boundaries stay at 30, 43 and 53, which still fall in gaps. *Alternatives:* 57.5 or 58, which separate Sonnet at xhigh (57.4) from Astra at high (57.6) though nothing measured does; blending in a second provider, but none measures every model at every effort; or levels for each kind of work, which are more accurate but duplicate the check the skill already makes on the work's own measurement.
 
 **Effort is justified by the measurement, not assumed.** The skill said more effort makes a model more capable. For the 5.6 models that depends on the work: Opus gains 9 points on Terminal-Bench 4.1 from low to max and loses 3 on FrontierCode-AA 2.0. Cognition's own run of FrontierCode 2.0 shows the same flat line, so it isn't a quirk of AA's. So the skill states what always holds (more effort costs more), and the failure step raises effort only to one that measures clearly higher. "Clearly", because differences of a point or two are within noise. *Alternative:* say in the reference that Opus's effort isn't worth raising for coding. Rejected: the reference states evidence and leaves conclusions to the agent (owner, 2026-12-19).
 
@@ -28,10 +28,9 @@
 
 ## Risks / Trade-offs
 
-- [AA's numbers are from the first day and could be revised again] → AA already revised some once: a run on 2026-12-22 moved the 5.6 models' cost per task by up to 4% and a few Elo ratings by up to 3 points, and changed no level. Cognition's independent run agrees on the effort curve. `extract.py` regenerates everything if AA revises.
+- [AA's numbers are from the first day and could be revised again] → AA already revised some once: a run on 2026-12-22 moved the 5.6 models' cost per task by up to 4% and Elo ratings by up to 8 points, and changed no level. Cognition's independent run agrees on the effort curve. `extract.py` regenerates everything if AA revises.
 - [Fallback was on in AA's runs, so some answers came from older models] → That is also how agents in Claude Code meet these models. The evidence file gives the share Anthropic saw in its own run.
 - [Opus at low, the cheapest Frontier choice, will be picked often for the hardest work] → That follows from the evidence. The work's own measurement, the check on the result and the failure step still apply.
-- [58 sits in a narrow gap, between Sonnet at xhigh (57.4) and Astra at high (57.6)] → A small revision by AA could move either across. `extract.py` prints the scores nearest each boundary, and the maintainers' notes say to check these two.
 
 ## Migration Plan
 
