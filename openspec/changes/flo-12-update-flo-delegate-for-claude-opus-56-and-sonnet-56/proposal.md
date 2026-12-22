@@ -4,7 +4,7 @@ Implements Linear issue **FLO-12** (Update flo-delegate for Claude Opus 5.6 and 
 
 ## Why
 
-Claude Opus 5.6 and Claude Sonnet 5.6 came out on 2026-12-21 and replace the 5.5 models as the newest of their lines. `flo-delegate` still measures the 5.5 models, so an agent following it chooses from evidence that no longer describes what it runs. The difference is large: at medium effort, Opus goes from 45 to 59 on Artificial Analysis's (AA's) Intelligence Index and from $2.91 to $1.58 a task.
+Claude Opus 5.6 and Claude Sonnet 5.6 came out on 2026-12-21 and replace the 5.5 models as the newest of their lines. `flo-delegate` still measures the 5.5 models, so an agent following it chooses from evidence that no longer describes what it runs. The difference is large: at medium effort, Opus goes from 45 to 59 on Artificial Analysis's (AA's) Intelligence Index and from $2.91 to $1.62 a task.
 
 The new measurements also contradict the skill itself. `SKILL.md` says more effort makes a model more capable, and that an agent which ran out of reasoning should get more effort. On AA's measure of mergeable code, Opus 5.6 scores 54% at low and 51% at max, at eight times the cost per task. Following the skill there would pay more for nothing.
 

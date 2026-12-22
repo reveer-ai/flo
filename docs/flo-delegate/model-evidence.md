@@ -1,12 +1,12 @@
 # flo-delegate model evidence
 
-For maintainers of `skills/flo-delegate/references/models.md`. It doesn't ship: `flo init` copies only `skills/`. Everything here was checked on 2026-12-19 against the sources at the end, and every claim in models.md traces to it. On 2026-12-21 Opus 5.6 and Sonnet 5.6 replaced the 5.5 models, every measurement was regenerated, and the lineup, prices, effort defaults and Fable's plan terms were checked again. A fresh-agent review on 2026-12-19 found the earlier draft showed quality and cost only at max effort; models.md now measures every model at every effort.
+For maintainers of `skills/flo-delegate/references/models.md`. It doesn't ship: `flo init` copies only `skills/`. Everything here was checked on 2026-12-19 against the sources at the end, and every claim in models.md traces to it. On 2026-12-21 Opus 5.6 and Sonnet 5.6 replaced the 5.5 models, every measurement was regenerated, and the lineup, prices, effort defaults and Fable's plan terms were checked again. On 2026-12-22 the measurements were regenerated once more, because AA had timed the 5.6 models and revised some release-day figures, and the lineup was checked again. A fresh-agent review on 2026-12-19 found the earlier draft showed quality and cost only at max effort; models.md now measures every model at every effort.
 
 Vendor benchmarks run on the vendor's own harness and effort levels, so cross-vendor comparisons from them are directional. Artificial Analysis (AA) measures all eight models the same way, so models.md leans on it for comparisons, and on vendors for positioning and caveats.
 
 ## Lineup and prices
 
-The newest of each line on 2026-12-21: Claude Haiku 5.5 (2026-10-07), Sonnet 5.6 and Opus 5.6 (both 2026-12-21) and Fable 5.2 (2026-11-09); GPT-6 Luna (2026-09-22), GPT-6.1 Terra (2026-10-26), GPT-6.2 Sol (2026-11-17) and GPT-6.3 Astra (2026-12-11). GitHub Copilot lists the same four GPT models as the newest of their lines, but didn't list the 5.6 models yet on their release day, so their prices come from Anthropic's pricing page alone.
+The newest of each line on 2026-12-22: Claude Haiku 5.5 (2026-10-07), Sonnet 5.6 and Opus 5.6 (both 2026-12-21) and Fable 5.2 (2026-11-09); GPT-6 Luna (2026-09-22), GPT-6.1 Terra (2026-10-26), GPT-6.2 Sol (2026-11-17) and GPT-6.3 Astra (2026-12-11). GitHub Copilot lists the same four GPT models as the newest of their lines, but didn't list the 5.6 models yet on their release day, so their prices come from Anthropic's pricing page alone. OpenAI's GPT-Ada (2026-12-21) is left out: it's an experimental model that only customers OpenAI selects can use.
 
 Prices per 1M tokens, from GitHub's models-and-pricing page (vendor list price), confirmed on each vendor's page:
 
@@ -40,18 +40,18 @@ Output tokens per Intelligence Index task:
 | Astra | 3.9K | 9.8K | 17K | 24K | 53K |
 | Fable | 46K | 55K | 122K | 199K | 333K |
 
-Seconds to the first answer token, from AA's speed test on 2026-12-21 (a single prompt, not a task). AA hadn't timed the 5.6 models yet:
+Seconds to the first answer token, from AA's speed test on 2026-12-22 (a single prompt, not a task):
 
 | Model | Low | Medium | High | Xhigh | Max |
 |---|---|---|---|---|---|
-| Haiku | 4 | 9 | 18 | 43 | 167 |
-| Luna | 2 | 5 | 9 | 15 | 58 |
-| Terra | 3 | 5 | 12 | 37 | 200 |
-| Sonnet | — | — | — | — | — |
-| Sol | 2 | 3 | 12 | 39 | 94 |
-| Opus | — | — | — | — | — |
-| Astra | 2 | 3 | 13 | 40 | 151 |
-| Fable | 10 | 11 | 22 | 64 | 231 |
+| Haiku | 5 | 9 | 18 | 43 | 171 |
+| Luna | 2 | 5 | 9 | 15 | 60 |
+| Terra | 3 | 6 | 11 | 36 | 183 |
+| Sonnet | 7 | 10 | 15 | 41 | 152 |
+| Sol | 2 | 3 | 12 | 39 | 91 |
+| Opus | 7 | 7 | 14 | 24 | 125 |
+| Astra | 2 | 3 | 13 | 43 | 150 |
+| Fable | 10 | 12 | 23 | 67 | 243 |
 
 AutomationBench-AA:
 
@@ -74,12 +74,12 @@ Astra's persistent mode is a separate AA entry (Terminal-Bench 4.1 63.6%, Fronti
 
 models.md places a model at an effort by its Intelligence Index score, rounded as AA shows it: Light below 30, Everyday 30–42, Strong 43–52, Advanced 53–55, Frontier 56 and up (owner, 2026-12-19: articulate every model at every effort as one continuum). The boundaries sit in gaps between measured scores: 26.3 to 31.2, 41.1 to 45.9, 51.8 to 53.5, and 54.2 to 57.4. The level lists in models.md are generated from the same data, sorted by cost per task. Re-derive the boundaries whenever the lineup or the index changes.
 
-Re-derived for the 5.6 models on 2026-12-21, the boundaries stay where they were: each still falls in a gap, and a level says how capable a model must be for a kind of work, which a new model doesn't change. What changes is who reaches them. All five Opus efforts are now Frontier, from $1.42 a task, where the cheapest was Astra high at $2.39, and Sonnet reaches Strong at low and Frontier at xhigh. Frontier now spans 57 to 65 and holds 13 of the 40 entries. The next gap that could split it is 59.1 to 61.2.
+Re-derived for the 5.6 models on 2026-12-21, the boundaries stay where they were: each still falls in a gap, and a level says how capable a model must be for a kind of work, which a new model doesn't change. What changes is who reaches them. All five Opus efforts are now Frontier, from $1.44 a task, where the cheapest was Astra high at $2.39, and Sonnet reaches Strong at low and Frontier at xhigh. Frontier now spans 57 to 65 and holds 13 of the 40 entries. The next gap that could split it is 59.1 to 61.2.
 
 ### Effort doesn't always buy capability
 
 With the 5.6 models, more effort can cost more and score no higher, so SKILL.md no longer says more effort makes a model more capable, and after a failure it raises effort only to one that measures clearly higher on that kind of work:
-- On AA's FrontierCode-AA 2.0, Opus 5.6 scores 54% at low, 53% at medium to xhigh and 51% at max, while its cost per Intelligence Index task goes from $1.42 to $11.37. Sonnet 5.6 peaks at high (52%) and falls to 49% at max.
+- On AA's FrontierCode-AA 2.0, Opus 5.6 scores 54% at low, 53% at medium to xhigh and 51% at max, while its cost per Intelligence Index task goes from $1.44 to $11.56. Sonnet 5.6 peaks at high (52%) and falls to 49% at max.
 - Cognition's own run of FrontierCode 2.0, reported in Anthropic's system card (8.4), agrees: Opus 5.6 scored "between 55.7% and 57.6%" across all five efforts, at $1.28 to $12.68 a task. "Each score is from a single run of five attempts per task, so small differences like these may not be meaningful." Sonnet 5.6 went from 42.1% at low to 52.1% at xhigh.
 - Opus 5.6's low and medium are within two points of each other on the Intelligence Index, Terminal-Bench 4.1, FrontierCode-AA 2.0 and non-hallucination, and level on GDPval-AA. Medium leads by 31 Elo on AA-Briefcase.
 - It isn't only the 5.6 models: Sol scores 58% on Terminal-Bench 4.1 at high and 55% at xhigh.
@@ -88,8 +88,10 @@ With the 5.6 models, more effort can cost more and score no higher, so SKILL.md 
 ### Reading the 5.6 numbers
 
 - AA ran both with fallback on, so a flagged request was answered by an older model. In Anthropic's own Terminal-Bench 4.1 run, that was 15.2% of Opus 5.6's requests and 4.8% of Sonnet 5.6's (system card 8.5).
-- The 5.6 models aren't ahead of the 5.5 models everywhere. At max, on GDPval-AA, Opus went from 1866 to 1766 and Sonnet from 1838 to 1801; on AA-Briefcase, Opus from 1789 to 1758 and Sonnet from 1804 to 1732; and Sonnet's Terminal-Bench 4.1 from 65% to 63%. At low and medium, both score higher on every measure models.md uses, though Opus at low costs more per task ($1.42 against $1.16).
+- The 5.6 models aren't ahead of the 5.5 models everywhere. At max, on GDPval-AA, Opus went from 1866 to 1769 and Sonnet from 1838 to 1804; on AA-Briefcase, Opus from 1788 to 1757 and Sonnet from 1804 to 1732; and Sonnet's Terminal-Bench 4.1 from 65% to 63%. At low and medium, both score higher on every measure models.md uses, though Opus at low costs more per task ($1.44 against $1.16).
+- Vals AI's independent results (read 2026-12-22) broadly agree, and are also mixed against the 5.5 models. They aren't in models.md because Vals reports each model at one effort. On the Vals Index and its components it ran the 5.6 models at high and lists the 5.5 models at max, so those rows compare different efforts: Opus 5.6 scores 70.0% at $10.98 a test against 68.6% at $24.93 for Opus 5.5, and Sonnet 5.6 68.3% at $6.10 against 69.7% at $16.17. At max for both, Opus and Sonnet rise on ProgramBench (18.5% to 22.0%, 6.5% to 17.0%) and MysteryMechanism (49.6% to 59.5%, 49.1% to 63.1%), and fall on SWE-bench Multimodal (70.2% to 61.7%, 58.3% to 50.0%) and Access to Justice (73.8% to 63.6%, 74.9% to 62.5%).
 - Anthropic's launch post gives its own estimates of cost per Intelligence Index task, from AA's token counts. models.md uses AA's figures.
+- AA revised its release-day figures within a day: Opus's cost per task rose 1–4% and Sonnet's 1–2%, and a few GDPval-AA and AA-Briefcase ratings, other models' included, moved by up to 3 Elo. AA's launch article still gives the earlier numbers. No level changed.
 
 ## Code quality beyond passing tests
 
@@ -131,6 +133,7 @@ Checked and found wrong or unsupported: Luna's strength at parsing, factual reca
 - Anthropic: Opus 5.6 and Sonnet 5.6 https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 and their system card https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card ; prompting guides https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 and https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6 ; effort https://platform.claude.com/docs/en/build-with-claude/effort ; prices https://platform.claude.com/docs/en/about-claude/pricing ; refusal categories https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories ; Claude Code defaults and fallbacks https://code.claude.com/docs/en/model-config ; Haiku https://www.anthropic.com/claude/haiku and https://www.anthropic.com/claude-haiku-5-5 ; Fable https://anthropic.com/claude/fable ; API reference (model IDs, prices, effort defaults) via the claude-api skill.
 - OpenAI: GPT-6 Sol and Luna https://openai.com/index/introducing-gpt-6-sol-and-luna/ ; GPT-6.1 Terra https://openai.com/index/introducing-gpt-6-1-terra/ ; GPT-6.2 Astra and Sol https://openai.com/index/introducing-gpt-6-2-astra-sol/ ; GPT-6.3 Astra https://openai.com/index/introducing-gpt-6-3-astra/ ; model pages https://developers.openai.com/api/docs/models/gpt-6-luna , https://developers.openai.com/api/docs/models/gpt-6.1-terra , https://developers.openai.com/api/docs/models/gpt-6.2-sol .
 - Artificial Analysis model pages, which hold every effort's data: https://artificialanalysis.ai/models/ followed by claude-haiku-5-5, claude-sonnet-5-6, claude-opus-5-6, claude-fable-5-2, gpt-6-luna, gpt-6-1-terra, gpt-6-2-sol, gpt-6-3-astra. Release pages: https://artificialanalysis.ai/models/releases/ followed by the same names.
+- Vals AI model pages: https://www.vals.ai/models/ followed by anthropic_claude-opus-5-6, anthropic_claude-sonnet-5-6, anthropic_claude-opus-5-5, anthropic_claude-sonnet-5-5 ; index components https://www.vals.ai/benchmarks/vals_index . GPT-Ada's limited access: https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program .
 - GitHub: models and pricing https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing ; supported models https://docs.github.com/en/copilot/reference/ai-models/supported-models ; model comparison https://docs.github.com/en/copilot/reference/ai-models/model-comparison .
 - Anthropic support: https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan , https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans , https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers .
 - Artificial Analysis leaderboards: https://artificialanalysis.ai/evaluations/terminalbench-4-1 , https://artificialanalysis.ai/evaluations/aa-briefcase , https://artificialanalysis.ai/evaluations/gdpval-aa , https://artificialanalysis.ai/evaluations/omniscience , https://artificialanalysis.ai/evaluations/frontiercode-2-0 .
@@ -139,7 +142,7 @@ Checked and found wrong or unsupported: Luna's strength at parsing, factual reca
 
 ## Updating models.md
 
-- **Getting AA's numbers.** Run `python3 docs/flo-delegate/extract.py --browser <path to a headless Chromium>` (Python 3 standard library only). AA's pages draw their tables with JavaScript, so a plain fetch shows only headlines: the script renders each model page, reads the JSON embedded in it (each effort is an object whose `name` is like "GPT-6.2 Sol (Medium)"), and prints the level lists, the index scores nearest each boundary, and a grid per measure, each marked with the file it belongs in. Edit its `MODELS` and `BANDS` when the lineup or the boundaries change. `--save DIR` keeps the rendered pages, and `--pages DIR` reruns from them. The first-answer-token seconds come from AA's speed test, which it re-runs continually, so they move a little from day to day; every other measure stays put until AA re-runs a model.
+- **Getting AA's numbers.** Run `python3 docs/flo-delegate/extract.py --browser <path to a headless Chromium>` (Python 3 standard library only). AA's pages draw their tables with JavaScript, so a plain fetch shows only headlines: the script renders each model page, reads the JSON embedded in it (each effort is an object whose `name` is like "GPT-6.2 Sol (Medium)"), and prints the level lists, the index scores nearest each boundary, and a grid per measure, each marked with the file it belongs in. Edit its `MODELS` and `BANDS` when the lineup or the boundaries change. `--save DIR` keeps the rendered pages, and `--pages DIR` reruns from them. The first-answer-token seconds come from AA's speed test, which it re-runs continually, so they move a little from day to day. GDPval-AA and AA-Briefcase are Elo ratings, so they can shift by a few points as AA adds models. AA can also revise a new model's figures in its first days, so rerun the script a day or two after a release.
 - **A new model ships.** Replace its row in the model table, regenerate the grids and level lists, re-derive the level boundaries (above), update the date at the top of models.md, and add its evidence here: AA's data for comparable numbers, the vendor's page for positioning and caveats.
 - **Prices change.** Re-check the vendors' pages and GitHub's, then the price column and the long-prompt thresholds. AA's cost per task follows list prices, so regenerate the cost grid after AA updates.
 - **A project's results disagree with models.md.** They win for that project, through its own instructions. If they'd hold for most projects, change models.md and note why here.

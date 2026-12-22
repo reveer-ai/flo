@@ -2,7 +2,7 @@
 
 flo manages this file. `flo init` replaces it, so edits here are lost. flo updates it in a release when models change. To limit which models this project uses, or to choose differently, say so in the project's own instructions, which [SKILL.md](../SKILL.md) follows.
 
-These are the models to delegate among as of 2026-12-21: the newest release of each Claude and GPT line. Choose only from the ones you can actually run, as SKILL.md describes.
+These are the models to delegate among as of 2026-12-22: the newest release of each Claude and GPT line. Choose only from the ones you can actually run, as SKILL.md describes.
 
 Every measurement here comes from Artificial Analysis (AA), which runs each model at each reasoning effort the same way.
 
@@ -29,9 +29,9 @@ A model at an effort reaches the level its Intelligence Index score falls in: Li
 |---|---|
 | Light | Luna low $0.005, Luna medium $0.05, Terra low $0.08, Luna high $0.11, Luna xhigh $0.16, Haiku low $0.18, Luna max $0.27, Haiku medium $0.46, Haiku high $0.84 |
 | Everyday | Terra medium $0.20, Sol low $0.22, Terra high $0.31, Astra low $0.41, Terra xhigh $0.46, Haiku xhigh $1.33, Haiku max $2.28 |
-| Strong | Sol medium $0.47, Sonnet low $0.55, Sol high $0.65, Sonnet medium $0.73, Sol xhigh $0.73, Terra max $1.08, Fable low $3.74 |
-| Advanced | Sol max $1.14, Astra medium $1.20, Sonnet high $1.40, Fable medium $4.61 |
-| Frontier | Opus low $1.42, Opus medium $1.58, Opus high $2.12, Astra high $2.39, Sonnet xhigh $2.80, Opus xhigh $3.35, Astra xhigh $3.37, Sonnet max $7.82, Astra max $8.06, Fable high $11.00, Opus max $11.37, Fable xhigh $18.26, Fable max $32.63 |
+| Strong | Sol medium $0.47, Sonnet low $0.56, Sol high $0.65, Sol xhigh $0.73, Sonnet medium $0.74, Terra max $1.08, Fable low $3.74 |
+| Advanced | Sol max $1.14, Astra medium $1.20, Sonnet high $1.42, Fable medium $4.61 |
+| Frontier | Opus low $1.44, Opus medium $1.62, Opus high $2.20, Astra high $2.39, Sonnet xhigh $2.83, Astra xhigh $3.37, Opus xhigh $3.48, Sonnet max $7.89, Astra max $8.06, Fable high $11.00, Opus max $11.56, Fable xhigh $18.26, Fable max $32.63 |
 
 The index is a broad composite. For a kind of work one of the measurements below covers, compare candidates on that too: a model at an effort that scores there like a level above can stand in for it, and one that trails the rest of its level by a wide margin counts as a level lower for that work.
 
@@ -67,9 +67,9 @@ AA's cost to run one Intelligence Index task, input and output, at list prices w
 | Haiku | $0.18 | $0.46 | $0.84 | $1.33 | $2.28 |
 | Luna | $0.005 | $0.05 | $0.11 | $0.16 | $0.27 |
 | Terra | $0.08 | $0.20 | $0.31 | $0.46 | $1.08 |
-| Sonnet | $0.55 | $0.73 | $1.40 | $2.80 | $7.82 |
+| Sonnet | $0.56 | $0.74 | $1.42 | $2.83 | $7.89 |
 | Sol | $0.22 | $0.47 | $0.65 | $0.73 | $1.14 |
-| Opus | $1.42 | $1.58 | $2.12 | $3.35 | $11.37 |
+| Opus | $1.44 | $1.62 | $2.20 | $3.48 | $11.56 |
 | Astra | $0.41 | $1.20 | $2.39 | $3.37 | $8.06 |
 | Fable | $3.74 | $4.61 | $11.00 | $18.26 | $32.63 |
 
@@ -106,9 +106,9 @@ AA's cost to run one Intelligence Index task, input and output, at list prices w
 | Haiku | 1133 | 1285 | 1427 | 1524 | 1629 |
 | Luna | 1043 | 1274 | 1352 | 1378 | 1446 |
 | Terra | 1207 | 1327 | 1354 | 1417 | 1476 |
-| Sonnet | 1565 | 1609 | 1709 | 1751 | 1801 |
-| Sol | — | — | — | — | 1549 |
-| Opus | 1655 | 1655 | 1682 | 1717 | 1766 |
+| Sonnet | 1565 | 1609 | 1709 | 1751 | 1804 |
+| Sol | — | — | — | — | 1552 |
+| Opus | 1655 | 1655 | 1682 | 1717 | 1769 |
 | Astra | — | — | — | — | — |
 | Fable | 1548 | 1596 | 1719 | 1754 | 1833 |
 
@@ -121,9 +121,9 @@ AA's cost to run one Intelligence Index task, input and output, at list prices w
 | Terra | 1032 | 1193 | 1264 | 1332 | 1396 |
 | Sonnet | 1428 | 1496 | 1605 | 1666 | 1732 |
 | Sol | 1230 | 1492 | 1536 | 1571 | 1607 |
-| Opus | 1616 | 1647 | 1678 | 1702 | 1758 |
-| Astra | 1168 | 1486 | 1644 | 1689 | 1750 |
-| Fable | 1559 | 1617 | 1672 | 1731 | 1776 |
+| Opus | 1616 | 1647 | 1678 | 1702 | 1757 |
+| Astra | 1168 | 1486 | 1644 | 1689 | 1748 |
+| Fable | 1559 | 1617 | 1672 | 1731 | 1778 |
 
 ### Non-hallucination
 
@@ -150,4 +150,4 @@ Claude models take low, medium, high, xhigh and max. Haiku, Sonnet and Opus defa
 
 Higher effort always costs more, but doesn't always score higher: read across a model's row in the measurement for the work to see what a step up buys. The same effort name isn't the same amount of thinking on two models.
 
-Higher effort takes longer too. On AA's speed test, the first answer token takes 3 to 11 seconds at medium and 1 to 4 minutes at max; AA hasn't timed Sonnet or Opus yet.
+Higher effort takes longer too. On AA's speed test, the first answer token takes 3 to 12 seconds at medium and 1 to 4 minutes at max.

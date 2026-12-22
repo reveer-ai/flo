@@ -24,13 +24,11 @@
 
 **Caveats are the ones that bear on delegated work.** From two long prompting guides and a system card, the reference takes what a delegating agent would act on: Sonnet's incomplete reports and unrequested changes, Opus's over-reading and overcaution, soft limits crossed, safety fallbacks, and the AI-research skills Anthropic limited in training. API changes, data retention and results within error bars are left to the evidence file or out.
 
-**No time to first token for the 5.6 models yet.** AA hasn't timed them. The reference gives the range for the other six and says so, rather than carrying the 5.5 figures over.
-
 **Release `0.7.0`.** New data alone would be a patch. The failure step's change alters what agents do.
 
 ## Risks / Trade-offs
 
-- [AA's numbers are from release day and could be re-run] → A live run and the saved pages agree, every unchanged model reproduced exactly, and Cognition's independent run agrees on the effort curve. `extract.py` regenerates everything if AA revises.
+- [AA's numbers are from the first day and could be revised again] → AA already revised some once: a run on 2026-12-22 moved the 5.6 models' cost per task by up to 4% and a few Elo ratings by up to 3 points, and changed no level. Cognition's independent run agrees on the effort curve. `extract.py` regenerates everything if AA revises.
 - [Fallback was on in AA's runs, so some answers came from older models] → That is also how agents in Claude Code meet these models. The evidence file gives the share Anthropic saw in its own run.
 - [Opus at low, the cheapest Frontier choice, will be picked often for the hardest work] → That follows from the evidence. The work's own measurement, the check on the result and the failure step still apply.
 
