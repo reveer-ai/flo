@@ -23,15 +23,15 @@ Where a harness has no fallback set up, work described above as falling back or 
 
 ## Levels
 
-A model at an effort reaches the level its Intelligence Index score falls in: Light below 30, Everyday 30 to 42, Strong 43 to 52, Advanced 53 to 55, Frontier 56 and up. Each level lists what reaches it, cheapest per task first. Higher levels are candidates for lower-level work too.
+A model at an effort reaches the level its Intelligence Index score falls in: Light below 30, Everyday 30 to 42, Strong 43 to 52, Advanced 53 to 57, Frontier 58 and up. Each level lists what reaches it, cheapest per task first. Higher levels are candidates for lower-level work too.
 
 | Level | Model and effort, with cost per task |
 |---|---|
 | Light | Luna low $0.005, Luna medium $0.05, Terra low $0.08, Luna high $0.11, Luna xhigh $0.16, Haiku low $0.18, Luna max $0.27, Haiku medium $0.46, Haiku high $0.84 |
 | Everyday | Terra medium $0.20, Sol low $0.22, Terra high $0.31, Astra low $0.41, Terra xhigh $0.46, Haiku xhigh $1.33, Haiku max $2.28 |
 | Strong | Sol medium $0.47, Sonnet low $0.56, Sol high $0.65, Sol xhigh $0.73, Sonnet medium $0.74, Terra max $1.08, Fable low $3.74 |
-| Advanced | Sol max $1.14, Astra medium $1.20, Sonnet high $1.42, Fable medium $4.61 |
-| Frontier | Opus low $1.44, Opus medium $1.62, Opus high $2.20, Astra high $2.39, Sonnet xhigh $2.83, Astra xhigh $3.37, Opus xhigh $3.48, Sonnet max $7.89, Astra max $8.06, Fable high $11.00, Opus max $11.56, Fable xhigh $18.26, Fable max $32.63 |
+| Advanced | Sol max $1.14, Astra medium $1.20, Sonnet high $1.42, Sonnet xhigh $2.83, Fable medium $4.61 |
+| Frontier | Opus low $1.44, Opus medium $1.62, Opus high $2.20, Astra high $2.39, Astra xhigh $3.37, Opus xhigh $3.48, Sonnet max $7.89, Astra max $8.06, Fable high $11.00, Opus max $11.56, Fable xhigh $18.26, Fable max $32.63 |
 
 The index is a broad composite. For a kind of work one of the measurements below covers, compare candidates on that too: a model at an effort that scores there like a level above can stand in for it, and one that trails the rest of its level by a wide margin counts as a level lower for that work.
 

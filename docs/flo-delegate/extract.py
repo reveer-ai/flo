@@ -35,9 +35,10 @@ MODELS = [
 EFFORTS = ['Low', 'Medium', 'High', 'Xhigh', 'Max']
 
 # Levels: bands of the Intelligence Index, rounded as AA shows it. The upper
-# bound is exclusive. Keep each boundary in a gap between measured scores.
+# bound is exclusive. Keep each boundary in a gap between measured scores, and
+# raise Frontier as the strongest models improve.
 BANDS = [('Light', 0, 30), ('Everyday', 30, 43), ('Strong', 43, 53),
-         ('Advanced', 53, 56), ('Frontier', 56, 1000)]
+         ('Advanced', 53, 58), ('Frontier', 58, 1000)]
 
 INDEX = 'intelligenceIndex'
 COST = 'intelligenceIndexCostPerTask.cost.total'

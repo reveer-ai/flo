@@ -11,18 +11,18 @@ The new measurements also contradict the skill itself. `SKILL.md` says more effo
 ## What Changes
 
 - **The model reference covers the 5.6 models.** Their prices, positioning, caveats, fallbacks and effort defaults replace the 5.5 models'. Every measurement and level list is regenerated from AA's data. The rest of the lineup was checked and hasn't changed.
-- **The level boundaries stay.** They were derived again and still fall in gaps between scores. What reaches each level changes: every Opus effort is now Frontier, and Sonnet runs from Strong to Frontier.
+- **Frontier starts at 58 instead of 56, and moves with the models.** It's what the strongest current models reach, so its start is reconsidered whenever the lineup or the score changes. The lower boundaries stay. Every Opus effort is Frontier, and Sonnet runs from Strong to Frontier.
 - **The skill stops assuming that effort buys capability.** It says effort always costs more and sometimes adds nothing. After a failure from running out of reasoning, the agent raises the effort only to one that measures clearly higher on that kind of work, and otherwise treats the work as harder than sized. The reference tells the agent to read across a model's row to see what a step up buys.
 - **The reference says what happens without a fallback.** Work that a safeguard re-routes to an older model is refused when the harness has no fallback set up.
 - **The maintainers' evidence and `extract.py` follow the new lineup.**
 
-Bump `flo-ai` to `0.7.0`, a minor bump, because the change to raising effort alters how the skill behaves.
+Bump `flo-ai` to `0.6.1`, a patch: the change keeps an existing skill current and corrects it.
 
 ## Capabilities
 
 ### Modified Capabilities
 
-- `flo-delegate`: what the agent chooses is judged knowing that effort may add cost without capability; after running out of reasoning, the agent raises effort only where that measures higher; and the reference says how effort defaults and safety fallbacks behave.
+- `flo-delegate`: what the agent chooses is judged knowing that effort may add cost without capability; after running out of reasoning, the agent raises effort only where that measures higher; the reference says how effort defaults and safety fallbacks behave; and the Frontier level moves as the strongest models improve.
 
 ## Impact
 

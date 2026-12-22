@@ -45,6 +45,21 @@ After a failure, the skill SHALL have the agent raise the effort on the same mod
 - **WHEN** the agent chooses again
 - **THEN** it treats the work as harder than sized and chooses another model, rather than paying for more effort
 
+### Requirement: The reference places each model at each effort in a level
+
+The reference SHALL define each level as a range of the composite score, list every model at an effort that reaches each level with its cost per task, cheapest first, and say how the measurement for a kind of work can move one up or down a level for that work. The Frontier level SHALL be the range the strongest current models reach: whenever the lineup or the composite score changes, its start SHALL be reconsidered, and raised as those models improve.
+
+#### Scenario: Looking up a level
+
+- **WHEN** the agent needs an Advanced choice
+- **THEN** the reference lists every model at an effort in the Advanced range, with cost per task, cheapest first
+
+#### Scenario: Stronger models come out
+
+- **GIVEN** new models score well above the previous best
+- **WHEN** flo updates the reference for them
+- **THEN** the start of the Frontier level is reconsidered, so that models no longer near the top move down a level
+
 ## ADDED Requirements
 
 ### Requirement: The reference says how effort and safety fallbacks behave

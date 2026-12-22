@@ -7,6 +7,7 @@
 - [x] 1.3 Update `docs/flo-delegate/model-evidence.md`: lineup, re-derived boundaries, effort findings, how to read the 5.6 numbers, both models' vendor sections, sources
 
 - [x] 1.4 Regenerate every measurement on 2026-12-22, now that AA has timed the 5.6 models and revised some figures. Verify every table matches the live run and that no level changed
+- [x] 1.5 Start Frontier at 58 in `extract.py`, the reference and the evidence file, and write down that it moves with the models. Verify Astra and Fable at high and xhigh stay in it
 
 ## 2. The skill
 
@@ -15,9 +16,9 @@
 
 ## 3. Release
 
-- [x] 3.1 Bump `version` in `package.json` to `0.7.0`. Verify `npm test` passes, `npm pack --dry-run` lists both flo-delegate files, and `openspec validate --strict` passes
+- [x] 3.1 Bump `version` in `package.json` to `0.6.1`. Verify `npm test` passes, `npm pack --dry-run` lists both flo-delegate files, and `openspec validate --strict` passes
 - [x] 3.2 Open the PR with a description written for review
 
 ## Workflow follow-up
 
-- Once the owner approves the PR, archive the change, commit and push, then squash-merge on the owner's word. The merge releases `0.7.0`.
+- Once the owner approves the PR, archive the change, commit and push, then squash-merge on the owner's word. The merge releases `0.6.1`.

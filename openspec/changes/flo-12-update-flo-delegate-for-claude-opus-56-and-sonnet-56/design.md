@@ -12,26 +12,27 @@
 
 **Non-Goals:**
 - Widening the lineup beyond the newest of each Claude and GPT line.
-- Changing the levels, the defaults table or the Fable rule.
+- Changing the lower levels, the defaults table or the Fable rule.
 
 ## Decisions
 
 **The 5.6 models replace the 5.5 models.** The lineup is the newest of each line (owner, 2026-12-19). The 5.5 models still run, and score higher at max on professional deliverables, but at more cost per task. *Alternative:* list both generations. Rejected: it adds ten entries to compare for a narrow case, and a project that wants a 5.5 model can say so in its instructions.
 
-**The level boundaries stay at 30, 43, 53 and 56.** Each still falls in a gap between scores. A level says how capable a model must be for a kind of work, and the work didn't change. *Alternative:* raise Frontier to 60, the next gap, since it now holds 13 of the 40 entries and spans 57 to 65. Rejected: it would demote Astra at high and xhigh and Fable at high and xhigh without their having changed, and send the hardest work to costlier choices with no evidence that it needs them. Worth revisiting if Frontier work done at the cheap end keeps failing.
+**Frontier starts at 58, and moves with the models.** The owner decided both on 2026-12-22: Frontier should evolve as models improve, and 58 keeps Astra and Fable at high and xhigh in it. Only Sonnet at xhigh (57.4) moves down, to Advanced. The lower boundaries stay at 30, 43 and 53, which still fall in gaps between scores. The spec and the maintainers' steps now call for Frontier's start to be reconsidered whenever the lineup or the score changes. *Alternatives:* keep 56, which lets Frontier fill with models that are no longer near the top; or 60, the next wide gap, which would drop Astra and Fable at high and xhigh, and Opus at low and medium.
 
 **Effort is justified by the measurement, not assumed.** The skill said more effort makes a model more capable. For the 5.6 models that depends on the work: Opus gains 9 points on Terminal-Bench 4.1 from low to max and loses 3 on FrontierCode-AA 2.0. Cognition's own run of FrontierCode 2.0 shows the same flat line, so it isn't a quirk of AA's. So the skill states what always holds (more effort costs more), and the failure step raises effort only to one that measures clearly higher. "Clearly", because differences of a point or two are within noise. *Alternative:* say in the reference that Opus's effort isn't worth raising for coding. Rejected: the reference states evidence and leaves conclusions to the agent (owner, 2026-12-19).
 
 **Caveats are the ones that bear on delegated work.** From two long prompting guides and a system card, the reference takes what a delegating agent would act on: Sonnet's incomplete reports and unrequested changes, Opus's over-reading and overcaution, soft limits crossed, safety fallbacks, and the AI-research skills Anthropic limited in training. API changes, data retention and results within error bars are left to the evidence file or out.
 
-**Release `0.7.0`.** New data alone would be a patch. The failure step's change alters what agents do.
+**Release `0.6.1`** (owner, 2026-12-22). This keeps an existing skill current and corrects guidance the new data contradicts, so it's a patch.
 
 ## Risks / Trade-offs
 
 - [AA's numbers are from the first day and could be revised again] → AA already revised some once: a run on 2026-12-22 moved the 5.6 models' cost per task by up to 4% and a few Elo ratings by up to 3 points, and changed no level. Cognition's independent run agrees on the effort curve. `extract.py` regenerates everything if AA revises.
 - [Fallback was on in AA's runs, so some answers came from older models] → That is also how agents in Claude Code meet these models. The evidence file gives the share Anthropic saw in its own run.
 - [Opus at low, the cheapest Frontier choice, will be picked often for the hardest work] → That follows from the evidence. The work's own measurement, the check on the result and the failure step still apply.
+- [58 sits in a narrow gap, between Sonnet at xhigh (57.4) and Astra at high (57.6)] → A small revision by AA could move either across. `extract.py` prints the scores nearest each boundary, and the maintainers' notes say to check these two.
 
 ## Migration Plan
 
-Projects get it with `flo update` or `flo init` once `0.7.0` is published. Rolling back means releasing a fix.
+Projects get it with `flo update` or `flo init` once `0.6.1` is published. Rolling back means releasing a fix.
