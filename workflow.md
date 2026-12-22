@@ -64,7 +64,7 @@ A change that removes a capability's last requirement, such as renaming a capabi
 
 FLO-1 set up the pipeline: `.github/workflows/release.yml` runs `scripts/release.js`. Its design and the `release` spec came with FLO-1's change.
 
-- `version` in `package.json` is the only source of flo's version. A PR that should ship bumps it itself, following semver while flo is on `0.x`: a minor bump for new behavior, a patch bump for fixes. A PR that doesn't bump it releases nothing.
+- `version` in `package.json` is the only source of flo's version. A PR that should ship bumps it itself, following semver while flo is on `0.x`: a minor bump for new behavior, a patch bump for fixes. The owner chose a patch for FLO-12, which brought `flo-delegate` up to date with new models and corrected its guidance to match (2026-12-22). A PR that doesn't bump it releases nothing.
 - On every push to `main`, the release workflow runs the tests, publishes the version to npm if it isn't there yet, tags the commit `v<version>`, and creates a GitHub release. On PRs it only runs the tests and `npm pack --dry-run`, as the `test` check. Nothing commits to `main` on a release.
 - Two open PRs can bump to the same version. Whichever merges second releases nothing, because that version is already published (FLO-8 on 2026-12-19, after FLO-10 shipped `0.4.0`). Before merging a PR that bumps the version, check that `main` doesn't already have it, and bump again if it does. FLO-8 shipped in a follow-up PR that only bumped to `0.5.0`.
 - A new version can take a couple of minutes to show on npm after the release job logs "Published" (`0.5.0` did on 2026-12-19). Wait before concluding a publish failed.
