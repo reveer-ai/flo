@@ -2,7 +2,7 @@
 
 For maintainers of `skills/flo-delegate/references/models.md`. It doesn't ship: `flo init` copies only `skills/`. Everything here was checked on 2026-12-19 against the sources at the end, and every claim in models.md traces to it. On 2026-12-21 Opus 5.6 and Sonnet 5.6 replaced the 5.5 models, every measurement was regenerated, and the lineup, prices, effort defaults and Fable's plan terms were checked again. On 2026-12-22 the measurements were regenerated once more, because AA had timed the 5.6 models and revised some release-day figures, and the lineup was checked again. On 2026-12-23 a further run matched every table in models.md, the lineup and prices were checked again, and the independent results published since the release were added here. A fresh-agent review on 2026-12-19 found the earlier draft showed quality and cost only at max effort; models.md now measures every model at every effort.
 
-Vendor benchmarks run on the vendor's own harness and effort levels, so cross-vendor comparisons from them are directional. Artificial Analysis (AA) measures all eight models the same way, so models.md leans on it for comparisons, and on vendors for positioning and caveats.
+Vendor benchmarks run on the vendor's own harness and effort levels, so cross-vendor comparisons from them are directional. Artificial Analysis (AA) measures all eight models the same way, so models.md takes its levels, costs and most measurements from it. CursorBench, which Cursor runs, also covers every model at every effort, and models.md adds its scores (owner, 2026-12-23). Vendors supply only positioning and caveats.
 
 ## Lineup and prices
 
@@ -66,20 +66,18 @@ AutomationBench-AA:
 | Astra | 61% | 71% | 78% | 80% | 82% |
 | Fable | 64% | 63% | 69% | 71% | 81% |
 
-CursorBench 4.1 score and cost per task (Cursor, read 2026-12-23). It's the only source found besides AA that measures every model here at every effort. "Ambiguous, multi-file tasks from real Cursor sessions", graded by agents, in Cursor's own agent:
+CursorBench 4.1 cost per task (Cursor, read 2026-12-23). Its scores are in models.md; why its costs aren't is under "Cost comes from AA alone" below:
 
 | Model | Low | Medium | High | Xhigh | Max |
 |---|---|---|---|---|---|
-| Haiku | 28%, $0.08 | 34%, $0.17 | 38%, $0.31 | 45%, $0.56 | 48%, $1.14 |
-| Luna | 16%, $0.02 | 26%, $0.07 | 29%, $0.10 | 31%, $0.11 | 33%, $0.15 |
-| Terra | 35%, $0.17 | 44%, $0.37 | 47%, $0.55 | 49%, $0.78 | 55%, $1.56 |
-| Sonnet | 49%, $0.72 | 51%, $0.92 | 54%, $1.57 | 57%, $2.57 | 59%, $6.24 |
-| Sol | 38%, $0.36 | 51%, $0.79 | 53%, $1.06 | 54%, $1.23 | 57%, $1.67 |
-| Opus | 59%, $2.27 | 59%, $2.56 | 61%, $3.25 | 61%, $4.62 | 64%, $15.62 |
-| Astra | 45%, $0.71 | 57%, $1.86 | 62%, $4.27 | 64%, $6.49 | 68%, $11.36 |
-| Fable | 53%, $4.26 | 54%, $5.01 | 57%, $10.51 | 59%, $17.84 | 61%, $48.11 |
-
-It tracks AA's index closely over all 40 choices (correlation 0.97), and less so over the 17 at Advanced and Frontier (0.76). Among those 17 it doesn't track FrontierCode-AA 2.0 at all (0.07): FrontierCode-AA puts every Opus effort ahead of every Astra effort, and CursorBench puts Astra ahead of Opus from high up. So the two disagree about which of the strongest models codes best. Cursor sells the agent it runs in and says small differences "may not be statistically meaningful". It didn't count runs where a safeguard passed the work to another model, about 5% of Opus 5.6's at max and 3% at other efforts (system card 8.7).
+| Haiku | $0.08 | $0.17 | $0.31 | $0.56 | $1.14 |
+| Luna | $0.02 | $0.07 | $0.10 | $0.11 | $0.15 |
+| Terra | $0.17 | $0.37 | $0.55 | $0.78 | $1.56 |
+| Sonnet | $0.72 | $0.92 | $1.57 | $2.57 | $6.24 |
+| Sol | $0.36 | $0.79 | $1.06 | $1.23 | $1.67 |
+| Opus | $2.27 | $2.56 | $3.25 | $4.62 | $15.62 |
+| Astra | $0.71 | $1.86 | $4.27 | $6.49 | $11.36 |
+| Fable | $4.26 | $5.01 | $10.51 | $17.84 | $48.11 |
 
 Input is 51–83% of every model's cost per task at every effort. Haiku's share (73–76%) is within the others' range, so its cost per task isn't an artifact of its 5× price on prompts over 100K tokens. (The 2026-12-19 review inferred about 94% from max-effort totals; the per-effort data doesn't bear that out.)
 
@@ -94,6 +92,34 @@ The rule that sets where Frontier starts is in the `flo-delegate` spec (`openspe
 For the 5.6 models the rule gives 56, unchanged. 57.5 and 58 were considered, to keep Sonnet at xhigh (57.4) out and Astra at high (57.6) in, but that rests on a 0.2-point gap a small revision could reverse, and other measures don't settle it: Vals puts them level (67.4 and 68.0, each ±1.2 standard error), CursorBench has Astra ahead (62% to 57%) and FrontierCode-AA has Sonnet ahead (51% to 45%). Frontier now spans 57 to 65 and holds 13 of the 40 entries, including all five Opus efforts, from $1.44 a task, where the cheapest was Astra high at $2.39. Sonnet runs from Strong at low to Frontier at xhigh.
 
 Other ways to draw the levels were checked on 2026-12-22 and 23. The index already combines nine evaluations: knowledge work, coding, science and general, 25% each. No second general index covers every model at every effort: Vals has per-effort scores for Opus, Sonnet and Astra but only one for Fable, and none were found for Sol, Terra, Haiku or Luna; Epoch's index has one score per model, and none for the 5.6 models yet. CursorBench covers them all, but measures only coding. As a cross-check, Vals and AA correlate at 0.92 over the 13 choices both score, but at 0.52 without Sonnet and Astra at low. So a level shows that a choice is near the top, not which of those is best. Levels for each kind of work would be more accurate, but would need several level tables, and SKILL.md already has the agent check the measurement for the work.
+
+### How the coding benchmarks differ
+
+models.md shows three coding benchmarks and says what each one measures, so the agent can use the one closest to its work (owner, 2026-12-23). An agent shown two that disagree, with nothing to tell them apart, would have no reason to follow either. What sets them apart, from the pages under Sources:
+
+| | Terminal-Bench 4.1 | FrontierCode 2.0 | CursorBench 4.1 |
+|---|---|---|---|
+| Work | 66 tasks: 18 software, 14 science, 11 machine learning, 9 operations, 5 hardware, 5 security, 4 media (Vals's count) | 132 changes to open-source repositories, set with their maintainers | Requests from real Cursor sessions: codebase understanding, bug finding, editing, refactoring, planning and review (Epoch's list) |
+| Request | Complete, with exact requirements | Informal: "an informal spec", with criteria the agent "can be expected to infer" | Short and "underspecified enough to admit many valid approaches" |
+| Grading | Tests pass or fail | Weighted rubric; failing a blocking criterion scores 0, and some of those check scope | Agents judge whether the result is correct |
+| Run by | AA | AA | Cursor, in its own agent |
+
+CursorBench doesn't publish its number of tasks or how they divide among those kinds of work, and its fullest description of its grading is a post about version 3. So models.md says it gives one score for all of them together.
+
+CursorBench tracks AA's index closely over all 40 choices (correlation 0.97), and less so over the 17 at Advanced and Frontier (0.76). Among those 17 it doesn't track FrontierCode-AA 2.0 at all (0.07): FrontierCode-AA puts every Opus effort ahead of every Astra effort, and CursorBench puts Astra ahead of Opus from high up. So the two disagree about which of the strongest models codes best, and the kind of work decides which one applies.
+
+Cautions about CursorBench:
+- Cursor sells the agent it runs in. SpaceX, which makes the Grok models, bought Cursor in August 2026 and is merging it into Grok Build. Neither family in this lineup is Cursor's own. If the lineup ever adds a Grok model, CursorBench would be that vendor's own benchmark.
+- It says "small differences in scores may not be statistically meaningful".
+- It didn't count runs where a safeguard passed the work to another model, about 5% of Opus 5.6's at max and 3% at other efforts (system card 8.7). AA counted them.
+- With the move to Grok Build, the page or the benchmark may change. Scores from different versions aren't comparable.
+
+### Cost comes from AA alone
+
+CursorBench also publishes a cost per task for all 40 choices, worked out like AA's from list prices and the tokens used. models.md leaves it out (checked 2026-12-23, when the owner asked whether it adds anything):
+- It mostly repeats AA's order: the rank correlation is 0.96. Of the 780 pairs of choices, 28 change order by more than 25% each way.
+- It's on another scale. The tasks differ, so CursorBench's cost is typically 1.4 times AA's, anywhere from 0.4 to 4 times. Next to AA's it would invite comparing a cost from one with a cost from the other.
+- The one consistent difference is Haiku, which costs 0.4 to 0.5 times AA's figure on CursorBench, where every other model except Luna costs 0.8 to 2.2 times. Haiku accounts for 23 of the 28 changes. The cause isn't known. It doesn't make Haiku the cheaper choice for its score there: Terra at medium scores 44% at $0.37, and Haiku at xhigh 45% at $0.56.
 
 ### Effort doesn't always buy capability
 
@@ -121,7 +147,7 @@ The owner asked (2026-12-20) whether a cheaper model that passes the tests but w
 - METR (2025-08-12): none of 15 test-passing PRs from Claude 3.7 Sonnet was mergeable as-is, for test coverage, documentation, linting and code-quality issues; problems outside core functionality were about as common in passing runs as in failing ones.
 - Static profiling of 65,663 programs from 73 models (arXiv 2610.19167): models with similar functional scores can have different quality profiles, maintainability varying most.
 
-How the lineup's measurements treat it: Terminal-Bench 4.1 is "Test suite pass/fail" only. FrontierCode-AA 2.0 is AA's run of Cognition's FrontierCode 2.0, "graded on whether a maintainer would merge" the change: the task's tests and "a rubric of blocking and non-blocking checks" (some check scope, such as leaving files unchanged), judged by GPT-6 Luna at medium; a failed blocking check scores zero, otherwise 70–100%. The rubric items are private, so how much of the score is style and structure isn't published. So SKILL.md treats quality as something tests don't catch, only review does, and models.md names FrontierCode-AA 2.0 as the measure that reflects quality beyond passing tests.
+How the lineup's measurements treat it: Terminal-Bench 4.1 is "Test suite pass/fail" only. FrontierCode-AA 2.0 is AA's run of Cognition's FrontierCode 2.0, "graded on whether a maintainer would merge" the change: the task's tests and "a rubric of blocking and non-blocking checks" (some check scope, such as leaving files unchanged), judged by GPT-6 Luna at medium; a failed blocking check scores zero, otherwise 70–100%. The rubric items are private, so how much of the score is style and structure isn't published. So SKILL.md treats quality as something tests don't catch, only review does, and models.md describes FrontierCode-AA 2.0 as graded on whether a maintainer would merge the change, and the other two coding benchmarks as graded on whether the tests pass or the result is right.
 
 ## Fable on subscription plans
 
@@ -154,7 +180,7 @@ Checked and found wrong or unsupported: Luna's strength at parsing, factual reca
 - Anthropic: Opus 5.6 and Sonnet 5.6 https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 and their system card https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card ; prompting guides https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 and https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6 ; effort https://platform.claude.com/docs/en/build-with-claude/effort ; prices https://platform.claude.com/docs/en/about-claude/pricing ; refusal categories https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories ; Claude Code defaults and fallbacks https://code.claude.com/docs/en/model-config ; Haiku https://www.anthropic.com/claude/haiku and https://www.anthropic.com/claude-haiku-5-5 ; Fable https://anthropic.com/claude/fable ; API reference (model IDs, prices, effort defaults) via the claude-api skill.
 - OpenAI: GPT-6 Sol and Luna https://openai.com/index/introducing-gpt-6-sol-and-luna/ ; GPT-6.1 Terra https://openai.com/index/introducing-gpt-6-1-terra/ ; GPT-6.2 Astra and Sol https://openai.com/index/introducing-gpt-6-2-astra-sol/ ; GPT-6.3 Astra https://openai.com/index/introducing-gpt-6-3-astra/ ; model pages https://developers.openai.com/api/docs/models/gpt-6-luna , https://developers.openai.com/api/docs/models/gpt-6.1-terra , https://developers.openai.com/api/docs/models/gpt-6.2-sol .
 - Artificial Analysis model pages, which hold every effort's data: https://artificialanalysis.ai/models/ followed by claude-haiku-5-5, claude-sonnet-5-6, claude-opus-5-6, claude-fable-5-2, gpt-6-luna, gpt-6-1-terra, gpt-6-2-sol, gpt-6-3-astra. Release pages: https://artificialanalysis.ai/models/releases/ followed by the same names.
-- CursorBench 4.1: https://cursor.com/cursorbench . CodeRabbit's code review evaluation: https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review . Terminal-Bench 4.1's leaderboard: https://www.tbench.ai/leaderboard/terminal-bench/4.1 .
+- CursorBench 4.1: https://cursor.com/cursorbench ; how Cursor built it (version 3) https://cursor.com/blog/cursorbench ; Epoch's description (version 4.0) https://epoch.ai/benchmarks/cursorbench . SpaceX's purchase of Cursor https://www.engadget.com/2237655/spacex-officially-acquired-ai-coding-startup-cursor/ and the move to Grok Build https://the-decoder.com/spacexsi-absorbs-cursor-into-grok-build-retiring-the-brand-it-bought-for-60-billion-in-august/ . FrontierCode 2.0: https://cognition.com/blog/frontier-code-2.0 . CodeRabbit's code review evaluation: https://www.coderabbit.ai/blog/claude-opus-sonnet-5-6-code-review . Terminal-Bench 4.1's leaderboard: https://www.tbench.ai/leaderboard/terminal-bench/4.1 ; its tasks by category https://www.vals.ai/benchmarks/terminal-bench-4-1 .
 - Vals AI model pages: https://www.vals.ai/models/ followed by anthropic_claude-opus-5-6, anthropic_claude-sonnet-5-6, anthropic_claude-opus-5-5, anthropic_claude-sonnet-5-5 ; index components https://www.vals.ai/benchmarks/vals_index . GPT-Ada's limited access: https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program .
 - GitHub: models and pricing https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing ; supported models https://docs.github.com/en/copilot/reference/ai-models/supported-models ; model comparison https://docs.github.com/en/copilot/reference/ai-models/model-comparison .
 - Anthropic support: https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan , https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans , https://support.claude.com/en/articles/17506494-claude-fable-5-2-launch-offers .
@@ -164,7 +190,7 @@ Checked and found wrong or unsupported: Luna's strength at parsing, factual reca
 
 ## Updating models.md
 
-- **Getting AA's numbers.** Run `python3 docs/flo-delegate/extract.py --browser <path to a headless Chromium>` (Python 3 standard library only). AA's pages draw their tables with JavaScript, so a plain fetch shows only headlines: the script renders each model page, reads the JSON embedded in it (each effort is an object whose `name` is like "GPT-6.2 Sol (Medium)"), and prints the level lists, the index scores nearest each boundary, and a grid per measure, each marked with the file it belongs in. Edit its `MODELS` and `BANDS` when the lineup or the boundaries change. `--save DIR` keeps the rendered pages, and `--pages DIR` reruns from them. The first-answer-token seconds come from AA's speed test, which it re-runs continually, so they move a little from day to day. GDPval-AA and AA-Briefcase are Elo ratings, so they can shift by a few points as AA adds models. AA can also revise a new model's figures in its first days, so rerun the script a day or two after a release.
+- **Getting the numbers.** Run `python3 docs/flo-delegate/extract.py --browser <path to a headless Chromium>` (Python 3 standard library only). AA's pages draw their tables with JavaScript, so a plain fetch shows only headlines: the script renders each model page, reads the JSON embedded in it (each effort is an object whose `name` is like "GPT-6.2 Sol (Medium)"), and prints the level lists, the index scores nearest each boundary, and a grid per measure, each marked with the file it belongs in. It reads CursorBench's scores and costs from the table on Cursor's page, and warns about any model or effort missing there. Edit its `MODELS` and `BANDS` when the lineup or the boundaries change. `--save DIR` keeps the rendered pages, and `--pages DIR` reruns from them. The first-answer-token seconds come from AA's speed test, which it re-runs continually, so they move a little from day to day. GDPval-AA and AA-Briefcase are Elo ratings, so they can shift by a few points as AA adds models. AA can also revise a new model's figures in its first days, so rerun the script a day or two after a release.
 - **A new model ships.** Replace its row in the model table, regenerate the grids and level lists, re-derive the level boundaries (above), setting Frontier's by the rule in the `flo-delegate` spec, update the date at the top of models.md, and add its evidence here: AA's data for comparable numbers, the vendor's page for positioning and caveats.
 - **Prices change.** Re-check the vendors' pages and GitHub's, then the price column and the long-prompt thresholds. AA's cost per task follows list prices, so regenerate the cost grid after AA updates.
 - **A project's results disagree with models.md.** They win for that project, through its own instructions. If they'd hold for most projects, change models.md and note why here.

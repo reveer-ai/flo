@@ -8,11 +8,14 @@
 
 - [x] 1.4 Regenerate every measurement on 2026-12-22, now that AA has timed the 5.6 models and revised some figures. Verify every table matches the live run and that no level changed
 - [x] 1.5 Set Frontier's start by the rule in the spec, and state the rule only there. Verify against the exact scores that it gives 56 for this lineup and for the 5.5 one, and that the skill's files show only the ranges
+- [x] 1.6 Extend `extract.py` to read CursorBench 4.1. Verify AA's output is unchanged and the new scores match Cursor's live page
+- [x] 1.7 Record how the three coding benchmarks differ, who owns Cursor, and why CursorBench's costs stay out. Verify each claim against its source
 
 ## 2. The skill
 
 - [x] 2.1 Update `references/models.md`: date, both model rows, generated tables, effort defaults, first-token range, what happens without a fallback. Verify every claim traces to the evidence file
 - [x] 2.2 Update `SKILL.md` where it assumed effort buys capability. Verify it still names no model
+- [x] 2.3 Add CursorBench's scores to `references/models.md`, and describe each coding benchmark by its work and grading. Verify the grid matches `extract.py`'s output
 
 ## 3. Release
 

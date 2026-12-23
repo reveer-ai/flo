@@ -4,7 +4,7 @@ flo manages this file. `flo init` replaces it, so edits here are lost. flo updat
 
 These are the models to delegate among as of 2026-12-23: the newest release of each Claude and GPT line. Choose only from the ones you can actually run, as SKILL.md describes.
 
-Every measurement here comes from Artificial Analysis (AA), which runs each model at each reasoning effort the same way.
+The levels, costs and measurements here come from Artificial Analysis (AA), except CursorBench, which Cursor runs. Each runs the models the same way at each reasoning effort.
 
 ## The models
 
@@ -38,12 +38,13 @@ The index is a broad composite. For a kind of work one of the measurements below
 ## Measurements by effort
 
 Which measurement fits which work:
-- **Terminal-Bench 4.1:** agentic work in a terminal, changing code and running tools over many steps. Graded only on whether the task's tests pass.
-- **FrontierCode-AA 2.0:** changes to real open-source repositories, graded on whether a maintainer would merge them: the task's tests, then a rubric of checks that a model judges. It is the measure here that reflects the quality of code beyond passing tests.
+- **Terminal-Bench 4.1:** long technical tasks in a terminal, with exact requirements. 18 of its 66 tasks are software; the rest span science, machine learning, operations, security, hardware and media. Graded only on whether the tests pass.
+- **FrontierCode-AA 2.0:** changes to real open-source repositories, from informal requests. Graded on whether a maintainer would merge them: whether the change works, handles cases the request didn't mention and stays in scope. Extra code can lower the score.
+- **CursorBench 4.1:** short, often ambiguous requests from real Cursor sessions, covering codebase understanding, bug finding, planning, refactoring and review as well as edits. Graded by agents on whether the result is right. Run by Cursor in its own agent, with one score for all of these together.
 - **GDPval-AA and AA-Briefcase:** the quality of professional deliverables such as documents, analyses and spreadsheets, as Elo ratings. A 100-point gap means the higher one is preferred about 64% of the time.
 - **Non-hallucination:** on AA-Omniscience's knowledge questions, how often a model that doesn't know the answer declines rather than makes one up. It matters most when nobody will check the output against a source.
 
-A dash means AA hasn't measured it.
+A dash means it hasn't been measured.
 
 ### Intelligence Index
 
@@ -98,6 +99,19 @@ AA's cost to run one Intelligence Index task, input and output, at list prices w
 | Opus | 54% | 53% | 53% | 53% | 51% |
 | Astra | 23% | 45% | 45% | 45% | 48% |
 | Fable | 38% | 41% | 49% | 48% | 49% |
+
+### CursorBench 4.1
+
+| Model | Low | Medium | High | Xhigh | Max |
+|---|---|---|---|---|---|
+| Haiku | 28% | 34% | 38% | 45% | 48% |
+| Luna | 16% | 26% | 29% | 31% | 33% |
+| Terra | 35% | 44% | 47% | 49% | 55% |
+| Sonnet | 49% | 51% | 54% | 57% | 59% |
+| Sol | 38% | 51% | 53% | 54% | 57% |
+| Opus | 59% | 59% | 61% | 61% | 64% |
+| Astra | 45% | 57% | 62% | 64% | 68% |
+| Fable | 53% | 54% | 57% | 59% | 61% |
 
 ### GDPval-AA
 
