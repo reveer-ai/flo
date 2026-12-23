@@ -9,8 +9,8 @@ CursorBench comes from the table on Cursor's own page.
     python3 docs/flo-delegate/extract.py --browser /path/to/chrome-headless-shell
     python3 docs/flo-delegate/extract.py --pages DIR   # reuse pages saved earlier
 
-It prints markdown: the level lists, then a grid per measure. Paste what
-models.md uses there; the rest goes in model-evidence.md. Python 3 standard
+It prints markdown to paste into models.md: the level lists, then a grid per
+measure. Only the range of the first-token times goes in. Python 3 standard
 library only. Edit MODELS and BANDS when the lineup or the level boundaries
 change (see "Updating models.md" in model-evidence.md).
 """
@@ -58,22 +58,16 @@ def pct(x):
     return f'{x * 100:.0f}%'
 
 
-def tokens(x):
-    return f'{x / 1000:.0f}K' if x >= 10000 else f'{x / 1000:.1f}K'
-
-
-# (heading, field, format, where it goes)
+# (heading, field, format)
 MEASURES = [
-    ('Intelligence Index', INDEX, lambda x: f'{x:.0f}', 'models.md'),
-    ('Cost per task', COST, cost, 'models.md'),
-    ('Terminal-Bench 4.1', 'terminalBench41', pct, 'models.md'),
-    ('FrontierCode-AA 2.0', 'frontiercode20', pct, 'models.md'),
-    ('GDPval-AA', 'gdpval', lambda x: f'{x:.0f}', 'models.md'),
-    ('AA-Briefcase', 'briefcaseBreakdown.overall.elo', lambda x: f'{x:.0f}', 'models.md'),
-    ('Non-hallucination', 'omniscienceHallucinationRate', lambda x: pct(1 - x), 'models.md'),
-    ('Output tokens per task', 'intelligenceIndexOutputTokensPerTask.output', tokens, 'model-evidence.md'),
-    ('First answer token (s)', 'headline.timeToFirstAnswerToken', lambda x: f'{x:.0f}', 'model-evidence.md'),
-    ('AutomationBench-AA', 'automationbenchPartialScore', pct, 'model-evidence.md'),
+    ('Intelligence Index', INDEX, lambda x: f'{x:.0f}'),
+    ('Cost per task', COST, cost),
+    ('Terminal-Bench 4.1', 'terminalBench41', pct),
+    ('FrontierCode-AA 2.0', 'frontiercode20', pct),
+    ('GDPval-AA', 'gdpval', lambda x: f'{x:.0f}'),
+    ('AA-Briefcase', 'briefcaseBreakdown.overall.elo', lambda x: f'{x:.0f}'),
+    ('Non-hallucination', 'omniscienceHallucinationRate', lambda x: pct(1 - x)),
+    ('First answer token (s)', 'headline.timeToFirstAnswerToken', lambda x: f'{x:.0f}'),
 ]
 
 
@@ -164,24 +158,24 @@ def variants(page, display):
 
 
 def cursorbench(page):
-    """{short name: {effort: (score, cost per task)}} from CursorBench's table."""
+    """{short name: {effort: score}} from CursorBench's table."""
     names = {display.removeprefix('Claude '): short for _, display, short in MODELS}
     found = {short: {} for short in names.values()}
     for row in re.findall(r'<tr\b.*?</tr>', page, re.S):
         cells = [html.unescape(re.sub(r'<!--.*?-->|<[^>]+>', '', c)).strip()
                  for c in re.findall(r'<td\b.*?</td>', row, re.S)]
-        if len(cells) < 4:
+        if len(cells) < 3:
             continue
         m = re.fullmatch(r'(.+?) (Low|Medium|High|Extra High|Max)', cells[1])
         if m and m.group(1) in names:
             effort = m.group(2).replace('Extra High', 'Xhigh')
-            found[names[m.group(1)]][effort] = (float(cells[2].rstrip('%')), float(cells[3].lstrip('$')))
+            found[names[m.group(1)]][effort] = float(cells[2].rstrip('%'))
     return found
 
 
-def grid(title, where, rows):
+def grid(title, rows):
     """Print a table of {short name: {effort: text}}, a dash where there's no result."""
-    print(f'\n### {title} ({where})\n\n| Model | ' + ' | '.join(EFFORTS) + ' |\n|---|' + '---|' * len(EFFORTS))
+    print(f'\n### {title}\n\n| Model | ' + ' | '.join(EFFORTS) + ' |\n|---|' + '---|' * len(EFFORTS))
     for short, cells in rows.items():
         print(f'| {short} | ' + ' | '.join(cells.get(e, '—') for e in EFFORTS) + ' |')
 
@@ -221,14 +215,12 @@ def main():
         above = min((x for x in scores if round(x) >= lo), default=None)
         print(f'- {lo}: {below:.1f} to {above:.1f}')
 
-    for title, field, fmt, where in MEASURES:
-        grid(title, where, {short: {e: fmt(r[field]) for e, r in by.items() if field in r}
-                            for short, by in data.items()})
+    for title, field, fmt in MEASURES:
+        grid(title, {short: {e: fmt(r[field]) for e, r in by.items() if field in r}
+                     for short, by in data.items()})
     # Scores are published to one decimal, so round halves up rather than to even.
-    grid('CursorBench 4.1', 'models.md',
-         {short: {e: f'{int(score + 0.5)}%' for e, (score, _) in by.items()} for short, by in cursor.items()})
-    grid('CursorBench 4.1 cost per task', 'model-evidence.md',
-         {short: {e: cost(c) for e, (_, c) in by.items()} for short, by in cursor.items()})
+    grid('CursorBench 4.1',
+         {short: {e: f'{int(score + 0.5)}%' for e, score in by.items()} for short, by in cursor.items()})
 
 
 if __name__ == '__main__':
