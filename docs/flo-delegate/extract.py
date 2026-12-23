@@ -4,16 +4,18 @@
 Artificial Analysis draws its tables with JavaScript, so this renders each
 model page with a headless Chromium and reads the JSON embedded in it. Each
 model at each effort is an object whose "name" is like "GPT-6.2 Sol (Medium)".
+CursorBench comes from the table on Cursor's own page.
 
     python3 docs/flo-delegate/extract.py --browser /path/to/chrome-headless-shell
     python3 docs/flo-delegate/extract.py --pages DIR   # reuse pages saved earlier
 
-It prints markdown: the level lists, then a grid per measure. Paste what
-models.md uses there; the rest goes in model-evidence.md. Python 3 standard
+It prints markdown to paste into models.md: the level lists, then a grid per
+measure. Only the range of the first-token times goes in. Python 3 standard
 library only. Edit MODELS and BANDS when the lineup or the level boundaries
 change (see "Updating models.md" in model-evidence.md).
 """
 import argparse
+import html
 import json
 import os
 import re
@@ -26,16 +28,21 @@ MODELS = [
     ('claude-haiku-5-5', 'Claude Haiku 5.5', 'Haiku'),
     ('gpt-6-luna', 'GPT-6 Luna', 'Luna'),
     ('gpt-6-1-terra', 'GPT-6.1 Terra', 'Terra'),
-    ('claude-sonnet-5-5', 'Claude Sonnet 5.5', 'Sonnet'),
+    ('claude-sonnet-5-6', 'Claude Sonnet 5.6', 'Sonnet'),
     ('gpt-6-2-sol', 'GPT-6.2 Sol', 'Sol'),
-    ('claude-opus-5-5', 'Claude Opus 5.5', 'Opus'),
+    ('claude-opus-5-6', 'Claude Opus 5.6', 'Opus'),
     ('gpt-6-3-astra', 'GPT-6.3 Astra', 'Astra'),
     ('claude-fable-5-2', 'Claude Fable 5.2', 'Fable'),
 ]
 EFFORTS = ['Low', 'Medium', 'High', 'Xhigh', 'Max']
 
+AA_PAGE = 'https://artificialanalysis.ai/models/{}'
+CURSOR_SLUG = 'cursorbench'
+CURSOR_PAGE = 'https://cursor.com/cursorbench'
+
 # Levels: bands of the Intelligence Index, rounded as AA shows it. The upper
-# bound is exclusive. Keep each boundary in a gap between measured scores.
+# bound is exclusive. Keep each boundary in a gap between measured scores, and
+# set Frontier by the rule in openspec/specs/flo-delegate/spec.md.
 BANDS = [('Light', 0, 30), ('Everyday', 30, 43), ('Strong', 43, 53),
          ('Advanced', 53, 56), ('Frontier', 56, 1000)]
 
@@ -51,22 +58,16 @@ def pct(x):
     return f'{x * 100:.0f}%'
 
 
-def tokens(x):
-    return f'{x / 1000:.0f}K' if x >= 10000 else f'{x / 1000:.1f}K'
-
-
-# (heading, field, format, where it goes)
+# (heading, field, format)
 MEASURES = [
-    ('Intelligence Index', INDEX, lambda x: f'{x:.0f}', 'models.md'),
-    ('Cost per task', COST, cost, 'models.md'),
-    ('Terminal-Bench 4.1', 'terminalBench41', pct, 'models.md'),
-    ('FrontierCode-AA 2.0', 'frontiercode20', pct, 'models.md'),
-    ('GDPval-AA', 'gdpval', lambda x: f'{x:.0f}', 'models.md'),
-    ('AA-Briefcase', 'briefcaseBreakdown.overall.elo', lambda x: f'{x:.0f}', 'models.md'),
-    ('Non-hallucination', 'omniscienceHallucinationRate', lambda x: pct(1 - x), 'models.md'),
-    ('Output tokens per task', 'intelligenceIndexOutputTokensPerTask.output', tokens, 'model-evidence.md'),
-    ('First answer token (s)', 'headline.timeToFirstAnswerToken', lambda x: f'{x:.0f}', 'model-evidence.md'),
-    ('AutomationBench-AA', 'automationbenchPartialScore', pct, 'model-evidence.md'),
+    ('Intelligence Index', INDEX, lambda x: f'{x:.0f}'),
+    ('Cost per task', COST, cost),
+    ('Terminal-Bench 4.1', 'terminalBench41', pct),
+    ('FrontierCode-AA 2.0', 'frontiercode20', pct),
+    ('GDPval-AA', 'gdpval', lambda x: f'{x:.0f}'),
+    ('AA-Briefcase', 'briefcaseBreakdown.overall.elo', lambda x: f'{x:.0f}'),
+    ('Non-hallucination', 'omniscienceHallucinationRate', lambda x: pct(1 - x)),
+    ('First answer token (s)', 'headline.timeToFirstAnswerToken', lambda x: f'{x:.0f}'),
 ]
 
 
@@ -80,8 +81,7 @@ def find_browser(given):
     sys.exit('No headless Chromium found: pass --browser PATH, or --pages DIR to reuse saved pages.')
 
 
-def render(browser, slug):
-    url = f'https://artificialanalysis.ai/models/{slug}'
+def render(browser, url):
     run = subprocess.run(
         [browser, '--headless', '--no-sandbox', '--disable-gpu',
          '--virtual-time-budget=20000', '--dump-dom', url],
@@ -89,6 +89,19 @@ def render(browser, slug):
     if run.returncode != 0 or len(run.stdout) < 10000:
         sys.exit(f'Rendering {url} failed: {run.stderr.strip()[:500]}')
     return run.stdout
+
+
+def load(args, browser, slug, url):
+    """A page's HTML: rendered, or read from --pages."""
+    if args.pages:
+        with open(os.path.join(args.pages, f'{slug}.html'), encoding='utf-8') as f:
+            return f.read()
+    page = render(browser, url)
+    if args.save:
+        os.makedirs(args.save, exist_ok=True)
+        with open(os.path.join(args.save, f'{slug}.html'), 'w', encoding='utf-8') as f:
+            f.write(page)
+    return page
 
 
 def enclosing_object(s, at):
@@ -144,6 +157,29 @@ def variants(page, display):
     return found
 
 
+def cursorbench(page):
+    """{short name: {effort: score}} from CursorBench's table."""
+    names = {display.removeprefix('Claude '): short for _, display, short in MODELS}
+    found = {short: {} for short in names.values()}
+    for row in re.findall(r'<tr\b.*?</tr>', page, re.S):
+        cells = [html.unescape(re.sub(r'<!--.*?-->|<[^>]+>', '', c)).strip()
+                 for c in re.findall(r'<td\b.*?</td>', row, re.S)]
+        if len(cells) < 3:
+            continue
+        m = re.fullmatch(r'(.+?) (Low|Medium|High|Extra High|Max)', cells[1])
+        if m and m.group(1) in names:
+            effort = m.group(2).replace('Extra High', 'Xhigh')
+            found[names[m.group(1)]][effort] = float(cells[2].rstrip('%'))
+    return found
+
+
+def grid(title, rows):
+    """Print a table of {short name: {effort: text}}, a dash where there's no result."""
+    print(f'\n### {title}\n\n| Model | ' + ' | '.join(EFFORTS) + ' |\n|---|' + '---|' * len(EFFORTS))
+    for short, cells in rows.items():
+        print(f'| {short} | ' + ' | '.join(cells.get(e, '—') for e in EFFORTS) + ' |')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     ap.add_argument('--browser', help='path to a headless Chromium')
@@ -154,19 +190,16 @@ def main():
     browser = None if args.pages else find_browser(args.browser)
     data = {}
     for slug, display, short in MODELS:
-        if args.pages:
-            with open(os.path.join(args.pages, f'{slug}.html'), encoding='utf-8') as f:
-                page = f.read()
-        else:
-            page = render(browser, slug)
-            if args.save:
-                os.makedirs(args.save, exist_ok=True)
-                with open(os.path.join(args.save, f'{slug}.html'), 'w', encoding='utf-8') as f:
-                    f.write(page)
-        data[short] = variants(page, display)
+        data[short] = variants(load(args, browser, slug, AA_PAGE.format(slug)), display)
         missing = [e for e in EFFORTS if INDEX not in data[short].get(e, {})]
         if missing:
             print(f'warning: no Intelligence Index for {short} at {", ".join(missing)}', file=sys.stderr)
+
+    cursor = cursorbench(load(args, browser, CURSOR_SLUG, CURSOR_PAGE))
+    for short, by in cursor.items():
+        missing = [e for e in EFFORTS if e not in by]
+        if missing:
+            print(f'warning: no CursorBench score for {short} at {", ".join(missing)}', file=sys.stderr)
 
     print('## Levels\n\n| Level | Model and effort, cheapest first |\n|---|---|')
     configs = [(short, e.lower(), r[INDEX], r[COST])
@@ -182,11 +215,12 @@ def main():
         above = min((x for x in scores if round(x) >= lo), default=None)
         print(f'- {lo}: {below:.1f} to {above:.1f}')
 
-    for title, field, fmt, where in MEASURES:
-        print(f'\n### {title} ({where})\n\n| Model | ' + ' | '.join(EFFORTS) + ' |\n|---|' + '---|' * len(EFFORTS))
-        for short, by in data.items():
-            cells = [fmt(by[e][field]) if field in by.get(e, {}) else '—' for e in EFFORTS]
-            print(f'| {short} | ' + ' | '.join(cells) + ' |')
+    for title, field, fmt in MEASURES:
+        grid(title, {short: {e: fmt(r[field]) for e, r in by.items() if field in r}
+                     for short, by in data.items()})
+    # Scores are published to one decimal, so round halves up rather than to even.
+    grid('CursorBench 4.1',
+         {short: {e: f'{int(score + 0.5)}%' for e, score in by.items()} for short, by in cursor.items()})
 
 
 if __name__ == '__main__':
